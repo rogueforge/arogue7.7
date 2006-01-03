@@ -396,7 +396,7 @@ register char *str;
 
 		    /* Put the value into the option field */
 		    if (op->o_putfunc != put_abil) 
-			strcpy(op->o_opt, value);
+			strcpy((char *)op->o_opt, (char *)value);
 
 		    else if (*op->o_opt == -1) { /* Only init ability once */
 			register int len = strlen(value);
