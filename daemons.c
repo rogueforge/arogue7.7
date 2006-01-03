@@ -356,7 +356,7 @@ stomach()
 	}
 	else if(food_left<STOMACHSIZE-MORETIME && oldfood>=STOMACHSIZE-MORETIME)
 	{
-	    hungry_state = F_OK;
+	    hungry_state = F_OKAY;
 	}
     }
     if (old_hunger != hungry_state)  {

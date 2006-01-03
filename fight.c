@@ -882,7 +882,7 @@ hung_dam()
 
 	switch(hungry_state) {
 		case F_SATIATED:
-		case F_OK:
+		case F_OKAY:
 		case F_HUNGRY:	howmuch = 0;
 		when F_WEAK:	howmuch = -1;
 		when F_FAINT:	howmuch = -2;

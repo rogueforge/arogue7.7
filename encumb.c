@@ -147,7 +147,7 @@ register struct thing *tp;
 	wtotal = NORMENCB + playenc(tp);
 	if (tp == &player) switch(hungry_state) {
 		case F_SATIATED:
-		case F_OK:
+		case F_OKAY:
 		case F_HUNGRY:	;			/* no change */
 		when F_WEAK:	wtotal -= wtotal / 10;	/* 10% off weak */
 		when F_FAINT:	wtotal /= 2;		/* 50% off faint */

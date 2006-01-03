@@ -58,7 +58,7 @@ eat()
 	msg ("Your stomach feels like its about to burst!");
     }
     else {
-	hungry_state = F_OK;
+	hungry_state = F_OKAY;
 	switch (rnd(3)) {
 	case 0: msg("My, that was a yummy %s", foods[which].mi_name);
 	when 1: msg("Mmmm, that was a tasty %s", foods[which].mi_name);

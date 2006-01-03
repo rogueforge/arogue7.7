@@ -26,7 +26,7 @@
  *	Display a message at the top of the screen.
  */
 
-static unsigned char msgbuf[BUFSIZ];
+static char msgbuf[BUFSIZ];
 static int newpos = 0;
 
 /*VARARGS1*/
@@ -306,7 +306,7 @@ bool display;	/* is TRUE, display unconditionally */
     {
 	case F_SATIATED:
 	    waddstr(cw, "  Satiated");
-	when F_OK: ;
+	when F_OKAY: ;
 	when F_HUNGRY:
 	    waddstr(cw, "  Hungry");
 	when F_WEAK:
