@@ -102,25 +102,13 @@ endmsg()
     draw(msgw);
 }
 
-doadd(fmt, args)
-char *fmt;
-int **args;
+doadd(char *fmt, va_list ap)
 {
-    static FILE junk;
 
     /*
      * Do the printf into buf
      */
-    junk._flag = _IOWRT;  /* Under 3.0 IOUNK was IOSTRG */
-    junk._file = _NFILE;
-#ifdef BSD
-    junk._base = junk._ptr = (char *) &msgbuf[newpos];
-#else
-    junk._base = junk._ptr = &msgbuf[newpos];
-#endif
-    junk._cnt = 32767;
-    _doprnt(fmt, args, &junk);
-    putc('\0', &junk);
+    vsprintf(&msgbuf[newpos], fmt, ap);
     newpos = strlen(msgbuf);
 }
 
