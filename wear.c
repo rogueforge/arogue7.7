@@ -359,7 +359,7 @@ wear()
 	    }
 	    else if (!m_know[obj->o_which] && 
 		     askme &&
-		     (obj->o_flags & ISKNOW) == NULL &&
+		     (obj->o_flags & ISKNOW) == 0 &&
 		     m_guess[obj->o_which] == NULL) {
 		nameitem(item, FALSE);
 	    }

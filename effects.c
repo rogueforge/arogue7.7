@@ -489,7 +489,7 @@ register bool see_att, see_def;
 	    if (on(*att, CANSUFFOCATE)		&& 
 		!ISWEARING(R_FREEDOM)		&& 
 		rnd(100) < 25			&&
-		(find_slot(suffocate) == NULL)) {
+		(find_slot(suffocate) == 0)) {
 		turn_on(*att, DIDSUFFOCATE);
 		msg("%s is beginning to suffocate you.", prname(attname, TRUE));
 		fuse(suffocate, 0, roll(9,3), AFTER);

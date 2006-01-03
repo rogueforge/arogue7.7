@@ -69,7 +69,7 @@ buy_it()
 	    ++trader;			/* another transaction */
 	    trans_line();		/* show remaining deals */
 	    curprice = -1;		/* reset stuff */
-	    curpurch[0] = NULL;
+	    curpurch[0] = 0;
 	    whatis (item);		/* identify it after purchase */
 	    (OBJPTR(item))->o_flags &= ~ISPOST; /* turn off ISPOST */
 	    msg("%s", inv_name(OBJPTR(item), TRUE));
@@ -479,7 +479,7 @@ sell_it()
 	    purse += wo;			/* give him his money */
 	    ++trader;				/* another transaction */
 	    wo = obj->o_count;
-	    if (obj->o_group == NULL) 		/* dropped one at a time */
+	    if (obj->o_group == 0) 		/* dropped one at a time */
 		obj->o_count = 1;
 	    msg("Sold %s",inv_name(obj,TRUE));
 	    obj->o_count = wo;

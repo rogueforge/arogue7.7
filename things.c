@@ -424,7 +424,7 @@ struct linked_list *item;
     /*
      * Take it out of the pack
      */
-    if (op->o_count >= 2 && op->o_group == NULL)
+    if (op->o_count >= 2 && op->o_group == 0)
     {
 	nobj = new_item(sizeof *op);
 	op->o_count--;
@@ -519,7 +519,7 @@ register struct object *op;
 	when R_ADDINTEL:  pstats.s_intel -= op->o_ac;
 	when R_ADDWISDOM: pstats.s_wisdom -= op->o_ac;
 	when R_SEEINVIS:  if (!ISWEARING(R_SEEINVIS) &&
-			      find_slot(unsee) == NULL) {
+			      find_slot(unsee) == 0) {
 				turn_off(player, CANSEE);
 				msg("The tingling feeling leaves your eyes");
 			  }

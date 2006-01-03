@@ -630,7 +630,7 @@ dip_it()
 	    switch(ob->o_type) {
 		case WEAPON:
 		    if(i < 50) {		/* enchant weapon here */
-			if ((ob->o_flags & ISCURSED) == NULL) {
+			if ((ob->o_flags & ISCURSED) == 0) {
 				ob->o_hplus += 1;
 				ob->o_dplus += 1;
 			}
@@ -642,7 +642,7 @@ dip_it()
 		        msg("The %s glows blue for a moment.",weaps[wh].w_name);
 		    }
 		    else if(i < 70) {	/* curse weapon here */
-			if ((ob->o_flags & ISCURSED) == NULL) {
+			if ((ob->o_flags & ISCURSED) == 0) {
 				ob->o_hplus = -(rnd(2)+1);
 				ob->o_dplus = -(rnd(2)+1);
 			}
@@ -657,7 +657,7 @@ dip_it()
 			msg(nothing);
 		when ARMOR:
 		    if (i < 50) {	/* enchant armor */
-			if((ob->o_flags & ISCURSED) == NULL)
+			if((ob->o_flags & ISCURSED) == 0)
 			    ob->o_ac -= rnd(2) + 1;
 			else
 			    ob->o_ac = -rnd(3)+ armors[wh].a_class;
@@ -665,7 +665,7 @@ dip_it()
 		        msg("The %s glows blue for a moment",armors[wh].a_name);
 		    }
 		    else if(i < 75){	/* curse armor */
-			if ((ob->o_flags & ISCURSED) == NULL)
+			if ((ob->o_flags & ISCURSED) == 0)
 			    ob->o_ac = rnd(3)+ armors[wh].a_class;
 			else
 			    ob->o_ac += rnd(2) + 1;
@@ -707,14 +707,14 @@ dip_it()
 		    msg("The %s potion bubbles for a moment.",p_colors[wh]);
 		when RING:
 		    if(i < 50) {	 /* enchant ring */
-			if ((ob->o_flags & ISCURSED) == NULL)
+			if ((ob->o_flags & ISCURSED) == 0)
 			    ob->o_ac += rnd(2) + 1;
 			else
 			    ob->o_ac = rnd(2) + 1;
 			ob->o_flags &= ~ISCURSED;
 		    }
 		    else if(i < 80) { /* curse ring */
-			if ((ob->o_flags & ISCURSED) == NULL)
+			if ((ob->o_flags & ISCURSED) == 0)
 			    ob->o_ac = -(rnd(2) + 1);
 			else
 			    ob->o_ac -= (rnd(2) + 1);
@@ -728,14 +728,14 @@ dip_it()
 		    case MM_BRACERS:
 		    case MM_PROTECT:
 			if(i < 50) {	 /* enchant item */
-			    if ((ob->o_flags & ISCURSED) == NULL)
+			    if ((ob->o_flags & ISCURSED) == 0)
 				ob->o_ac += rnd(2) + 1;
 			    else
 				ob->o_ac = rnd(2) + 1;
 			    ob->o_flags &= ~ISCURSED;
 			}
 			else if(i < 80) { /* curse item */
-			    if ((ob->o_flags & ISCURSED) == NULL)
+			    if ((ob->o_flags & ISCURSED) == 0)
 				ob->o_ac = -(rnd(2) + 1);
 			    else
 				ob->o_ac -= (rnd(2) + 1);

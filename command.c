@@ -406,7 +406,7 @@ command()
 			    when CTRL('C') : 
 			    {
 				int tlev;
-				prbuf[0] = NULL;
+				prbuf[0] = 0;
 				msg("Which level? ");
 				if(get_str(prbuf,msgw) == NORM) {
 				    tlev = atoi(prbuf);
@@ -844,7 +844,7 @@ register char ch;
 {
     register char *str;
 
-    if (ch == NULL) {
+    if (ch == 0) {
 	msg("What do you want identified? ");
 	ch = readchar();
 	mpos = 0;

@@ -335,8 +335,8 @@ register struct linked_list *item;
 		    }
 		    else if (!p_know[tobj->o_which]		&& 
 			     askme				&&
-			     (tobj->o_flags & ISKNOW) == NULL	&&
-			     (tobj->o_flags & ISPOST) == NULL	&&
+			     (tobj->o_flags & ISKNOW) == 0	&&
+			     (tobj->o_flags & ISPOST) == 0	&&
 			     p_guess[tobj->o_which] == NULL) {
 			nameitem(titem, FALSE);
 		    }
@@ -362,8 +362,8 @@ register struct linked_list *item;
 		    }
 		    else if (!s_know[tobj->o_which]		&& 
 			     askme				&&
-			     (tobj->o_flags & ISKNOW) == NULL	&&
-			     (tobj->o_flags & ISPOST) == NULL	&&
+			     (tobj->o_flags & ISKNOW) == 0	&&
+			     (tobj->o_flags & ISPOST) == 0	&&
 			     s_guess[tobj->o_which] == NULL) {
 			nameitem(titem, FALSE);
 		    }
@@ -1105,7 +1105,7 @@ int which;
     else if (is_mm && 
 	     !m_know[which] && 
 	     askme &&
-	     (obj->o_flags & ISKNOW) == NULL &&
+	     (obj->o_flags & ISKNOW) == 0 &&
 	     m_guess[which] == NULL) {
 	nameitem(item, FALSE);
     }

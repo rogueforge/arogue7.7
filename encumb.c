@@ -181,7 +181,7 @@ wghtchk()
 	    msg("Your pack is too heavy for you");
 	    do {
 		dropchk = drop(NULL);
-		if(dropchk == NULL) {
+		if(dropchk == 0) {
 		    mpos = 0;
 		    msg("You must drop something");
 		}

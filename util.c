@@ -344,7 +344,7 @@ char *name;
     int which;
 
     for (which=1; which<NUMMONST; which++) {
-	 if (strcmp(name, monsters[which].m_name) == NULL)
+	 if (strcmp(name, monsters[which].m_name) == 0)
 	     break;
     }
     if (which >= NUMMONST) {

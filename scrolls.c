@@ -833,8 +833,8 @@ pet_message:	    msg("The dungeon begins to rumble and shake!");
 	     !s_know[which]			&& 
 	     item				&&
 	     askme				&&
-	     (obj->o_flags & ISKNOW) == NULL	&&
-	     (obj->o_flags & ISPOST) == NULL	&&
+	     (obj->o_flags & ISKNOW) == 0	&&
+	     (obj->o_flags & ISPOST) == 0	&&
 	     s_guess[which] == NULL) {
 	nameitem(item, FALSE);
     }

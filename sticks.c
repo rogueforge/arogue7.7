@@ -772,7 +772,7 @@ need_dir(type, which)
 int	type,		/* type of item, NULL means stick */
 	which;		/* which item			  */
 {
-    if (type == STICK || type == NULL) {
+    if (type == STICK || type == 0) {
 	switch (which) {
 	    case WS_LIGHT:
 	    case WS_DRAIN: 
@@ -806,7 +806,7 @@ int flag;
     register struct object *obj;
 
     obj = NULL;
-    if (which == NULL) {
+    if (which == 0) {
 	/* This is a stick.  It takes 2 movement periods to zap it */
 	if (player.t_action != C_ZAP) {
 	    if ((item = get_item(pack,"zap with",ZAPPABLE,FALSE,FALSE)) == NULL)

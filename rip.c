@@ -545,7 +545,7 @@ short monst;
 	for (scp = top_ten; scp < &top_ten[NUMSCORE]; scp++) {
 	    char *class;
 
-	    if (scp->sc_score != NULL) {
+	    if (scp->sc_score != 0) {
 		class = char_class[scp->sc_ctype].name;
 
 		/* Make sure we have an in-bound reason */
@@ -807,7 +807,7 @@ total_winner()
     {
 	obj = OBJPTR(item);
 	worth = get_worth(obj);
-	if (obj->o_group == NULL)
+	if (obj->o_group == 0)
 	    worth *= obj->o_count;
 	whatis(item);
 	mvprintw(c - 'a' + 1, 0, "%c) %6d  %s", c, worth, inv_name(obj, FALSE));

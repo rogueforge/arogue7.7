@@ -100,7 +100,7 @@ register struct linked_list *item;
     }
     else if (!r_know[obj->o_which] && 
 	     askme && 
-	     (obj->o_flags & ISKNOW) == NULL &&
+	     (obj->o_flags & ISKNOW) == 0 &&
 	     r_guess[obj->o_which] == NULL) {
 	nameitem(item, FALSE);
     }

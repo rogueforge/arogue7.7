@@ -337,7 +337,7 @@ bool is_potion;
 		    else {  /* If we have a fuse lengthen it, else we
 			     * are permanently clear.
 			     */
-		        if (find_slot(unclrhead) == NULL)
+		        if (find_slot(unclrhead) == 0)
 			    msg("Your blue aura continues to glow strongly.");
 			else {
 			    lengthen(unclrhead, CLRDURATION);
@@ -511,7 +511,7 @@ bool is_potion;
 		    fuse(unsee, 0, blessed ? SEEDURATION*3 :SEEDURATION, AFTER);
 		    light(&hero);
 		}
-		else if (find_slot(unsee) != NULL)
+		else if (find_slot(unsee) != 0)
 		    lengthen(unsee, blessed ? SEEDURATION*3 : SEEDURATION);
 		sight();
 	    }
@@ -851,8 +851,8 @@ bool is_potion;
 	     !p_know[which]		&& 
 	     item			&&
 	     askme			&&
-	     (flags & ISKNOW) == NULL	&&
-	     (flags & ISPOST) == NULL	&&
+	     (flags & ISKNOW) == 0	&&
+	     (flags & ISPOST) == 0	&&
 	     p_guess[which] == NULL) {
 	nameitem(item, FALSE);
     }
