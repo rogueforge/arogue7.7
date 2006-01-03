@@ -14,7 +14,9 @@
 
 #include "curses.h"
 #include <signal.h>
+#ifndef _WIN32
 #include <pwd.h>
+#endif
 #ifdef BSD
 #include <sys/time.h>
 #else
@@ -49,8 +51,10 @@ char **envp;
      */
     if ((env = getenv("HOME")) != NULL)
 	strcpy(home, env);
+#ifndef _WIN32
     else if ((pw = getpwuid(getuid())) != NULL)
 	strcpy(home, pw->pw_dir);
+#endif
     else
 	home[0] = '\0';
     strcat(home, "/");
@@ -70,8 +74,10 @@ char **envp;
 	    printf("Say, who the hell are you?\n");
 	    exit(1);
 	}
+#ifndef _WIN32
 	else
 	    strucpy(whoami, pw->pw_name, strlen(pw->pw_name));
+#endif
 #ifdef BSD
     srand((long)(getpid()+rnd(127)));
 #else
@@ -482,7 +488,9 @@ setup()
 
 #ifndef DUMP
     signal(SIGILL, bugkill);
+#ifdef SIGTRAP
     signal(SIGTRAP, bugkill);
+#endif
 #ifdef SIGIOT
     signal(SIGIOT, bugkill);
 #endif
@@ -490,20 +498,30 @@ setup()
     signal(SIGEMT, bugkill);
 #endif
     signal(SIGFPE, bugkill);
+#ifdef SIGBUS
     signal(SIGBUS, bugkill);
+#endif
     signal(SIGSEGV, bugkill);
+#ifdef SIGSYS
     signal(SIGSYS, bugkill);
+#endif
+#ifdef SIGPIPE
     signal(SIGPIPE, bugkill);
+#endif
 #endif
 
 #ifdef SIGTSTP
     signal(SIGTSTP, tstp);
 #endif
 
+#ifdef SIGHUP
     signal(SIGHUP, auto_save);
+#endif
     signal(SIGTERM, auto_save);
     signal(SIGINT, quit);
+#ifdef SIGQUIT
     signal(SIGQUIT, endit);
+#endif
     crmode();				/* Cbreak mode */
     noecho();				/* Echo off */
 }
