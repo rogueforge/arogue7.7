@@ -41,7 +41,7 @@ extern struct uwdata wdata;
 
 typedef struct stat STAT;
 
-extern char *sys_errlist[], version[], encstr[];
+extern char version[], encstr[];
 /* extern bool _endwin; */
 extern int errno;
 
