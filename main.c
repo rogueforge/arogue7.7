@@ -38,7 +38,6 @@ char **envp;
 {
     register char *env;
     register struct passwd *pw;
-    struct passwd *getpwuid();
     char *getpass(), *crypt();
     int lowtime;
     long now;
