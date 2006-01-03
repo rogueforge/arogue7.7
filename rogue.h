@@ -17,6 +17,8 @@
  *
  */
 
+#define reg register
+
 #ifdef BSD
 #undef tolower(c)
 #define _tolower(c)	((c)-'A'+'a')
@@ -126,7 +128,7 @@ extern char toupper();
 #define C_SEARCH	's'
 #define C_SETTRAP	'^'
 #define C_TAKEOFF	'T'
-#define C_USE		CTRL(U)
+#define C_USE		CTRL('U')
 #define C_WEAR		'W'
 #define C_WIELD		'w'
 #define C_ZAP		'z'
@@ -255,7 +257,7 @@ extern char toupper();
     ((thing).t_flags[(flag >> FLAGSHIFT) & FLAGINDEX] &= ~flag)
 
 #ifndef BSD
-#define CTRL(ch) ('ch' & 037)
+#define CTRL(ch) (ch & 037)
 #endif
 
 #define ALLOC(x) malloc((unsigned int) x)
