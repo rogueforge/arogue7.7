@@ -25,7 +25,7 @@
 /* Networking information -- should not vary among networking machines */
 #define	SYSLEN 9
 #define	LOGLEN 8
-#undef	NUMNET 1
+#undef	NUMNET /* 1 */
 struct network {
     char *system;
     char *rogue;
@@ -33,4 +33,4 @@ struct network {
 extern struct network Network[];
 
 /* This system's name -- should not be defined if uname() is available */
-#undef SYSTEM 	"ihesa"
+#undef SYSTEM 	/* "ihesa" */

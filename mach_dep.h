@@ -20,12 +20,12 @@
 /*
  * define if you want to limit scores to one per class per userid
  */
-#undef LIMITSCORE 1
+#undef LIMITSCORE /* 1 */
 
 /* 
  * define that rogue should "nice()" itself
  */
-#undef NICE	1
+#undef NICE	/* 1 */
 
 #ifdef NICE
 #define	FUDGE_TIME	70	/* fudge factor allowed in time for saved game*/
@@ -33,8 +33,8 @@
 #define	FUDGE_TIME	50	/* fudge factor allowed in time for saved game*/
 #endif
 
-#undef	DUMP		1	/* dump core rather than catch the signal     */
-#undef	NOCHECKACCESS	1	/* If set, then don't check time on save file */
+#undef	DUMP		/* 1 */	/* dump core rather than catch the signal     */
+#undef	NOCHECKACCESS	/* 1 */	/* If set, then don't check time on save file */
 
 
 /*
@@ -73,7 +73,7 @@
 #undef	MAXUSERS
 #undef	MAXPROCESSES
 
-#undef	CHECKTIME	15	/* number of minutes between load checks     */
+#undef	CHECKTIME	/* 15 *//* number of minutes between load checks     */
 				/* if not defined checks are only on startup */
 #define UTMP	"/etc/utmp"	/* where utmp file lives */
 /*
