@@ -18,7 +18,7 @@
  */
 
 #define reg register
-
+#undef lines /* AIX's term.h defines this, causing a conflict */
 #ifdef BSD
 #undef tolower(c)
 #define _tolower(c)	((c)-'A'+'a')
@@ -93,7 +93,7 @@ extern char toupper();
  */
 #define NORMENCB	1500	/* normal encumberance */
 #define F_SATIATED	 0	/* player's stomach is very full */
-#define F_OK		 1	/* have plenty of food in stomach */
+#define F_OKAY		 1	/* have plenty of food in stomach */
 #define F_HUNGRY	 2	/* player is hungry */
 #define F_WEAK		 3	/* weak from lack of food */
 #define F_FAINT		 4	/* fainting from lack of food */
@@ -258,9 +258,8 @@ extern char toupper();
 #define turn_off(thing, flag) \
     ((thing).t_flags[(flag >> FLAGSHIFT) & FLAGINDEX] &= ~flag)
 
-#ifndef BSD
+#undef CTRL
 #define CTRL(ch) (ch & 037)
-#endif
 
 #define ALLOC(x) malloc((unsigned int) x)
 #define FREE(x) free((char *) x)
@@ -1119,8 +1118,8 @@ struct trap		*trap_at();
 
 /* char	*malloc(), *getenv(), *tr_name(), *new(), *sprintf(), */
 char	*getenv(), *tr_name(), *new(),
-	*vowelstr(), *inv_name(), *strcpy(), *strcat(), *sbrk(), *brk(),
-	*ctime(), *num(), *ring_num(), *misc_num(), *blesscurse(), *p_kind(),
+	*vowelstr(), *inv_name(), *strcpy(), *strcat();
+char	*num(), *ring_num(), *misc_num(), *blesscurse(), *p_kind(),
 	*typ_name(), *prname(), *monster_name(), *weap_name(), *misc_name();
 coord	*rndmove(), *can_shoot(), *fallpos(), *doorway(), get_coordinates();
 short	randmonster(), id_monst(), movement();
