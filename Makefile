@@ -138,11 +138,7 @@ SHLIB=
 TERMOBJ=
 
 a.out: $(HDRS) $(OBJS)
-	@if test -f /vmunix \
-	     ;then echo $(CC) $(LDFLAGS) $(OBJS) -lcurses -ltermlib \
-	     ;$(CC) $(LDFLAGS) $(OBJS) -lcurses -ltermlib \
-	     ;else echo $(CC) $(LDFLAGS) $(OBJS) $(TERMOBJ) $(CURSESLIB) $(TERMLIB) $(SHLIB) \
-	     ;$(CC) $(LDFLAGS) $(OBJS) $(TERMOBJ) $(CURSESLIB) $(TERMLIB) $(SHLIB) ;fi
+	     $(CC) $(LDFLAGS) $(OBJS) $(TERMOBJ) $(CURSESLIB) $(TERMLIB) $(SHLIB) 
 	size a.out
 
 rogue: a.out
@@ -223,8 +219,4 @@ edit:  edit.o
 	     ;else $(CC) $(LDFLAGS) edit.o -o edit ;fi
 
 .c.o:
-	@if test -f /vmunix \
-	     ;then echo $(CC) $(CFLAGS) -DBSD $< \
-	     ;$(CC) $(CFLAGS) -DBSD $< \
-	     ;else echo $(CC) $(CFLAGS) $< \
-	     ;$(CC) $(CFLAGS) $< ;fi
+	     $(CC) $(CFLAGS) $<
