@@ -1116,7 +1116,7 @@ struct room		*roomin();
 struct trap		*trap_at();
 
 /* char	*malloc(), *getenv(), *tr_name(), *new(), *sprintf(), */
-char	*malloc(), *getenv(), *tr_name(), *new(),
+char	*getenv(), *tr_name(), *new(),
 	*vowelstr(), *inv_name(), *strcpy(), *strcat(), *sbrk(), *brk(),
 	*ctime(), *num(), *ring_num(), *misc_num(), *blesscurse(), *p_kind(),
 	*typ_name(), *prname(), *monster_name();
