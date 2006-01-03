@@ -110,7 +110,7 @@ CFILES=	vers.c		\
 #
 CFLAGS=-c -O -DUSG5_2
 LDFLAGS=-s
-CC=cc
+CC=gcc
 
 # For System V Release 2, curses and terminfo are available via the -lcurses
 # library call.  If that is not available, set CURSESLIB to the path name
@@ -125,7 +125,7 @@ CC=cc
 #
 CURSESLIB=-lcurses
 TERMLIB=
-SHLIB=-lc_s
+SHLIB=
 
 #
 # If you have fixes to the terminfo routines, define them in TERMOBJ.
