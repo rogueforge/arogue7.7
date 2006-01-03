@@ -483,7 +483,9 @@ setup()
 #ifndef DUMP
     signal(SIGILL, bugkill);
     signal(SIGTRAP, bugkill);
+#ifdef SIGIOT
     signal(SIGIOT, bugkill);
+#endif
     signal(SIGEMT, bugkill);
     signal(SIGFPE, bugkill);
     signal(SIGBUS, bugkill);
