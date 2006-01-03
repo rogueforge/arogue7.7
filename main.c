@@ -40,7 +40,7 @@ char **envp;
     register struct passwd *pw;
     char *getpass(), *crypt();
     int lowtime;
-    long now;
+    time_t now;
 #ifdef PC7300
     int hardwindow;	/* Do we have a hardware window? */
 #endif
