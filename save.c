@@ -24,6 +24,7 @@
 #include <signal.h>
 #include "rogue.h"
 #include <fcntl.h>
+#include <errno.h>
 #include "mach_dep.h"
 #ifdef PC7300
 #include "sys/window.h"
@@ -44,8 +45,6 @@ typedef struct stat STAT;
 extern char version[], encstr[];
 /* extern bool _endwin; */
 extern int errno;
-
-char *sbrk();
 
 STAT sbuf;
 
@@ -140,7 +139,7 @@ register int savefd;
     draw(cw);
     lseek(savefd, 0L, 0);
     fstat(savefd, &sbuf);
-    num_to_write = sbrk(0) - version;
+    num_to_write = (char *) sbrk(0) - version;
     num_written = ENCWRITE(version, num_to_write, savefd);
     close(savefd);
     if (num_to_write == num_written) return(TRUE);
