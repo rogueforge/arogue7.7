@@ -17,6 +17,7 @@
  */
 
 #include "curses.h"
+#include <stdarg.h>
 #include <ctype.h>
 #include "rogue.h"
 
