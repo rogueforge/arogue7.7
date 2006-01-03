@@ -486,7 +486,9 @@ setup()
 #ifdef SIGIOT
     signal(SIGIOT, bugkill);
 #endif
+#ifdef SIGEMT
     signal(SIGEMT, bugkill);
+#endif
     signal(SIGFPE, bugkill);
     signal(SIGBUS, bugkill);
     signal(SIGSEGV, bugkill);
