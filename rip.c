@@ -604,7 +604,7 @@ short monst;
 		else printf("\n");
 	    }
 	}
-/*	if (prflags == EDITSCORE) endwin();	/* End editing windowing */
+/*	if (prflags == EDITSCORE) endwin();*/	/* End editing windowing */
     }
     lseek(outfd, 0L, 0);
     /*
