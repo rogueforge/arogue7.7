@@ -506,7 +506,7 @@ get_coordinates()
 		wmove(cw, c.y, c.x);
 		draw(cw);
 	    case '\n':
-	    case '\c':
+	    case '\r':
 		return(c);
 	    when 'h':
 	    case 'H':
