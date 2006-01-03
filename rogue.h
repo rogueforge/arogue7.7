@@ -1121,7 +1121,7 @@ struct trap		*trap_at();
 char	*getenv(), *tr_name(), *new(),
 	*vowelstr(), *inv_name(), *strcpy(), *strcat(), *sbrk(), *brk(),
 	*ctime(), *num(), *ring_num(), *misc_num(), *blesscurse(), *p_kind(),
-	*typ_name(), *prname(), *monster_name();
+	*typ_name(), *prname(), *monster_name(), *weap_name(), *misc_name();
 coord	*rndmove(), *can_shoot(), *fallpos(), *doorway(), get_coordinates();
 short	randmonster(), id_monst(), movement();
 void    quit(int), auto_save(int), bugkill(int), endit(int), tstp(int), 
