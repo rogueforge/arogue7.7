@@ -107,7 +107,9 @@ gotfile:
  * automatically save a file.  This is used if a HUP signal is
  * recieved
  */
-auto_save()
+void
+auto_save(sig)
+int sig;
 {
     register int savefd;
     register int i;

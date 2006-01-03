@@ -1122,8 +1122,10 @@ char	*getenv(), *tr_name(), *new(),
 	*typ_name(), *prname(), *monster_name();
 coord	*rndmove(), *can_shoot(), *fallpos(), *doorway(), get_coordinates();
 short	randmonster(), id_monst(), movement();
-int	auto_save(), quit(), bugkill(), endit(), nohaste(), spell_recovery(),
-	doctor(), runners(), swander(), tstp(), unconfuse(), unsee(), fumble(),
+void    quit(int), auto_save(int), bugkill(int), endit(int), tstp(int), 
+        byebye(int);
+int	nohaste(), spell_recovery(),
+	doctor(), runners(), swander(), unconfuse(), unsee(), fumble(),
 	unclrhead(), unphase(), noslow(), rollwand(), stomach(), sight(),
 	unstink(), suffocate(), cure_disease(), shoot_bolt(), changeclass(),
 	appear(), dust_appear(), unchoke(), alchemy(), trap_look(), strangle(),
@@ -1135,7 +1137,7 @@ bool	blue_light(), can_blink(), creat_mons(), add_pack(),
 	straight_shot(), maze_view(), lit_room(), get_delta(), save_file(),
 	save_game(), m_use_it(), m_use_pack(), get_dir(), need_dir();
 long	lseek(), check_level();
-void	byebye(), genmonsters(), land(), undance(), cloak_charge(),
+void	genmonsters(), land(), undance(), cloak_charge(),
 	add_intelligence(), add_strength(), add_wisdom(), add_dexterity(),
 	add_constitution(), add_charisma(), res_intelligence(), res_strength(),
 	res_wisdom(), res_dexterity(), res_constitution(), res_charisma();

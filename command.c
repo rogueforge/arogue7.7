@@ -247,7 +247,7 @@ command()
 			    player.t_action = A_NIL;
 			    player.t_using = 0;
 			}
-		    when 'Q' : after = FALSE; quit();
+		    when 'Q' : after = FALSE; quit(0);
 		    when 'i' : after = FALSE; inventory(pack, ALL);
 		    when 'I' : after = FALSE; picky_inven();
 		    when C_DROP : player.t_action = C_DROP; drop(NULL);
@@ -581,7 +581,9 @@ display()
  *	Have player make certain, then exit.
  */
 
-quit()
+void
+quit(sig)
+int sig;
 {
     /*
      * Reset the signal in case we got here via an interrupt
@@ -620,6 +622,7 @@ quit()
  *	killed by a program bug instead of voluntarily.
  */
 
+void
 bugkill(sig)
 int sig;
 {
@@ -1042,9 +1045,8 @@ shell()
     }
     else
     {
-	int endit();
-	int (*int_value)(),
-	    (*quit_value)();
+	void (*int_value)(int),
+	    (*quit_value)(int);
 
 	int_value = signal(SIGINT, SIG_IGN);
 #ifdef SIGQUIT

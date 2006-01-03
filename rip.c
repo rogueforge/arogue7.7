@@ -103,7 +103,8 @@ char	*killname();
 
 
 void
-byebye()
+byebye(sig)
+int sig;
 {
     extern bool _endwin;
 
@@ -237,7 +238,6 @@ short monst;
 	"A total winner",
 	"somehow left",
     };
-    int	endit();
     char *packend;
 
     signal(SIGINT, byebye);
