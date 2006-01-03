@@ -68,7 +68,9 @@ char **envp;
     if ((env = getenv("ROGUEOPTS")) != NULL)
 	parse_opts(env);
     if (env == NULL || whoami[0] == '\0')
+#ifndef _WIN32
 	if ((pw = getpwuid(getuid())) == NULL)
+#endif
 	{
 	    printf("Say, who the hell are you?\n");
 	    exit(1);
