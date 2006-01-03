@@ -793,7 +793,8 @@ bool see_att, see_def;
 register char *er, *ee;
 bool thrown, short_msg;
 {
-    register char *s,
+    register char *s;
+    char
     	          att_name[LINELEN],	/* Name of attacker */
 		  def_name[LINELEN]; /* Name of defender */
 
