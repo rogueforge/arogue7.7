@@ -1515,7 +1515,7 @@ register struct thing *tp;
 register int y, x;
 {
     register bool is_player = (tp == &player);
-    register char selection = rnd(TRAPTYPES-WIZARDTRAPS) + '1';
+    register int selection = rnd(TRAPTYPES-WIZARDTRAPS) + '1';
     register int i, num_traps;
     register char ch, och;
     int thief_bonus = 0;
@@ -1540,7 +1540,7 @@ register int y, x;
 	    units;     /* Number of movement units for the given trap */
 
 	if (player.t_action == C_SETTRAP) {
-	    selection = (char) player.t_using;
+	    selection = (int) player.t_using;
 	    player.t_using = NULL;
 	    player.t_action = A_NIL;
 	}
