@@ -383,7 +383,7 @@ char **envp;
 
     /* Does this character have any special knowledge? */
     switch (player.t_ctype) {
-	when C_ASSASIN:
+	case C_ASSASIN:
 	    /* Assassins automatically recognize poison */
 	    p_know[P_POISON] = TRUE;
     }

@@ -364,7 +364,7 @@ LEVTYPE	ltype;		/* designates type of level to create */
 		else ch = (char) rnd(8);
 
 		switch((int) ch) {
-		    when 0: ch = TRAPDOOR;
+		    case 0: ch = TRAPDOOR;
 		    when 1: ch = BEARTRAP;
 		    when 2: ch = SLEEPTRAP;
 		    when 3: ch = ARROWTRAP;

@@ -60,14 +60,14 @@ eat()
     else {
 	hungry_state = F_OK;
 	switch (rnd(3)) {
-	when 0: msg("My, that was a yummy %s", foods[which].mi_name);
+	case 0: msg("My, that was a yummy %s", foods[which].mi_name);
 	when 1: msg("Mmmm, that was a tasty %s", foods[which].mi_name);
 	when 2: msg("Wow, that was a scrumptious %s", foods[which].mi_name);
 	}
     }
     updpack(TRUE, &player);
     switch(which) {
-    when E_WHORTLEBERRY:
+    case E_WHORTLEBERRY:
 	add_abil[A_INTELLIGENCE](1);
 
     when E_SWEETSOP:

@@ -643,7 +643,7 @@ register struct thing *th;
 	    else {
 		wants_it = FALSE;	/* Default case */
 		switch (n_obj->o_type) {
-		    when FOOD:	if(on(*th, CARRYFOOD))   wants_it = TRUE;
+		    case FOOD:	if(on(*th, CARRYFOOD))   wants_it = TRUE;
 		    when GOLD:	if(on(*th, CARRYGOLD))   wants_it = TRUE;
 		    when SCROLL:if(on(*th, CARRYSCROLL)) wants_it = TRUE;
 		    when POTION:if(on(*th, CARRYPOTION)) wants_it = TRUE;
@@ -815,7 +815,7 @@ register struct thing *tp;
 	obj = OBJPTR(pitem);
 	if (obj->o_type == WEAPON)
 	    switch (obj->o_which) {
-		when BOW:	bow = TRUE;
+		case BOW:	bow = TRUE;
 		when CROSSBOW:	crossbow = TRUE;
 		when SLING:	sling = TRUE;
 		when ROCK:	rock = pitem;

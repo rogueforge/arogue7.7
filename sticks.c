@@ -52,7 +52,7 @@ int flags;
     }
     if (which == WS_WONDER) {
 	switch (rnd(14)) {
-	    when  0: which = WS_ELECT;
+	    case  0: which = WS_ELECT;
 	    when  1: which = WS_FIRE;
 	    when  2: which = WS_COLD;
 	    when  3: which = WS_POLYMORPH;
@@ -124,7 +124,7 @@ int flags;
 	    }
     }
     switch (which) {
-	when WS_LIGHT:
+	case WS_LIGHT:
 	    /*
 	     * Reddy Kilowat wand.  Light up the room
 	     */
@@ -707,7 +707,7 @@ register struct object *cur;
 	cur->o_hplus = 1;
 	cur->o_dplus = 0;
 	switch (cur->o_which) {
-	    when WS_HIT:
+	    case WS_HIT:
 		cur->o_hplus = 3;
 		cur->o_dplus = 3;
 		cur->o_damage = "2d8";
@@ -722,7 +722,7 @@ register struct object *cur;
 	cur->o_dplus = 0;
 	cur->o_charges = 3 + rnd(5);
 	switch (cur->o_which) {
-	    when WS_HIT:
+	    case WS_HIT:
 		cur->o_hplus = 3;
 		cur->o_dplus = 3;
 		cur->o_damage = "1d8";
@@ -834,7 +834,7 @@ int flag;
 	/* Handle relics specially here */
 	if (obj->o_type == RELIC) {
 	    switch (obj->o_which) {
-		when ORCUS_WAND:
+		case ORCUS_WAND:
 		    msg(nothing);
 		    return(TRUE);
 		when MING_STAFF:
@@ -845,7 +845,7 @@ int flag;
 		    fuse(cloak_charge, obj, CLOAK_TIME, AFTER);
 		when ASMO_ROD:
 		    switch (rnd(3)) {
-			when 0:		which = WS_ELECT;
+			case 0:		which = WS_ELECT;
 			when 1:		which = WS_COLD;
 			otherwise:	which = WS_FIRE;
 		    }
@@ -886,7 +886,7 @@ int damage;
     } spotpos[BOLT_LENGTH];
 
     switch (dir.y + dir.x) {
-	when 0: dirch = '/';
+	case 0: dirch = '/';
 	when 1: case -1: dirch = (dir.y == 0 ? '-' : '|');
 	when 2: case -2: dirch = '\\';
     }

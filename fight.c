@@ -357,7 +357,7 @@ bool back_stab;
     }
     else if (weap->o_type == RELIC) {
 	switch (weap->o_which) {
-	    when MUSTY_DAGGER:		cp = "1d4+1/1d4+1";
+	    case MUSTY_DAGGER:		cp = "1d4+1/1d4+1";
 	    when YEENOGHU_FLAIL:	cp = "3d6/paralyze/confuse";
 	    when HRUGGEK_MSTAR:		cp = "3d10";
 	    when MING_STAFF:		cp = "1d8";
@@ -421,7 +421,7 @@ bool back_stab;
 
 	if (weap != NULL && weap->o_type == RELIC) {
 	    switch (weap->o_which) {
-		when MUSTY_DAGGER:
+		case MUSTY_DAGGER:
 		    if (att != &pstats || /* Not player or good stats */
 			(str_compute() > 15 && dex_compute() > 15)) {
 
@@ -531,7 +531,7 @@ bool back_stab;
 
 	    /* Take care of special effects */
 	    switch (ndice) {
-	      when CONF_DAMAGE:
+	      case CONF_DAMAGE:
 		if (def == &pstats) { /* Monster attacks player */
 		    if (!save(VS_MAGIC, &player, 0) && off(player, ISCLEAR)) {
 			msg("You feel disoriented.");
@@ -772,7 +772,7 @@ bool back_stab, thrown, short_msg;
 	else {
 	    switch (rnd(thrown ? 2 : 3))
 	    {
-		when 0: s = " hit ";
+		case 0: s = " hit ";
 		when 1: s = " injured ";
 		when 2: s = " smacked ";
 	    }
@@ -819,7 +819,7 @@ bool thrown, short_msg;
     addmsg(att_name);
     switch (short_msg ? 0 : rnd(thrown ? 3 : 2))
     {
-	when 0: s = (er == 0 ? " miss" : " misses");
+	case 0: s = (er == 0 ? " miss" : " misses");
 	when 1: s = (er == 0 ? " don't hit" : " doesn't hit");
 	when 2: s = (" whizzes by");
     }
@@ -1144,7 +1144,7 @@ struct thing *mp;
 
     if (thrown != NULL) {	/* Using a projectile weapon */
       switch (thrown->o_which) {
-	when BOLT:	look_for = CROSSBOW;	/* Find the crossbow */
+	case BOLT:	look_for = CROSSBOW;	/* Find the crossbow */
 	when ARROW:	look_for = BOW;		/* Find the bow */
 	when ROCK:	look_for = SLING;	/* find the sling */
 	otherwise:	return(NULL);
@@ -1165,7 +1165,7 @@ struct thing *mp;
 	/* If we have a usable RELIC, return it */
 	if (thrown == NULL && obj->o_type == RELIC) {
 	    switch (obj->o_which) {
-		when MUSTY_DAGGER:
+		case MUSTY_DAGGER:
 		case YEENOGHU_FLAIL:
 		case HRUGGEK_MSTAR:
 		case AXE_AKLAD:
@@ -1179,7 +1179,7 @@ struct thing *mp;
 	/* Otherwise if it's a usable weapon, it is a good candidate */
 	else if (thrown == NULL && obj->o_type == WEAPON) {
 	    switch (obj->o_which) {
-		when DAGGER:
+		case DAGGER:
 		case SPEAR:
 		    new_rate = 0;
 		when BATTLEAXE:

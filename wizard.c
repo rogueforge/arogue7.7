@@ -251,9 +251,9 @@ int which_item, which_type;
 		obj->o_flags |= ISBLESSED;
 	    m_know[wh] = TRUE;
 	    switch(wh) {
-		when MM_JUG:
+		case MM_JUG:
 		    switch(rnd(11)) {
-			when 0: obj->o_ac = P_PHASE;
+			case 0: obj->o_ac = P_PHASE;
 			when 1: obj->o_ac = P_CLEAR;
 			when 2: obj->o_ac = P_SEEINVIS;
 			when 3: obj->o_ac = P_HEALING;
@@ -309,7 +309,7 @@ int which_item, which_type;
 	when RELIC:
 	    obj->o_weight = things[TYP_RELIC].mi_wght;
 	    switch (obj->o_which) {
-	        when QUILL_NAGROM: obj->o_charges = QUILLCHARGES;
+	        case QUILL_NAGROM: obj->o_charges = QUILLCHARGES;
 	        when EMORI_CLOAK:  obj->o_charges = 1;
 	        otherwise: break;
 	    }
@@ -662,7 +662,7 @@ struct linked_list *what;
 	item = what;
     obj = OBJPTR(item);
     switch (obj->o_type) {
-        when SCROLL:
+        case SCROLL:
 	    s_know[obj->o_which] = TRUE;
 	    if (s_guess[obj->o_which]) {
 		free(s_guess[obj->o_which]);

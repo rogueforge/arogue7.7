@@ -150,7 +150,7 @@ register struct thing *flgptr;
     }
     else switch (ch)
     {
-	when ' ':
+	case ' ':
 	case '|':
 	case '-':
 	case SECRETDOOR:
@@ -304,7 +304,7 @@ bool display;	/* is TRUE, display unconditionally */
     mvwaddstr(cw, lines - 2, 0, buf);
     switch (hungry_state)
     {
-	when F_SATIATED:
+	case F_SATIATED:
 	    waddstr(cw, "  Satiated");
 	when F_OK: ;
 	when F_HUNGRY:

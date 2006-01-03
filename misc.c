@@ -146,7 +146,7 @@ register struct thing *monster;
 
     /* Now let's see what we're using */
     if (obj->o_type == RELIC) switch (obj->o_which) {
-	when MING_STAFF: {
+	case MING_STAFF: {
 	    static struct object missile = {
 	      MISSILE, {0,0}, "", 0, 0, "0d4 " , NULL, 0, WS_MISSILE, 100, 1
 	    };
@@ -167,7 +167,7 @@ register struct thing *monster;
 	    char *name;
 
 	    switch (rnd(3)) { /* Select a function */
-		when 0:	   name = "lightning bolt";
+		case 0:	   name = "lightning bolt";
 		when 1:	   name = "flame";
 		otherwise: name = "ice";
 	    }
@@ -298,7 +298,7 @@ register struct linked_list *item;
 		    break;
 		}
 		switch (obj->o_which) {
-		when MM_BEAKER:
+		case MM_BEAKER:
 		    titem = get_item(pack, "put in", POTION, FALSE, FALSE);
 		when MM_BOOK:
 		    titem = get_item(pack, "put in", SCROLL, FALSE, FALSE);
@@ -317,7 +317,7 @@ register struct linked_list *item;
 		
 	    when '4': 
 		switch (obj->o_which) {
-		when MM_BEAKER: 
+		case MM_BEAKER: 
 		    titem = get_item(obj->contents,"quaff",ALL,FALSE,FALSE);
 		    if (titem == NULL)
 			break;
@@ -381,7 +381,7 @@ register struct linked_list *item;
 		wprintw(hw,"[3]\tTake something out of the %s\n",
 			m_magic[obj->o_which].mi_name);
 		switch(obj->o_which) {
-		    when MM_BEAKER: waddstr(hw,"[4]\tQuaff a potion\n");
+		    case MM_BEAKER: waddstr(hw,"[4]\tQuaff a potion\n");
 		    when MM_BOOK:   waddstr(hw,"[4]\tRead a scroll\n");
 		}
 		waddstr(hw,"[ESC]\tLeave this menu\n");
@@ -470,7 +470,7 @@ register struct object *obj;
     if (!(obj->o_flags & ISKNOW))
 	return (m_magic[obj->o_which].mi_name);
     switch (obj->o_which) {
-	when MM_BRACERS:
+	case MM_BRACERS:
 	case MM_PROTECT:
 	    strcat(buf, num(obj->o_ac, 0));
 	    strcat(buf, " ");
@@ -487,7 +487,7 @@ register struct object *obj;
     }
     strcat(buf, m_magic[obj->o_which].mi_name);
     switch (obj->o_which) {
-	when MM_JUG:
+	case MM_JUG:
 	    if (obj->o_ac == JUG_EMPTY)
 		strcat(buf1, " [empty]");
 	    else if (p_know[obj->o_ac])
@@ -582,7 +582,7 @@ use_emori()
 
     /* We now must have a selection between 1 and 4 */
     switch (selection) {
-	when '1':	/* Fly */
+	case '1':	/* Fly */
 	    if (on(player, ISFLY)) {
 		extinguish(land);	/* Extinguish in case of potion */
 		msg("%slready flying.", terse ? "A" : "You are a");
@@ -882,7 +882,7 @@ int which;
 	inpack--;
 	detach (pack, item);
 	switch (obj->o_which) {
-	    when P_POISON:
+	    case P_POISON:
 		if (cur_weapon) {
 		    if (cur_weapon->o_type == RELIC) {
 			msg("The poison burns off %s", 
@@ -902,7 +902,7 @@ int which;
     else if (obj->o_type == RELIC) {		/* An artifact */
 	is_mm = FALSE;
 	switch (obj->o_which) {
-	    when EMORI_CLOAK:
+	    case EMORI_CLOAK:
 		use_emori();
 	    when QUILL_NAGROM:
 		use_quill(obj);
@@ -930,7 +930,7 @@ int which;
 	 * the jug of alchemy manufactures potions when you drink
 	 * the potion it will make another after a while
 	 */
-	when MM_JUG:
+	case MM_JUG:
 	    if (obj->o_ac == JUG_EMPTY) {
 		msg("The jug is empty");
 		break;
@@ -1129,11 +1129,11 @@ struct linked_list *item;
 
     obj = OBJPTR(item);
     switch (obj->o_type) {
-	when SCROLL:	units = 4;
+	case SCROLL:	units = 4;
 	when POTION:	units = 3;
 	when RELIC:			/* An artifact */
 	    switch (obj->o_which) {
-		when QUILL_NAGROM:	units = 2;
+		case QUILL_NAGROM:	units = 2;
 		when EMORI_CLOAK:	units = 2;
 		when BRIAN_MANDOLIN:units = 4;
 		when GERYON_HORN:	units = 3;
@@ -1159,7 +1159,7 @@ struct linked_list *item;
 	    }
 	when MM:
 	    switch (obj->o_which) {	/* Miscellaneous Magic */
-		when MM_JUG:
+		case MM_JUG:
 		    if (obj->o_ac == JUG_EMPTY) {
 			msg("The jug is empty");
 			return (-1);

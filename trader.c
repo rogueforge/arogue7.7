@@ -142,7 +142,7 @@ bool startup;	/* True if equipping the player at the beginning of the game */
 	    /* Now create some wands */
 	    for (i=rnd(4)+2; i>0; i--) {
 		switch (rnd(8)) {
-		    when 0: j = WS_SLOW_M;
+		    case 0: j = WS_SLOW_M;
 		    when 1: j = WS_TELMON;
 		    when 2: j = WS_CONFMON;
 		    when 3: j = WS_PARALYZE;
@@ -157,7 +157,7 @@ bool startup;	/* True if equipping the player at the beginning of the game */
 
 		/* Let clerics and MU'S know what kind they are */
 		switch (player.t_ctype) {
-		    when C_MAGICIAN:
+		    case C_MAGICIAN:
 		    case C_CLERIC:
 		    case C_DRUID:
 			op->o_flags |= (ISPOST | ISKNOW);
@@ -176,7 +176,7 @@ bool startup;	/* True if equipping the player at the beginning of the game */
 	    for (i=rnd(4)+3; i>0; i--) {
 		k = 0;
 		switch (rnd(15)) {
-		when 0: j = R_PROTECT;	k = roll(1,2);
+		case 0: j = R_PROTECT;	k = roll(1,2);
 		when 1: j = R_ADDSTR;	k = roll(1,3);
 		when 2: j = R_ADDHIT;	k = roll(1,3);
 		when 3: j = R_ADDDAM;	k = roll(1,3);
@@ -201,7 +201,7 @@ bool startup;	/* True if equipping the player at the beginning of the game */
 		 * of rings these are.
 		 */
 		switch (player.t_ctype) {
-		    when C_FIGHTER:
+		    case C_FIGHTER:
 		    case C_THIEF:
 		    case C_ASSASIN:
 		    case C_MONK:
@@ -221,7 +221,7 @@ bool startup;	/* True if equipping the player at the beginning of the game */
 		/* Choose the type of potion */
 		if (i == 1 && player.t_ctype == C_ASSASIN) j = P_POISON;
 		else switch (rnd(8)) {
-		    when 0:	j = P_CLEAR;
+		    case 0:	j = P_CLEAR;
 		    when 1:	j = P_HEALING;
 		    when 2:	j = P_MFIND;
 		    when 3:	j = P_TFIND;
@@ -249,7 +249,7 @@ bool startup;	/* True if equipping the player at the beginning of the game */
 	    for (i=rnd(3)+1; i>0; i--) {
 		/* Choose the type of scrolls */
 		switch (rnd(8)) {
-		    when 0:	j = S_CONFUSE;
+		    case 0:	j = S_CONFUSE;
 		    when 1:	j = S_MAP;
 		    when 2:	j = S_LIGHT;
 		    when 3:	j = S_SLEEP;
@@ -364,7 +364,7 @@ reg struct object *obj;
 		if (wh < MAXMM) {
 		    worth = m_magic[wh].mi_worth;
 		    switch (wh) {
-			when MM_BRACERS:	worth += 40  * obj->o_ac;
+			case MM_BRACERS:	worth += 40  * obj->o_ac;
 			when MM_PROTECT:	worth += 60  * obj->o_ac;
 			when MM_DISP:		/* ac already figured in price*/
 			otherwise:		worth += 20  * obj->o_ac;

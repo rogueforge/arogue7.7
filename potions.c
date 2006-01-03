@@ -320,7 +320,7 @@ bool is_potion;
     blessed = flags & ISBLESSED;
 
     switch(which) {
-	when P_CLEAR:
+	case P_CLEAR:
 	    if (cursed) {
 		confus_player();
 	    }

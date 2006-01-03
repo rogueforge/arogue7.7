@@ -25,7 +25,7 @@ register struct thing *tp;
 bool always, see_him;
 {
     switch (tp->t_action) {
-    when A_SUMMON:
+    case A_SUMMON:
     case A_MISSILE:
     case A_SLOW:
 	tp->t_action = A_NIL; /* Just make the old fellow start over again */
@@ -61,7 +61,7 @@ dsrpt_player()
     which = (int) player.t_using;
 
     switch (action) {
-    when C_CAST: /* Did we disrupt a spell? */
+    case C_CAST: /* Did we disrupt a spell? */
     case C_PRAY:
     case C_CHANT:
     {
@@ -126,7 +126,7 @@ register struct thing *tp;
 
     /* What are we planning to do? */
     switch (tp->t_action) {
-	otherwise:
+	default:
 	    /* An unknown action! */
 	    msg("Unknown monster action (%d)", tp->t_action);
 
@@ -249,7 +249,7 @@ register struct thing *tp;
 
 	/* Select type of breath */
 	switch (rnd(10)) {
-	    when 0: breath = "acid";
+	    case 0: breath = "acid";
 		    turn_on(*tp, NOACID);
 	    when 1: breath = "flame";
 		    turn_on(*tp, NOFIRE);
@@ -872,7 +872,7 @@ register coord *shoot_dir;
 	if (obj->o_flags & ISCURSED) continue;
 	if (obj->o_type == RELIC) {
 	    switch (obj->o_which) {
-		when MING_STAFF:
+		case MING_STAFF:
 		    if (shoot_dir != NULL) {
 			units = 2;	/* Use 2 time units */
 			relic = pitem;
@@ -915,7 +915,7 @@ register coord *shoot_dir;
 	if (obj->o_type == STICK) {
 	    if (obj->o_charges < 1) continue;
 	    switch(obj->o_which) {
-		when WS_ELECT:
+		case WS_ELECT:
 		case WS_FIRE:
 		case WS_COLD:
 		    /* The bolt must be able to reach the defendant */

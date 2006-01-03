@@ -319,7 +319,7 @@ const_bonus()	/* Hit point adjustment for changing levels */
     else
 	bonus = -2;
     switch(player.t_ctype) {
-	when C_FIGHTER:		bonus = min(bonus, 11);
+	case C_FIGHTER:		bonus = min(bonus, 11);
 	when C_MAGICIAN:	bonus = min(bonus, 4);
 	when C_CLERIC:		bonus = min(bonus, 4);
 	when C_THIEF:		bonus = min(bonus, 4);

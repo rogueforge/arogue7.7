@@ -247,7 +247,7 @@ picked_up:
     if (obj->o_type == RELIC) {
 	switch (obj->o_which) {
 	    /* the ankh of Heil gives you prayers */
-	    when HEIL_ANKH:
+	    case HEIL_ANKH:
 		msg("The ankh welds itself into your hand.");
 		if (player.t_ctype != C_CLERIC && player.t_ctype != C_PALADIN)
 		    fuse(prayer_recovery, 0, SPELLTIME, AFTER);
@@ -873,7 +873,7 @@ register int type;
 	return (TRUE);
 
     switch (type) {
-	when ALL:
+	case ALL:
 	    return (TRUE);
 	when READABLE:
 	    if (obj->o_type == SCROLL ||
@@ -887,7 +887,7 @@ register int type;
 	    if (obj->o_type == STICK) return (TRUE);
 	    if (obj->o_type == RELIC)
 		switch (obj->o_which) {
-		    when MING_STAFF:
+		    case MING_STAFF:
 		    case ASMO_ROD:
 		    case ORCUS_WAND:
 		    case EMORI_CLOAK:
@@ -905,9 +905,9 @@ register int type;
 	    else if (type == REMOVABLE && !current) return (FALSE);
 
 	    switch (obj->o_type) {
-		when RELIC:
+		case RELIC:
 		    switch (obj->o_which) {
-			when HEIL_ANKH:
+			case HEIL_ANKH:
 			case EMORI_CLOAK:
 			    return (TRUE);
 		    }
@@ -933,7 +933,7 @@ register int type;
 	    }
 	when CALLABLE:
 	    switch (obj->o_type) {
-	    when RING:		if (!r_know[obj->o_which]) return(TRUE);
+	    case RING:		if (!r_know[obj->o_which]) return(TRUE);
 	    when POTION:	if (!p_know[obj->o_which]) return(TRUE);
 	    when STICK:		if (!ws_know[obj->o_which]) return(TRUE);
 	    when SCROLL:	if (!s_know[obj->o_which]) return(TRUE);
@@ -941,12 +941,12 @@ register int type;
 	    }
 	when WIELDABLE:
 	    switch (obj->o_type) {
-		when STICK:
+		case STICK:
 		case WEAPON:
 		    return(TRUE);
 		when RELIC:
 		    switch (obj->o_which) {
-			when MUSTY_DAGGER:
+			case MUSTY_DAGGER:
 			case HRUGGEK_MSTAR:
 			case YEENOGHU_FLAIL:
 			case AXE_AKLAD:
@@ -961,7 +961,7 @@ register int type;
 		return (TRUE);
 	    if (obj->o_type == MM) {
 	      switch (obj->o_which) {
-		when MM_JUG:
+		case MM_JUG:
 		    /* Can still identify a jug if we don't know the potion */
 		    if (obj->o_ac != JUG_EMPTY && !p_know[obj->o_ac])
 			return (TRUE);
@@ -1004,7 +1004,7 @@ register int type;
 	    }
 	when PROTECTABLE:
 	    switch (obj->o_type) {
-		when WEAPON:
+		case WEAPON:
 		    if ((obj->o_flags & ISMETAL) == 0) return (FALSE);
 
 		    /* Fall through */
@@ -1217,7 +1217,7 @@ int chance;
 
 	/* Only choose an appropriate type of weapon */
 	switch (rnd(12)) {
-	    when 0: type = DAGGER;
+	    case 0: type = DAGGER;
 	    when 1: type = BATTLEAXE;
 	    when 2: type = MACE;
 	    when 3: type = SWORD;

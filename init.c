@@ -300,7 +300,7 @@ init_player()
     /* Select the gold */
     purse = 2700;
     switch (player.t_ctype) {
-	when C_FIGHTER:
+	case C_FIGHTER:
 	    purse += 1800;
 	when C_THIEF:
 	case C_ASSASIN:
@@ -353,7 +353,7 @@ init_player()
 
     {
 	switch(player.t_ctype) {
-	    when C_MAGICIAN:round = A_INTELLIGENCE;
+	    case C_MAGICIAN:round = A_INTELLIGENCE;
 	    when C_FIGHTER:	round = A_STRENGTH;
 	    when C_RANGER:	round = A_STRENGTH;
 	    when C_PALADIN:	round = A_STRENGTH;

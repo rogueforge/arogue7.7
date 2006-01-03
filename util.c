@@ -432,7 +432,7 @@ get_coordinates()
 #endif
 	switch(which) {
 #ifdef PC7300
-	    when Home:
+	    case Home:
 		c.x = 0; c.y = 1;
 	    when Beg:
 		c.x = 0;
@@ -501,7 +501,7 @@ get_coordinates()
 		msg("Select location via mouse, or");
 		msg("Use cursor keys,h,j,k,l,y,u,b,or n, then hit return.");
 #else
-	    when ESCAPE:
+	    case ESCAPE:
 		c = hero;
 		wmove(cw, c.y, c.x);
 		draw(cw);
@@ -563,7 +563,7 @@ coord *direction;
 	gotit = TRUE;
 	switch (readchar())
 	{
-	    when 'h': case'H': direction->y =  0; direction->x = -1;
+	    case 'h': case'H': direction->y =  0; direction->x = -1;
 	    when 'j': case'J': direction->y =  1; direction->x =  0;
 	    when 'k': case'K': direction->y = -1; direction->x =  0;
 	    when 'l': case'L': direction->y =  0; direction->x =  1;
@@ -626,7 +626,7 @@ register struct object *obj;
     /* Is it a "current" relic? */
     if (obj->o_type == RELIC) {
 	switch (obj->o_which) {
-	    when MUSTY_DAGGER:
+	    case MUSTY_DAGGER:
 	    case EMORI_CLOAK:
 	    case HEIL_ANKH:
 	    case YENDOR_AMULET:
@@ -723,7 +723,7 @@ bool runend;	/* At end of a run -- for mazes */
 
 	    if ((do_blank || !in_room) && (y != hero.y || x != hero.x))
 		switch (ch) {
-		    when DOOR:
+		    case DOOR:
 		    case SECRETDOOR:
 		    case PASSAGE:
 		    case STAIRS:
@@ -846,7 +846,7 @@ bool runend;	/* At end of a run -- for mazes */
 	    {
 		switch (runch)
 		{
-		    when 'h':
+		    case 'h':
 			if (x == hero.x + 1)
 			    continue;
 		    when 'j':
@@ -1006,7 +1006,7 @@ int why;
     coord c;
 
     switch (why) {
-	when H_TELEPORT:
+	case H_TELEPORT:
 	    action = "teleport";
     }
 
@@ -1088,7 +1088,7 @@ int adj;		/* saving throw adjustment */
     level = who->t_stats.s_lvl;
     need = st_matrix[who->t_ctype][which];
     switch (who->t_ctype) {
-    when C_FIGHTER:
+    case C_FIGHTER:
     case C_RANGER:
     case C_PALADIN:
     case C_MONSTER:
@@ -1209,7 +1209,7 @@ char ch;
 
     switch (ch)
     {
-	when TRAPDOOR:
+	case TRAPDOOR:
 	    s = terse ? "A trapdoor." : "You found a trapdoor.";
 	when BEARTRAP:
 	    s = terse ? "A beartrap." : "You found a beartrap.";

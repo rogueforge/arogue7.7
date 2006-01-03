@@ -41,7 +41,7 @@ register struct thing *tp;
     }
     tp->t_quiet++;
     switch (tp->t_ctype) {
-	when C_MAGICIAN:
+	case C_MAGICIAN:
 	    limit = 8 - curp->s_lvl;
 	    new_points = curp->s_lvl - 3;
 	when C_THIEF:
@@ -447,7 +447,7 @@ register struct object *obj;
 	return;
     
     switch(rnd(11)) {
-	when 0: tobj->o_ac = P_PHASE;
+	case 0: tobj->o_ac = P_PHASE;
 	when 1: tobj->o_ac = P_CLEAR;
 	when 2: tobj->o_ac = P_SEEINVIS;
 	when 3: tobj->o_ac = P_HEALING;

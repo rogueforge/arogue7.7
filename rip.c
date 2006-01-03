@@ -786,7 +786,7 @@ total_winner()
     addstr("Dungeons of Doom alive.  You journey home and sell all your loot at\n");
     addstr("a great profit and are appointed leader of a ");
     switch (player.t_ctype) {
-	when C_MAGICIAN:addstr("magic user's guild.\n");
+	case C_MAGICIAN:addstr("magic user's guild.\n");
 	when C_FIGHTER:	addstr("fighter's guild.\n");
 	when C_RANGER:	addstr("ranger's guild.\n");
 	when C_CLERIC:	addstr("monastery.\n");

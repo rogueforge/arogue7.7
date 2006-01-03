@@ -249,7 +249,7 @@ int y, x;
 
     /* If we are standing in a wall, we can see a bit more */
     switch (winat(hero.y, hero.x)) {
-	when '|':
+	case '|':
 	case '-':
 	case WALL:
 	case SECRETDOOR:
@@ -286,7 +286,7 @@ int y, x;
 	if (row) {
 	    /* See if above us it okay first */
 	    switch (winat(ycheck, start)) {
-		when '|':
+		case '|':
 		case '-':
 		case WALL:
 		case DOOR:
@@ -301,7 +301,7 @@ int y, x;
 	else {
 	    /* See if above us it okay first */
 	    switch (winat(start, xcheck)) {
-		when '|':
+		case '|':
 		case '-':
 		case WALL:
 		case DOOR:

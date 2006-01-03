@@ -54,7 +54,7 @@ bool drop;
     pb = prbuf;
     pb[0] = '\0';
     switch(obj->o_type) {
-	when SCROLL:
+	case SCROLL:
 	    if (obj->o_count == 1)
 		 sprintf(pb, "A %sscroll ", blesscurse(obj->o_flags));
 	    else
@@ -163,14 +163,14 @@ bool drop;
 	when RELIC:
 	    if (obj->o_flags & ISKNOW)
 		switch(obj->o_which) {
-		when QUILL_NAGROM:
+		case QUILL_NAGROM:
 		    sprintf(pb, "%s%s", rel_magic[obj->o_which].mi_name, 
 			    charge_str(obj));
 		otherwise:
 		    strcpy(pb, rel_magic[obj->o_which].mi_name);
 	    }
 	    else switch(obj->o_which) {
-		when MUSTY_DAGGER:
+		case MUSTY_DAGGER:
 		    strcpy(pb, "Two very fine daggers marked MDDE");
 		when EMORI_CLOAK:
 		    strcpy(pb, "A silk cloak");
@@ -206,7 +206,7 @@ bool drop;
 
 	    /* Take care of wielding and wearing */
 	    switch (obj->o_which) {
-		when EMORI_CLOAK:
+		case EMORI_CLOAK:
 		    if (cur_armor == NULL && cur_misc[WEAR_CLOAK] == NULL)
 			strcat(pb, " (being worn)");
 		    if (obj->o_charges)
@@ -327,13 +327,13 @@ weap_name(obj)
 register struct object *obj;
 {
     switch (obj->o_type) {
-	when WEAPON:
+	case WEAPON:
 	    return(weaps[obj->o_which].w_name);
 	when MISSILE:
 	    return(ws_magic[obj->o_which].mi_name);
 	when RELIC:
 	    switch (obj->o_which) {
-		when MUSTY_DAGGER:
+		case MUSTY_DAGGER:
 		    return("daggers");
 		when YEENOGHU_FLAIL:
 		    return("flail");
@@ -512,7 +512,7 @@ register struct object *op;
     cur_null(op);	/* set current to NULL */
     if (op->o_type == RING) {
 	switch (op->o_which) {
-	when R_ADDSTR:    save_max = max_stats.s_str;
+	case R_ADDSTR:    save_max = max_stats.s_str;
 			  chg_str(-op->o_ac);
 			  max_stats.s_str = save_max;
 	when R_ADDHIT:    pstats.s_dext -= op->o_ac;
@@ -543,7 +543,7 @@ register struct object *op;
     }
     else if (op->o_type == MM) {
 	switch (op->o_which) {
-	    when MM_ADAPTION:
+	    case MM_ADAPTION:
 		turn_off(player, NOGAS);
 
 	    when MM_STRANGLE:
@@ -612,7 +612,7 @@ bool allow_curse;
 	j = pick_one(things, NUMTHINGS);	/* not too many.... */
     switch (j)
     {
-	when TYP_POTION:
+	case TYP_POTION:
 	    cur->o_type = POTION;
 	    do {
 		cur->o_which = pick_one(p_magic, MAXPOTIONS);
@@ -691,7 +691,7 @@ bool allow_curse;
 		cur->o_flags |= ISBLESSED;
 	    switch (cur->o_which)
 	    {
-		when R_ADDSTR:
+		case R_ADDSTR:
 		case R_ADDWISDOM:
 		case R_ADDINTEL:
 		case R_PROTECT:
@@ -727,9 +727,9 @@ bool allow_curse;
 	    else if (blesschance < m_magic[cur->o_which].mi_bless)
 		cur->o_flags |= ISBLESSED;
 	    switch (cur->o_which) {
-		when MM_JUG:
+		case MM_JUG:
 		    switch(rnd(11)) {
-			when 0: cur->o_ac = P_PHASE;
+			case 0: cur->o_ac = P_PHASE;
 			when 1: cur->o_ac = P_CLEAR;
 			when 2: cur->o_ac = P_SEEINVIS;
 			when 3: cur->o_ac = P_HEALING;
@@ -801,7 +801,7 @@ int type, which, hit, damage;
 
     /* Handle special characteristics */
     switch (type) {
-	when WEAPON:
+	case WEAPON:
 	    init_weapon(obj, which);
 	    obj->o_hplus = hit;
 	    obj->o_dplus = damage;
@@ -818,7 +818,7 @@ int type, which, hit, damage;
 	when RING:
 	    obj->o_ac = hit;
 	    switch (obj->o_which) {
-		when R_ADDSTR:
+		case R_ADDSTR:
 		case R_ADDWISDOM:
 		case R_ADDINTEL:
 		case R_PROTECT:

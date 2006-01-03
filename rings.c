@@ -60,7 +60,7 @@ register struct linked_list *item;
      */
     switch (obj->o_which)
     {
-	when R_ADDSTR:
+	case R_ADDSTR:
 	    save_max = max_stats.s_str;
 	    chg_str(obj->o_ac);
 	    max_stats.s_str = save_max;
@@ -119,7 +119,7 @@ register struct object *obj;
 	return "";
     switch (obj->o_which)
     {
-	when R_PROTECT:
+	case R_PROTECT:
 	case R_ADDSTR:
 	case R_ADDDAM:
 	case R_ADDHIT:

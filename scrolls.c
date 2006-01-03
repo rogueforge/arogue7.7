@@ -129,7 +129,7 @@ bool is_scroll;
 
 
     switch (which) {
-	when S_CONFUSE:
+	case S_CONFUSE:
 	    /*
 	     * Scroll of monster confusion.  Give him that power.
 	     */
@@ -516,10 +516,10 @@ pet_message:	    msg("The dungeon begins to rumble and shake!");
 		mpos = 0;
 		if (cursed) {
 		    switch(lb->o_type) {	/* ruin it completely */
-			when RING: if (lb->o_ac > 0) {
+			case RING: if (lb->o_ac > 0) {
 				    if (is_current(lb)) {
 					switch (lb->o_which) {
-					    when R_ADDWISDOM: 
+					    case R_ADDWISDOM: 
 						pstats.s_wisdom -= lb->o_ac;
 					    when R_ADDINTEL:  
 						pstats.s_intel -= lb->o_ac;
@@ -599,7 +599,7 @@ pet_message:	    msg("The dungeon begins to rumble and shake!");
 		    flags = ISBLESSED;
 		}
 		switch(lb->o_type) {
-		    when RING:
+		    case RING:
 			if (lb->o_ac + howmuch > MAXENCHANT) {
 			    msg("The enchantment doesn't seem to work!");
 			    break;
@@ -610,7 +610,7 @@ pet_message:	    msg("The dungeon begins to rumble and shake!");
 			    lb==cur_ring[RIGHT_1] || lb==cur_ring[RIGHT_2] ||
 			    lb==cur_ring[RIGHT_3] || lb==cur_ring[RIGHT_4]) {
 			    switch (lb->o_which) {
-				when R_ADDWISDOM: pstats.s_wisdom += howmuch;
+				case R_ADDWISDOM: pstats.s_wisdom += howmuch;
 				when R_ADDINTEL:  pstats.s_intel += howmuch;
 				when R_ADDSTR:    pstats.s_str += howmuch;
 				when R_ADDHIT:    pstats.s_dext += howmuch;
@@ -651,7 +651,7 @@ pet_message:	    msg("The dungeon begins to rumble and shake!");
 			msg("Enchanted %s.",inv_name(lb,TRUE));
 		    when MM:
 			switch (lb->o_which) {
-			    when MM_BRACERS:
+			    case MM_BRACERS:
 				if (lb->o_ac + howmuch > MAXENCHANT) {
 				   msg("The enchantment doesn't seem to work!");
 				   break;

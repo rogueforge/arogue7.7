@@ -389,7 +389,7 @@ bool max_monster;
 	    mch = (OBJPTR(tp->t_pack))->o_type;
 	else
 	    switch (rnd(10)) {
-		when 0: mch = GOLD;
+		case 0: mch = GOLD;
 		when 1: mch = POTION;
 		when 2: mch = SCROLL;
 		when 3: mch = FOOD;
@@ -527,7 +527,7 @@ register struct thing *tp;
 
     /* If a stick or ring, let player know the type */
     switch (obj->o_type) {
-	when RING:  r_know[obj->o_which] = TRUE;
+	case RING:  r_know[obj->o_which] = TRUE;
 	when POTION:p_know[obj->o_which] = TRUE;
 	when SCROLL:s_know[obj->o_which] = TRUE;
 	when STICK: ws_know[obj->o_which] = TRUE;

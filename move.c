@@ -84,7 +84,7 @@ register coord *tc;
 	mvwaddch(cw, tp->tr_pos.y, tp->tr_pos.x, tp->tr_type);
     }
     switch (ch = tp->tr_type) {
-	when TRAPDOOR:
+	case TRAPDOOR:
 	    if (is_player) {
 		level++;
 		pstats.s_hpt -= roll(1, 10);
@@ -1008,7 +1008,7 @@ int dy, dx;
 	 * and the right class
 	 */
 	switch(player.t_ctype) {
-	    when C_FIGHTER: num_hits = player.t_stats.s_lvl/9  + 1;
+	    case C_FIGHTER: num_hits = player.t_stats.s_lvl/9  + 1;
 	    when C_PALADIN: num_hits = player.t_stats.s_lvl/12 + 1;
 	    when C_RANGER:  num_hits = player.t_stats.s_lvl/13 + 1;
 	    when C_MONK:    if(cur_weapon) num_hits= 1;
@@ -1299,7 +1299,7 @@ coord *cp;
 		    sch = mvwinch(cw, y, x);	/* What's seen */
 		    rch = mvinch(y, x);	/* What's really there */
 		    switch (rch) {
-			when DOOR:
+			case DOOR:
 			case SECRETDOOR:
 			case STAIRS:
 			case TRAPDOOR:
@@ -1324,7 +1324,7 @@ coord *cp;
 		    }
 		    /* Take care of our magic bookkeeping. */
 		    switch (sch) {
-			when MAGIC:
+			case MAGIC:
 			case BMAGIC:
 			case CMAGIC:
 			    ch = sch;
@@ -1353,7 +1353,7 @@ register struct room *rp;
     /* Is it lit by fire light? */
     if (rp->r_flags & HASFIRE) {
 	switch ((int)levtype) {
-	    when MAZELEV:
+	    case MAZELEV:
 		/* See if a fire creature is in line of sight */
 		for (fire_item = rp->r_fires; fire_item != NULL;
 		     fire_item = next(fire_item)) {
@@ -1395,7 +1395,7 @@ register struct thing *tp;
 	/* Blessed armor adds less */
 	diff = cur_armor->o_ac - armors[cur_armor->o_which].a_class;
 	switch (cur_armor->o_which) {
-	    when LEATHER:
+	    case LEATHER:
 	    case RING_MAIL:
 	    case STUDDED_LEATHER:
 	    case SCALE_MAIL:
@@ -1689,7 +1689,7 @@ register int y, x;
 	    } while (state != 2);
 
 	    switch ((int)(player.t_using = (struct linked_list *) selection)) {
-		when '1': units = 20;	/* Trap door */
+		case '1': units = 20;	/* Trap door */
 		when '2': units = 5;	/* Bear trap */
 		when '3': units = 6;	/* Sleeping gas trap */
 		when '4': units = 5;	/* Arrow trap */
@@ -1715,7 +1715,7 @@ register int y, x;
     }
 
     switch (selection) {
-	when '1': ch = TRAPDOOR;
+	case '1': ch = TRAPDOOR;
 	when '2': ch = BEARTRAP;
 	when '3': ch = SLEEPTRAP;
 	when '4': ch = ARROWTRAP;
@@ -1818,7 +1818,7 @@ register struct object *weap;	/* The weapon */
     if (weap == NULL) return(1); /* hand, claw, bite attacks are quick */
 
     switch (weap->o_type) {
-	when STICK:
+	case STICK:
 	    if (EQUAL(ws_type[weap->o_which], "staff"))
 		weap_rate = 2;
 	    else weap_rate = 1;	/* A wand */
@@ -1834,7 +1834,7 @@ register struct object *weap;	/* The weapon */
 
 	when RELIC:
 	    switch (weap->o_which) {
-		when MUSTY_DAGGER:
+		case MUSTY_DAGGER:
 		case HRUGGEK_MSTAR:
 		case AXE_AKLAD:
 		case YEENOGHU_FLAIL:

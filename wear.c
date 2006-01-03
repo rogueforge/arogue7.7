@@ -89,7 +89,7 @@ wear()
 	obj = OBJPTR(item);
 
 	switch (obj->o_type) {
-	    when ARMOR:
+	    case ARMOR:
 		if (cur_armor != NULL) {
 		    addmsg("You are already wearing armor");
 		    if (!terse) addmsg(".  You'll have to take it off first.");
@@ -132,7 +132,7 @@ wear()
 		 * when wearing the boots of elvenkind the player will not
 		 * set off any traps
 		 */
-		when MM_ELF_BOOTS:
+		case MM_ELF_BOOTS:
 		    if (cur_misc[WEAR_BOOTS] != NULL) {
 			msg("Already wearing a pair of boots");
 			return;
@@ -265,7 +265,7 @@ wear()
     obj = OBJPTR(item);
 
     switch (obj->o_type) {
-	when ARMOR:
+	case ARMOR:
 	    obj->o_flags |= ISKNOW;
 	    cur_armor = obj;
 	    addmsg(terse ? "W" : "You are now w");
@@ -277,7 +277,7 @@ wear()
 	     * when wearing the boots of elvenkind the player will not
 	     * set off any traps
 	     */
-	    when MM_ELF_BOOTS:
+	    case MM_ELF_BOOTS:
 		msg("Wearing %s",inv_name(obj,TRUE));
 		cur_misc[WEAR_BOOTS] = obj;
 	    /*
@@ -396,13 +396,13 @@ struct linked_list *item;
     obj = OBJPTR(item);
 
     switch (obj->o_type) {
-	when ARMOR:
+	case ARMOR:
 	    return(10-armors[obj->o_which].a_class);
 	when RING:
 	    return(2);
 	when MM:
 	    switch (obj->o_which) {
-		when MM_ELF_BOOTS:
+		case MM_ELF_BOOTS:
 		case MM_DANCE:
 		    /* Boots */
 		    return(4);

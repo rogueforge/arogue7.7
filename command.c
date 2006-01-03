@@ -165,7 +165,7 @@ command()
 
 		/* Perform the action */
 		switch (ch) {
-		    when 'f':
+		    case 'f':
 			if (!on(player, ISBLIND))
 			{
 			    door_stop = TRUE;
@@ -191,7 +191,7 @@ command()
 		if (count && !running)
 		    count--;
 		switch (ch) {
-		    when '!' : shell();
+		    case '!' : shell();
 		    when 'h' : do_move(0, -1);
 		    when 'j' : do_move(1, 0);
 		    when 'k' : do_move(-1, 0);
@@ -392,7 +392,7 @@ command()
 #ifdef WIZARD
 			if (wizard) switch (ch)
 			{
-			    when 'M' : create_obj(TRUE, 0, 0);
+			    case 'M' : create_obj(TRUE, 0, 0);
 			    when CTRL('W') : wanderer();
 			    when CTRL('I') : inventory(lvl_obj, ALL);
 			    when CTRL('Z') : whatis(NULL);
@@ -1086,7 +1086,7 @@ nameit()
     }
 
     switch (answer) {
-	when 'm': namemonst();
+	case 'm': namemonst();
 	when 'i': nameitem(NULL, FALSE);
     }
 }
@@ -1113,7 +1113,7 @@ bool mark;
     obj = OBJPTR(item);
     switch (obj->o_type)
     {
-	when RING:
+	case RING:
 	    guess = r_guess;
 	    know = r_know;
 	    elsewise = (r_guess[obj->o_which] != NULL ?
