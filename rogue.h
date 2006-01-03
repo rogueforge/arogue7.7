@@ -245,8 +245,10 @@ extern char toupper();
 #define o_free_list(a) _o_free_list(&a)
 #define r_free_list(a) _r_free_list(&a)
 #define t_free_list(a) _t_free_list(&a)
+#ifndef max
 #define max(a, b) ((a) > (b) ? (a) : (b))
 #define min(a, b) ((a) < (b) ? (a) : (b))
+#endif
 #define on(thing, flag) \
     (((thing).t_flags[(flag >> FLAGSHIFT) & FLAGINDEX] & flag) != 0)
 #define off(thing, flag) \
