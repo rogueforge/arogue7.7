@@ -40,7 +40,7 @@ char **envp;
     register struct passwd *pw;
     struct passwd *getpwuid();
     char *getpass(), *crypt();
-    int quit(), lowtime;
+    int lowtime;
     long now;
 #ifdef PC7300
     int hardwindow;	/* Do we have a hardware window? */
@@ -324,7 +324,7 @@ char **envp;
     if (lines > 24) lines = 24;
     if (lines < 23 || cols < 75) { /* give player a break if larger font used */
 	printf("\nERROR: screen size too small for rogue\n");
-	byebye();
+	byebye(0);
     }
 
     /*
@@ -401,7 +401,9 @@ char **envp;
  *	Exit the program abnormally.
  */
 
-endit()
+void
+endit(sig)
+int sig;
 {
     fatal("Ok, if you want to exit that badly, I'll have to allow it\n");
 }
@@ -459,7 +461,9 @@ register int number, sides;
 /*
  * handle stop and start signals
  */
-tstp()
+void
+tstp(sig)
+int sig;
 {
     mvcur(0, cols - 1, lines - 1, 0);
     endwin();
@@ -548,7 +552,7 @@ playit()
     oldrp = roomin(&hero);
     after = TRUE;
     command();			/* Command execution */
-    endit();
+    endit(0);
 }
 
 /*
