@@ -34,7 +34,9 @@
 #include <signal.h>
 #include <ctype.h>
 #include <sys/types.h>
+#ifndef _WIN32
 #include <pwd.h>
+#endif
 #include "mach_dep.h"
 #include "network.h"
 #include "rogue.h"
@@ -45,9 +47,11 @@ extern char oldtext[WTXTNUM][WTXTLEN];
 #endif
 
 #ifndef SYSTEM
+#ifndef _WIN32
 #include <sys/utsname.h>
 
 struct utsname ourname;
+#endif
 #endif
 
 #ifdef NUMNET
@@ -257,9 +261,11 @@ short monst;
     outfd = fd;
 
 #ifndef SYSTEM
+#ifndef _WIN32
     /* Get this system's name */
     if (uname(&ourname) < 0) ourname.nodename[0] = '\0'; /* Couldn't get it */
     thissys = ourname.nodename;
+#endif
 #else
     thissys = SYSTEM;
 #endif
@@ -350,8 +356,10 @@ short monst;
 	char *login;
 
 	if (flags != UPDATE) {
+#ifndef _WIN32
 	    if ((pp = getpwuid(getuid())) == NULL) login = "";
 	    else login = pp->pw_name;
+#endif
 	}
 
 	if (flags == UPDATE)
@@ -361,8 +369,6 @@ short monst;
 #ifdef WIZARD
 	    if (prflags == ADDSCORE) {	/* Overlay characteristic by new ones */
 	 	char buffer[LINELEN];
-		int atoi();
-		unsigned long atol();
 
 		clear();
 		mvaddstr(1, 0, "Score: ");
