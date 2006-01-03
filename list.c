@@ -213,7 +213,7 @@ new(size)
 int size;
 {
     register char *space = ALLOC(size);
-    static errbuf[LINELEN];
+    static char errbuf[LINELEN];
 
     if (space == NULL) {
 	sprintf(errbuf,"Rogue ran out of memory (used = %d, wanted = %d).",
