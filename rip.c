@@ -106,9 +106,7 @@ void
 byebye(sig)
 int sig;
 {
-    extern bool _endwin;
-
-    if (!_endwin) {
+    if (!isendwin()) {
         clear();
 	endwin();
     }
