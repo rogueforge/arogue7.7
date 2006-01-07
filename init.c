@@ -30,7 +30,7 @@
 static char *rogue_news = "You no longer fall into trading posts. They are \
 now entered like going down the stairs.";
 
-static char *rainbow[] = {
+static char rainbow[][11] = {
 
 "Amber",		"Aquamarine",		"Beige",
 "Black",		"Blue",			"Brown",
@@ -44,9 +44,9 @@ static char *rainbow[] = {
 "Turquoise",		"Vermilion",		"Violet",
 "White",		"Yellow",
 };
-#define NCOLORS (sizeof rainbow / sizeof (char *))
+#define NCOLORS (sizeof rainbow / 11)
 
-static char *sylls[] = {
+static char sylls[][5] = {
     "a", "ab", "ag", "aks", "ala", "an", "ankh", "app", "arg", "arze",
     "ash", "ban", "bar", "bat", "bek", "bie", "bin", "bit", "bjor",
     "blu", "bot", "bu", "byt", "comp", "con", "cos", "cre", "dalf",
@@ -66,7 +66,7 @@ static char *sylls[] = {
     "zant", "zap", "zeb", "zim", "zok", "zon", "zum",
 };
 
-static char *stones[] = {
+static char stones[][14] = {
 	"Agate",		"Alexandrite",		"Amethyst",
 	"Azurite",		"Bloodstone",		"Cairngorm",
 	"Carnelian",		"Chalcedony",		"Chrysoberyl",
@@ -84,9 +84,9 @@ static char *stones[] = {
 	"Tiger eye",		"Topaz",		"Tourmaline",
 	"Turquoise",		"Zircon",
 };
-#define NSTONES (sizeof stones / sizeof (char *))
+#define NSTONES (sizeof stones / 14)
 
-static char *wood[] = {
+static char wood[][15] = {
 	"Avocado wood",	"Balsa",	"Banyan",	"Birch",
 	"Cedar",	"Cherry",	"Cinnibar",	"Dogwood",
 	"Driftwood",	"Ebony",	"Eucalyptus",	"Hemlock",
@@ -94,15 +94,15 @@ static char *wood[] = {
 	"Oak",		"Pine",		"Redwood",	"Rosewood",
 	"Teak",		"Walnut",	"Zebra wood", 	"Persimmon wood",
 };
-#define NWOOD (sizeof wood / sizeof (char *))
+#define NWOOD (sizeof wood / 15)
 
-static char *metal[] = {
+static char metal[][10] = {
 	"Aluminium",	"Bone",		"Brass",	"Bronze",
 	"Copper",	"Chromium",	"Iron",		"Lead",
 	"Magnesium",	"Pewter",	"Platinum",	"Silver",
 	"Steel",	"Tin",		"Titanium",	"Zinc",
 };
-#define NMETAL (sizeof metal / sizeof (char *))
+#define NMETAL (sizeof metal / 10)
 
 
 
@@ -570,8 +570,8 @@ init_stones()
 
     for (i = 0 ; i < MAXRINGS ; i++)
     {
-	do
-	    str = stones[rnd(NSTONES)];
+        do
+            str = stones[rnd(NSTONES)];
 	until (isupper(*str));
 	*str = tolower(*str);
 	r_stones[i] = str;
