@@ -1030,34 +1030,9 @@ shell()
     /*
      * Fork and do a shell
      */
-    while((pid = exfork()) < 0)
-	sleep(1);
-    if (pid == 0)
-    {
-	/*
-	 * Set back to original user, just in case
-	 */
-	setuid(getuid());
-	setgid(getgid());
-	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", 0);
-	perror("No shelly");
-	_exit(-1);
-    }
-    else
-    {
-	void (*int_value)(int),
-	    (*quit_value)(int);
+    
+    md_shellescape();
 
-	int_value = signal(SIGINT, SIG_IGN);
-#ifdef SIGQUIT
-	quit_value = signal(SIGQUIT, SIG_IGN);
-#endif
-	while (wait(&ret_status) != pid)
-	    continue;
-	signal(SIGINT, int_value);
-#ifdef SIGQUIT
-	signal(SIGQUIT, int_value);
-#endif
 	printf(retstr);
 	noecho();
 	crmode();
@@ -1065,7 +1040,6 @@ shell()
 	wait_for('\n');
 	clearok(cw, TRUE);
 	touchwin(cw);
-    }
 }
 
 /*
