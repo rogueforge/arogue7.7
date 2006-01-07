@@ -47,42 +47,26 @@ char **envp;
     /*
      * get home and options from environment
      */
-    if ((env = getenv("HOME")) != NULL)
-	strcpy(home, env);
-#ifndef _WIN32
-    else if ((pw = getpwuid(getuid())) != NULL)
-	strcpy(home, pw->pw_dir);
-#endif
-    else
-	home[0] = '\0';
-    strcat(home, "/");
+
+    strncpy(home, md_gethomedir(), LINELEN);
 
     /* Get default save file */
     strcpy(file_name, home);
-    strcat(file_name, "rogue.save");
+    strcat(file_name, "arogue77.sav");
 
     /* Get default score file */
-    strcpy(score_file, SCOREFILE);
+    strcpy(score_file, md_getroguedir());
+
+    if (*score_file)
+        strcat(score_file,"/");
+
+    strcat(score_file,"arogue77.scr");
 
     if ((env = getenv("ROGUEOPTS")) != NULL)
 	parse_opts(env);
-    if (env == NULL || whoami[0] == '\0')
-#ifndef _WIN32
-	if ((pw = getpwuid(getuid())) == NULL)
-#endif
-	{
-	    printf("Say, who the hell are you?\n");
-	    exit(1);
-	}
-#ifndef _WIN32
-	else
-	    strucpy(whoami, pw->pw_name, strlen(pw->pw_name));
-#endif
-#ifdef BSD
-    srand((long)(getpid()+rnd(127)));
-#else
-    srand48((long)(getpid()+time(0)));
-#endif
+
+    if (whoami[0] == '\0')
+        strucpy(whoami, md_getusername(), strlen( md_getusername() ) );
 
     /*
      * check for print-score option
@@ -162,11 +146,7 @@ char **envp;
 	printf("Hello %s, just a moment while I dig the dungeon...", whoami);
     fflush(stdout);
     seed = dnum;
-#ifdef BSD
-    srand(seed);
-#else
-    srand48(seed);
-#endif
+    md_srand(seed);
 
 #ifdef PC7300
     /* Store static window parameters */
@@ -357,7 +337,7 @@ char **envp;
 
 #ifdef WIZARD
     /* A super wizard doesn't have to get equipped */
-    if (wizard && getuid() == AUTHOR && strcmp(getenv("SUPER"),"YES") == 0) {
+    if (wizard && strcmp(getenv("SUPER"),"YES") == 0) {
 	level = 1;
 	new_level(NORMLEV);
     }
@@ -436,11 +416,7 @@ char *s;
 rnd(range)
 register int range;
 {
-#ifdef BSD
-    return(range <= 0 ? 0 : rand() % range);
-#else
-    return(range <= 0 ? 0 : (lrand48() % range) & 0x7fffffff);
-#endif
+    return(range <= 0 ? 0 : md_rand() % range);
 }
 
 /*
@@ -577,7 +553,7 @@ too_much()
  */
 author()
 {
-	switch (getuid()) {
+	switch (md_getuid()) {
 #if AUTHOR
 		case AUTHOR:
 #endif

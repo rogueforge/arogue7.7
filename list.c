@@ -218,7 +218,7 @@ int size;
 
     if (space == NULL) {
 	sprintf(errbuf,"Rogue ran out of memory (used = %d, wanted = %d).",
-		sbrk(0), size);
+		md_memused(), size);
 	fatal(errbuf);
     }
     total++;

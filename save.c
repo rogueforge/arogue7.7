@@ -139,7 +139,7 @@ register int savefd;
     draw(cw);
     lseek(savefd, 0L, 0);
     fstat(savefd, &sbuf);
-    num_to_write = (char *) sbrk(0) - version;
+    num_to_write = 0;
     num_written = ENCWRITE(version, num_to_write, savefd);
     close(savefd);
     if (num_to_write == num_written) return(TRUE);
@@ -175,7 +175,6 @@ char **envp;
 
     fstat(inf, &sbuf2);
     fflush(stdout);
-    brk(version + sbuf2.st_size);
     lseek(inf, 0L, 0);
     ENCREAD(version, (unsigned int) sbuf2.st_size, inf);
 

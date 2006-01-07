@@ -247,5 +247,5 @@ reg int flag;
 activity()
 {
 	msg("Daemons = %d : Fuses = %d : Memory Items = %d : Memory Used = %d",
-	    demoncnt,fusecnt,total,sbrk(0));
+	    demoncnt,fusecnt,total,md_memused(0));
 }
