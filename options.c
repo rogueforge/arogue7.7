@@ -121,7 +121,7 @@ register int oy, ox;
     {
 	wmove(win, oy, ox);
 	draw(win);
-	switch (readchar())
+	switch (wgetch(win))
 	{
 	    case '\n':
 	    case '\r':
@@ -161,7 +161,7 @@ WINDOW *win;
     {
 	wmove(win, oy, ox);
 	draw(win);
-	switch (readchar())
+	switch (wgetch(win))
 	{
 	    case 't':
 	    case 'T':
@@ -211,7 +211,7 @@ WINDOW *win;
      * loop reading in the string, and put it in a temporary buffer
      */
     for (sp = buf;
-	(c = readchar()) != '\n'	&& 
+	(c = wgetch(win)) != '\n'	&& 
 	c != '\r'			&& 
 	c != '\033'			&& 
 	c != '\007'			&&

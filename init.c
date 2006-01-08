@@ -125,7 +125,7 @@ register int bound;
 	printf("%4d%% %s\n", magic->mi_prob, magic->mi_name);
     printf(retstr);
     fflush(stdout);
-    while (readchar() != '\n')
+    while (getchar() != '\n')
 	continue;
 }
 
@@ -283,13 +283,13 @@ init_player()
 	}
 	mvwaddstr(hw, 0, 0, "What character class do you desire? ");
 	draw(hw);
-	char_type = (readchar() - '0');
+	char_type = (wgetch(hw) - '0');
 	while (char_type < 1 || char_type > NUM_CHARTYPES-1) {
 	    wmove(hw,0,0);
 	    wprintw(hw,"Please enter a character type between 1 and %d: ",
 		    NUM_CHARTYPES-1);
 	    draw(hw);
-	    char_type = (readchar() - '0');
+	    char_type = (wgetch(hw) - '0');
 	}
 	char_type--;
     }
@@ -440,7 +440,7 @@ init_player()
 		    stat_total -= maximum;
 		}
 		else for (;;) {
-		    ch = readchar();
+		    ch = wgetch(hw);
 		    if (ch == '\b') {	/* Backspace */
 			if (i == 0) continue;	/* Can't move back */
 			else {
@@ -540,7 +540,7 @@ init_player()
 
 	    mvwaddstr(hw, 0, 0, "Is this character okay? ");
 	    draw(hw);
-	} while(readchar() != 'y');
+	} while(wgetch(hw) != 'y');
     }
 
     pstats.s_arm = 10;

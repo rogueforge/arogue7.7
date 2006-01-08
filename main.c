@@ -14,9 +14,6 @@
 
 #include "curses.h"
 #include <signal.h>
-#ifndef _WIN32
-#include <pwd.h>
-#endif
 #ifdef BSD
 #include <sys/time.h>
 #else
@@ -370,6 +367,7 @@ char **envp;
 
     /* Choose a quest item */
     quest_item = rnd(MAXRELIC);
+    draw(cw);
     msg("You have been quested to retrieve the %s....",
 	rel_magic[quest_item].mi_name);
     mpos = 0;
@@ -465,7 +463,7 @@ setup()
 	alarm(CHECKTIME * 60);
     }
 #endif
-
+/*
 #ifndef DUMP
     signal(SIGILL, bugkill);
 #ifdef SIGTRAP
@@ -489,7 +487,7 @@ setup()
     signal(SIGPIPE, bugkill);
 #endif
 #endif
-
+*/
 #ifdef SIGTSTP
     signal(SIGTSTP, tstp);
 #endif

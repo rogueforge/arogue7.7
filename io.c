@@ -210,9 +210,7 @@ readchar()
     char c;
 
     fflush(stdout);
-    while (read(0, &c, 1) < 0)
-	continue;
-    return (c & 0177);
+    return (wgetch(cw) & 0177);
 }
 
 #if USG5_0
@@ -371,10 +369,10 @@ register char ch;
     register char c;
 
     if (ch == '\n')
-        while ((c = readchar()) != '\n' && c != '\r')
+        while ((c = wgetch(msgw)) != '\n' && c != '\r')
 	    continue;
     else
-        while (readchar() != ch)
+        while (wgetch(msgw) != ch)
 	    continue;
 }
 

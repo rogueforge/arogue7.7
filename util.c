@@ -561,7 +561,7 @@ coord *direction;
     do
     {
 	gotit = TRUE;
-	switch (readchar())
+	switch (wgetch(msgw))
 	{
 	    case 'h': case'H': direction->y =  0; direction->x = -1;
 	    when 'j': case'J': direction->y =  1; direction->x =  0;

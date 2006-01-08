@@ -61,7 +61,7 @@ int which_item, which_type;
 	wprintw(hw,"\n\nWhat do you want to create? ");
 	draw(hw);
 	do {
-	    ch = readchar();
+	    ch = wgetch(hw);
 	    if (ch == ESCAPE) {
 		restscr(cw);
 		return;
@@ -179,7 +179,7 @@ int which_item, which_type;
 	mvwaddstr(hw,lines - 1, 0, prbuf);
 	draw(hw);
 	do {
-	    ch = readchar();
+	    ch = wgetch(hw);
 	    if (ch == ESCAPE) {
 	        restscr(cw);
 	        msg("");
@@ -333,7 +333,7 @@ getbless()
 	reg char bless;
 
 	msg("Blessing? (+,-,n)");
-	bless = readchar();
+	bless = wgetch(msgw);
 	if (bless == '+')
 		return (rnd(3) + 2);
 	else if (bless == '-')
