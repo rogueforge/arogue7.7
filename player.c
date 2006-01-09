@@ -188,7 +188,8 @@ cast()
     }
 
     /* We've waited our required casting time. */
-    which_spell = (int) player.t_using;
+    which_spell = player.t_selection;
+    player.t_selection = 0;
     player.t_using = NULL;
     player.t_action = A_NIL;
 
@@ -275,7 +276,8 @@ chant()
     }
 
     /* We've waited our required chanting time. */
-    which_chant = (int) player.t_using;
+    which_chant = player.t_selection;
+    player.t_selection = 0;
     player.t_using = NULL;
     player.t_action = A_NIL;
 
@@ -414,7 +416,8 @@ pray()
     }
 
     /* We've waited our required praying time. */
-    which_prayer = (int) player.t_using;
+    which_prayer = player.t_selection;
+    player.t_selection = 0;
     player.t_using = NULL;
     player.t_action = A_NIL;
 
@@ -802,7 +805,8 @@ got_spell:
 		return(FALSE);
 	    }
     }
-    player.t_using = (struct linked_list *) which_spell;
+    player.t_selection = which_spell;
+    player.t_using = NULL;
     player.t_no_move = (which_spell/3 + 1) * movement(&player);
     return(TRUE);
 }

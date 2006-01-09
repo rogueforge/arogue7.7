@@ -1540,7 +1540,8 @@ register int y, x;
 	    units;     /* Number of movement units for the given trap */
 
 	if (player.t_action == C_SETTRAP) {
-	    selection = (int) player.t_using;
+	    selection = player.t_selection;
+	    player.t_selection = 0;
 	    player.t_using = NULL;
 	    player.t_action = A_NIL;
 	}
@@ -1688,7 +1689,7 @@ register int y, x;
 		}
 	    } while (state != 2);
 
-	    switch ((int)(player.t_using = (struct linked_list *) selection)) {
+	    switch ((player.t_selection = selection)) {
 		case '1': units = 20;	/* Trap door */
 		when '2': units = 5;	/* Bear trap */
 		when '3': units = 6;	/* Sleeping gas trap */
@@ -1699,6 +1700,7 @@ register int y, x;
 	    }
 	    player.t_no_move = units * movement(&player);
 	    player.t_action = C_SETTRAP;
+	    player.t_using = NULL;
 	    return;
 	}
     }
