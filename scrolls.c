@@ -115,8 +115,8 @@ bool is_scroll;
 	detach(pack, item);
 
 	msg("As you read the scroll, it vanishes.");
-	cursed = obj->o_flags & ISCURSED;
-	blessed = obj->o_flags & ISBLESSED;
+	cursed = (obj->o_flags & ISCURSED) != 0;
+	blessed = (obj->o_flags & ISBLESSED) != 0;
 
 	which = obj->o_which;
     }
