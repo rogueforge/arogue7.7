@@ -30,7 +30,7 @@
 static char *rogue_news = "You no longer fall into trading posts. They are \
 now entered like going down the stairs.";
 
-static char rainbow[][11] = {
+char *rainbow[] = {
 
 "Amber",		"Aquamarine",		"Beige",
 "Black",		"Blue",			"Brown",
@@ -44,9 +44,10 @@ static char rainbow[][11] = {
 "Turquoise",		"Vermilion",		"Violet",
 "White",		"Yellow",
 };
-#define NCOLORS (sizeof rainbow / 11)
+#define NCOLORS (sizeof rainbow / sizeof(char *))
+int cNCOLORS = NCOLORS;
 
-static char sylls[][5] = {
+static char *sylls[] = {
     "a", "ab", "ag", "aks", "ala", "an", "ankh", "app", "arg", "arze",
     "ash", "ban", "bar", "bat", "bek", "bie", "bin", "bit", "bjor",
     "blu", "bot", "bu", "byt", "comp", "con", "cos", "cre", "dalf",
@@ -66,7 +67,7 @@ static char sylls[][5] = {
     "zant", "zap", "zeb", "zim", "zok", "zon", "zum",
 };
 
-static char stones[][14] = {
+char *stones[] = {
 	"Agate",		"Alexandrite",		"Amethyst",
 	"Azurite",		"Bloodstone",		"Cairngorm",
 	"Carnelian",		"Chalcedony",		"Chrysoberyl",
@@ -84,9 +85,10 @@ static char stones[][14] = {
 	"Tiger eye",		"Topaz",		"Tourmaline",
 	"Turquoise",		"Zircon",
 };
-#define NSTONES (sizeof stones / 14)
+#define NSTONES (sizeof stones / sizeof(char *))
+int cNSTONES = NSTONES;
 
-static char wood[][15] = {
+char *wood[] = {
 	"Avocado wood",	"Balsa",	"Banyan",	"Birch",
 	"Cedar",	"Cherry",	"Cinnibar",	"Dogwood",
 	"Driftwood",	"Ebony",	"Eucalyptus",	"Hemlock",
@@ -94,17 +96,20 @@ static char wood[][15] = {
 	"Oak",		"Pine",		"Redwood",	"Rosewood",
 	"Teak",		"Walnut",	"Zebra wood", 	"Persimmon wood",
 };
-#define NWOOD (sizeof wood / 15)
+#define NWOOD (sizeof wood / sizeof(char *))
+int cNWOOD = NWOOD;
 
-static char metal[][10] = {
+char *metal[] = {
 	"Aluminium",	"Bone",		"Brass",	"Bronze",
 	"Copper",	"Chromium",	"Iron",		"Lead",
 	"Magnesium",	"Pewter",	"Platinum",	"Silver",
 	"Steel",	"Tin",		"Titanium",	"Zinc",
 };
-#define NMETAL (sizeof metal / 10)
+#define NMETAL (sizeof metal / sizeof(char *))
+int cNMETAL = NMETAL;
+#define MAX3(a,b,c)     (a > b ? (a > c ? a : c) : (b > c ? b : c))
 
-
+static bool used[MAX3(NCOLORS, NSTONES, NWOOD)];
 
 
 /*
@@ -136,16 +141,18 @@ register int bound;
 
 init_colors()
 {
-    register int i;
-    register char *str;
+    register int i, j;
+
+    for (i = 0; i < NCOLORS; i++)
+	used[i] = FALSE;
 
     for (i = 0 ; i < MAXPOTIONS ; i++)
     {
 	do
-	    str = rainbow[rnd(NCOLORS)];
-	until (isupper(*str));
-	*str = tolower(*str);
-	p_colors[i] = str;
+	    j = rnd(NCOLORS);
+	until (!used[j]);
+	used[j] = TRUE;
+	p_colors[i] = rainbow[j];
 	p_know[i] = FALSE;
 	p_guess[i] = NULL;
 	if (i > 0)
@@ -176,26 +183,41 @@ init_foods()
 
 init_materials()
 {
-    register int i;
+    register int i, j;
     register char *str;
+    static bool metused[NMETAL];
+
+    for (i = 0; i < NWOOD; i++)
+	used[i] = FALSE;
+    for (i = 0; i < NMETAL; i++)
+	metused[i] = FALSE;
 
     for (i = 0 ; i < MAXSTICKS ; i++)
     {
-	do
+	for (;;)
 	    if (rnd(100) > 50)
 	    {
-		str = metal[rnd(NMETAL)];
-		if (isupper(*str))
-			ws_type[i] = "wand";
+		j = rnd(NMETAL);
+		if (!metused[j])
+		{
+		    ws_type[i] = "wand";
+		    str = metal[j];
+		    metused[j] = TRUE;
+		    break;
+		}
 	    }
 	    else
 	    {
-		str = wood[rnd(NWOOD)];
-		if (isupper(*str))
-			ws_type[i] = "staff";
+		j = rnd(NWOOD);
+		if (!used[j])
+		{
+		    ws_type[i] = "staff";
+		    str = wood[j];
+		    used[j] = TRUE;
+		    break;
+		}
 	    }
-	until (isupper(*str));
-	*str = tolower(*str);
+
 	ws_made[i] = str;
 	ws_know[i] = FALSE;
 	ws_guess[i] = NULL;
@@ -565,16 +587,19 @@ init_player()
 
 init_stones()
 {
-    register int i;
+    register int i, j;
     register char *str;
+
+    for (i = 0; i < NSTONES; i++)
+	used[i] = FALSE;
 
     for (i = 0 ; i < MAXRINGS ; i++)
     {
         do
-            str = stones[rnd(NSTONES)];
-	until (isupper(*str));
-	*str = tolower(*str);
-	r_stones[i] = str;
+            j = rnd(NSTONES);
+	until (!used[j]);
+	used[j] = TRUE;
+	r_stones[i] = stones[j];
 	r_know[i] = FALSE;
 	r_guess[i] = NULL;
 	if (i > 0)
