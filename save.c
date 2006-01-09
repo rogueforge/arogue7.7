@@ -262,6 +262,7 @@ char **envp;
     srand(getpid());
     playit();
     /*NOTREACHED*/
+    return(0);
 }
 
 #define ENCWBSIZ	1024
