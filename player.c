@@ -792,7 +792,9 @@ char		*type;		/* type of thing--> spell, prayer, chant */
 	else clearok(cw, TRUE);
     }
 
+#ifdef PC7300
 got_spell:
+#endif
     if (spells[which_spell].s_type == TYP_STICK && 
 	need_dir(STICK, spells[which_spell].s_which)) {
 	    if (!get_dir(&player.t_newpos)) {

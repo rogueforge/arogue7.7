@@ -210,8 +210,6 @@ shoot_ok(ch)
 
 readchar()
 {
-    char c;
-
     fflush(stdout);
     return (wgetch(cw) & 0177);
 }

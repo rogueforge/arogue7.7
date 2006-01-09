@@ -28,13 +28,11 @@ genocide()
 {
     register struct linked_list *ip;
     register struct thing *mp;
-    register int i, nextmonst;
     register struct linked_list *nip;
     register int num_monst = NUMMONST-NUMUNIQUE-1, /* cannot genocide uniques */
 		 pres_monst=1, 
 		 num_lines=2*(lines-3);
     register int which_monst;
-    char monst_name[40];
 
     which_monst = makemonster(FALSE, "Genocide", "wipe out");
     if (which_monst <= 0) {

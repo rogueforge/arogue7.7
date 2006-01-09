@@ -814,7 +814,9 @@ struct object *obj;
     else msg("");
 
 
+#ifdef PC7300
 got_scroll:
+#endif
     /* We've waited our required time. */
     player.t_using = NULL;
     player.t_action = A_NIL;

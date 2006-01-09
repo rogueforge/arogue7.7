@@ -1013,9 +1013,7 @@ u_level()
 
 shell()
 {
-    register int pid;
     register char *sh;
-    int ret_status;
 
     /*
      * Set the terminal back to original mode

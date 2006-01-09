@@ -335,7 +335,6 @@ short monst;
      * Insert player in list if need be
      */
     if (!waswizard) {
-	struct passwd *pp;
 	char *login;
 
 	if (flags != UPDATE) {

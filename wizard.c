@@ -385,7 +385,10 @@ makemonster(showall, label, action)
 bool showall;	/* showall -> show uniques and genocided creatures */
 char *label, *action;
 {
-    register int i, nextmonst;
+#ifdef PC7300
+    register int nextmonst;
+#endif
+    register int i;
     register short which_monst;
     register int num_monst = NUMMONST, pres_monst=1, num_lines=2*(lines-3);
     int max_monster;

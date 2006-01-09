@@ -104,7 +104,7 @@ bool startup;	/* True if equipping the player at the beginning of the game */
 
 	/* Are we equipping the player? */
 	if (startup) {
-	    int ch, wpt;
+	    int wpt;
 
 	    /*
 	     * Give the rogue some weaponry.  

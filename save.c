@@ -152,8 +152,10 @@ char **envp;
 {
     register int inf;
     extern char **environ;
-    char buf[LINELEN],
-	 *newterm;		/* For new terminal type */
+    char buf[LINELEN];
+#ifndef USG5_2
+    char *newterm;		/* For new terminal type */
+#endif
     STAT sbuf2;
     int oldcol, oldline;	/* Old number of columns and lines */
 

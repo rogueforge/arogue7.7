@@ -288,7 +288,7 @@ init_names()
 
 init_player()
 {
-    int stat_total, round, minimum, maximum, ch, i, j, k;
+    int stat_total, round, minimum, maximum, ch, i, j;
     short do_escape, *our_stats[NUMABILITIES-1];
     struct linked_list	*weap_item, *armor_item;
     struct object *obj;
@@ -588,7 +588,6 @@ init_player()
 init_stones()
 {
     register int i, j;
-    register char *str;
 
     for (i = 0; i < NSTONES; i++)
 	used[i] = FALSE;

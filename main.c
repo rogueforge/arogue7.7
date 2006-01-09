@@ -34,7 +34,6 @@ char **argv;
 char **envp;
 {
     register char *env;
-    register struct passwd *pw;
     int lowtime;
     time_t now;
 #ifdef PC7300
@@ -700,11 +699,11 @@ ucount()
  */
 holiday()
 {
+#ifdef CHECKTIME
 	long now;
 	struct tm *localtime();
 	reg struct tm *ntime;
 
-#ifdef CHECKTIME
 
 	time(&now);			/* get the current time */
 	ntime = localtime(&now);
