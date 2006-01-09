@@ -15,8 +15,8 @@
 #include <ctype.h>
 #include "curses.h"
 #include "rogue.h"
-#define	MAXINT	32767
-#define	MININT	-32768
+#define	MAXINT	INT_MAX
+#define	MININT	INT_MIN
 /* 
  * Did we disrupt a spell? 
  */
