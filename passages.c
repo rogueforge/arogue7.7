@@ -356,7 +356,7 @@ register coord *cp;
     coord *exit;
 
     cmov(*cp);
-    addch(rnd(10) < level - 1 && rnd(100) < 20 ? SECRETDOOR : DOOR);
+    addch((rnd(10) < level - 1 && rnd(100) < 20) ? SECRETDOOR : DOOR);
 
     /* Insert the new room into the linked list of rooms */
     newroom = new_item(sizeof(coord));

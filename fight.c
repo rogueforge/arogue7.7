@@ -1081,7 +1081,7 @@ bool pr, points, treasure;
 			msg("You feel uneasy for a moment");
 	}
 	else {
-		long test;	/* For overflow check */
+		unsigned long test;	/* For overflow check */
 		/* 
 		 * Do an overflow check before increasing experience 
 		 */

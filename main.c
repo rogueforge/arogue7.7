@@ -409,7 +409,6 @@ char *s;
  * rnd:
  *	Pick a very random number.
  */
-
 rnd(range)
 register int range;
 {

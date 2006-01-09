@@ -937,7 +937,8 @@ bool runend;	/* At end of a run -- for mazes */
 lower_level(who)
 short who;
 {
-    int fewer, nsides, exp;
+    int fewer, nsides;
+    unsigned int exp;
 
     msg("You suddenly feel less skillful.");
     if (--pstats.s_lvl == 0)
@@ -1046,7 +1047,7 @@ int why;
 
 raise_level()
 {
-    long test;	/* Next level -- be sure it is not an overflow */
+    unsigned long test;	/* Next level -- be sure it is not an overflow */
 
     test = check_level();	/* Get next boundary */
 

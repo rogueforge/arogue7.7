@@ -83,7 +83,7 @@ affect()
     }
     /* Can cleric kill it? */
     if (lvl >= 3 * tp->t_stats.s_lvl) {
-	long test;	/* For overflow check */
+	unsigned long test;	/* For overflow check */
 
 	msg("You have destroyed %s%s.", see ? "the " : "it", see ? mname : "");
 	test = pstats.s_exp + tp->t_stats.s_exp;
@@ -98,7 +98,7 @@ affect()
     /* Can cleric turn it? */
     if (rnd(100) + 1 >
 	 (100 * ((2 * tp->t_stats.s_lvl) - lvl)) / lvl) {
-	long test;	/* Overflow test */
+	unsigned long test;	/* Overflow test */
 
 	/* Make the monster flee */
 	turn_on(*tp, WASTURNED);	/* No more fleeing after this */
@@ -503,7 +503,7 @@ steal()
 	 5*(tp->t_stats.s_lvl - 3))) {
 	register struct linked_list *s_item, *pack_ptr;
 	int count = 0;
-	long test;	/* Overflow check */
+	unsigned long test;	/* Overflow check */
 
 	s_item = NULL;	/* Start stolen goods out as nothing */
 
