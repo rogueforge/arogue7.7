@@ -98,7 +98,7 @@ command()
 		    msg("You can move again.");
 		}
 
-		if (player.t_action != A_NIL) ch = player.t_action;
+		if (player.t_action != A_NIL) ch = (char) player.t_action;
 		else if (running) {
 		    char scratch;
 
