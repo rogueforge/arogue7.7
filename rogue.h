@@ -1299,3 +1299,4 @@ extern int  land(), wghtchk(), res_strength(int), undance(), cloak_charge(struct
 extern struct delayed_action d_list[MAXDAEMONS];
 extern struct delayed_action f_list[MAXFUSES];
 #define CCHAR(x) ( (char) (x & A_CHARTEXT) )
+extern char *md_gethostname(), *md_getusername();
