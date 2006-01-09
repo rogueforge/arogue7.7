@@ -304,7 +304,7 @@ int range;
 			    ret.y < 1 || ret.y > lines - 3)
 				continue; /* off the screen? */
 
-			ch = winat(ret.y, ret.x);
+			ch = CCHAR( winat(ret.y, ret.x) );
 
 			/*
 			 * Check to make certain the spot is valid
@@ -699,7 +699,7 @@ bool runend;	/* At end of a run -- for mazes */
 	    if (y < 1 || y > lines - 3) continue;
 
 	    /* See what's there -- ignore monsters, just see what they're on */
-	    savech = mvwinch(mw, y, x);
+	    savech = CCHAR( mvwinch(mw, y, x) );
 	    waddch(mw, ' ');
 	    ch = show(y, x);
 	    mvwaddch(mw, y, x, savech);	/* Restore monster */
@@ -756,7 +756,7 @@ bool runend;	/* At end of a run -- for mazes */
 			mvwaddch(cw, y, x, in_room ? ' ' : PASSAGE);
 
 			/* If we found a monster, set it to darkness! */
-			if (it) (THINGPTR(it))->t_oldch = mvwinch(cw, y, x);
+			if (it) (THINGPTR(it))->t_oldch = CCHAR( mvwinch(cw, y, x) );
 		}
 		
 	    /* Moving out of a corridor? */
@@ -800,7 +800,7 @@ bool runend;	/* At end of a run -- for mazes */
 
 		if (it) {
 		    tp = THINGPTR(it);
-		    tp->t_oldch = mvinch(y, x);
+		    tp->t_oldch = CCHAR( mvinch(y, x) );
 		    if (isatrap(tp->t_oldch)) {
 			register struct trap *trp = trap_at(y, x);
 
@@ -1013,7 +1013,7 @@ int why;
     msg("Where do you wish to %s to? (* for help) ", action);
     c = get_coordinates();
     mpos = 0;
-    which = winat(c.y, c.x);
+    which = CCHAR( winat(c.y, c.x) );
     switch (which) {
 	default:
 	    if (!isrock(which) || off(player, CANINWALL)) break;

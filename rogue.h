@@ -1298,3 +1298,4 @@ extern char *rainbow[], *stones[], *wood[], *metal[];
 extern int  land(), wghtchk(), res_strength(int), undance(), cloak_charge(struct object *);
 extern struct delayed_action d_list[MAXDAEMONS];
 extern struct delayed_action f_list[MAXFUSES];
+#define CCHAR(x) ( (char) (x & A_CHARTEXT) )

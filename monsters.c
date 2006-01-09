@@ -226,7 +226,7 @@ bool max_monster;
     tp->t_dest = NULL;
     tp->t_name = NULL;
     tp->t_pos = tp->t_oldpos = *cp;
-    tp->t_oldch = mvwinch(cw, cp->y, cp->x);
+    tp->t_oldch = CCHAR( mvwinch(cw, cp->y, cp->x) );
     mvwaddch(mw, cp->y, cp->x, tp->t_type);
     mp = &monsters[tp->t_index];
 

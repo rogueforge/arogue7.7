@@ -105,7 +105,7 @@ command()
 		    /* If in a corridor or maze, if we are at a turn with
 		     * only one way to go, turn that way.
 		     */
-		    scratch = winat(hero.y, hero.x);
+		    scratch = CCHAR( winat(hero.y, hero.x) );
 		    if ((scratch==PASSAGE||scratch==DOOR||levtype==MAZELEV)  &&
 			off(player, ISHUH)				     && 
 			off(player, ISBLIND)) {
@@ -213,7 +213,7 @@ command()
 			if (add_pack(NULL, FALSE)) {
 			    char tch;
 
-			    tch = mvwinch(stdscr, hero.y, hero.x);
+			    tch = CCHAR( mvwinch(stdscr, hero.y, hero.x) );
 			    if (tch != FLOOR && tch != PASSAGE) {
 			        player.t_action = A_PICKUP; /*get more */
 			        player.t_no_move += 2 * movement(&player);
@@ -659,9 +659,9 @@ register bool is_thief, door_chime;
 		continue;
 
 	    /* Mch and ch will be the same unless there is a monster here */
-	    mch = winat(y, x);
-	    ch = mvwinch(stdscr, y, x);
-	    sch = mvwinch(cw, y, x);	/* What's on the screen */
+	    mch = CCHAR( winat(y, x) );
+	    ch = CCHAR( mvwinch(stdscr, y, x) );
+	    sch = CCHAR( mvwinch(cw, y, x) );	/* What's on the screen */
 
 	    if (door_chime == FALSE && isatrap(ch)) {
 		    register struct trap *tp;
@@ -905,7 +905,7 @@ register char ch;
 d_level()
 {
     bool no_phase=FALSE;
-    char position = winat(hero.y, hero.x);
+    char position = CCHAR( winat(hero.y, hero.x) );
 
 
     /* If we are on a trading post, go to a trading post level. */

@@ -71,7 +71,7 @@ bool fresh;
 	    ch = rnd_terrain();
 	    addch(ch);
 	}
-	else ch = mvinch(basey, basex);
+	else ch = CCHAR( mvinch(basey, basex) );
 
 	curx += deltax;
 
@@ -98,10 +98,10 @@ bool fresh;
 	    left_pos = curx - deltax;
 	    top_pos = cury - deltay;
 
-	    left = mvinch(cury, left_pos);
-	    top_left = mvinch(top_pos, left_pos);
-	    top = mvinch(top_pos, curx);
-	    top_right = mvinch(top_pos, curx + deltax);
+	    left = CCHAR( mvinch(cury, left_pos) );
+	    top_left = CCHAR( mvinch(top_pos, left_pos) );
+	    top = CCHAR( mvinch(top_pos, curx) );
+	    top_right = CCHAR( mvinch(top_pos, curx + deltax) );
 
 	    /* Put the piece of terrain on the map */
 	    mvaddch(cury, curx, get_terrain(left, top_left, top, top_right));

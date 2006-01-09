@@ -369,7 +369,7 @@ register bool flee; /* True if running away or player is inaccessible in wall */
      * of the room, the monster would already be on the best door out;
      * so he would never move.
      */
-    if ((sch = mvwinch(stdscr, th->t_pos.y, th->t_pos.x)) == DOOR ||
+    if ((sch = CCHAR( mvwinch(stdscr, th->t_pos.y, th->t_pos.x) )) == DOOR ||
 	sch == SECRETDOOR || sch == PASSAGE) {
 	rer = NULL;
     }
@@ -398,7 +398,7 @@ register bool flee; /* True if running away or player is inaccessible in wall */
 	char dch='\0';				/* Door character */
 
 	if (th->t_doorgoal)
-	    dch = mvwinch(stdscr, th->t_doorgoal->y, th->t_doorgoal->x);
+	    dch = CCHAR( mvwinch(stdscr, th->t_doorgoal->y, th->t_doorgoal->x) );
 	    
 	/* Do we have a valid goal? */
 	if ((dch == PASSAGE || dch == DOOR) &&  /* A real door */
@@ -422,7 +422,7 @@ register bool flee; /* True if running away or player is inaccessible in wall */
 	    exitx = exit->x;
 
 	    /* Make sure it is a real door */
-	    dch = mvwinch(stdscr, exity, exitx);
+	    dch = CCHAR( mvwinch(stdscr, exity, exitx) );
 	    if (dch == PASSAGE || dch == DOOR) {
 		/* Don't count a door if we are fleeing from someone and
 		 * he is standing on it.  Also, don't count it if he is

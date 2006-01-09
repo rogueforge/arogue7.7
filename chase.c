@@ -93,7 +93,7 @@ register struct thing *tp;
 	mvwaddch(cw, tp->t_pos.y, tp->t_pos.x, tp->t_oldch);
 
 	/* Move it to the new space */
-	tp->t_oldch = mvwinch(cw, y, x);
+	tp->t_oldch = CCHAR( mvwinch(cw, y, x) );
 
 	/* Display the creature if our hero can see it */
 	if (cansee(y, x) &&
@@ -110,7 +110,7 @@ register struct thing *tp;
 	tp->t_pos.x = x;
 
 	/* If the monster is on a trap, trap it */
-	rch = mvinch(y, x);
+	rch = CCHAR( mvinch(y, x) );
 	if (isatrap(rch)) {
 	    if (cansee(y, x)) tp->t_oldch = rch;
 	    be_trapped(tp, &(tp->t_pos));
@@ -251,7 +251,7 @@ bool flee; /* True if destination (ee) is player and monster is running away
 		 * Don't look in our spot or where we were.
 		 */
 		if (!ce(tryp, *er) && !ce(tryp, tp->t_oldpos) &&
-		    isalpha(mch = mvwinch(mw, y, x))) {
+		    isalpha(mch = CCHAR( mvwinch(mw, y, x) ) )) {
 		    int test_dist;
 
 		    test_dist = DISTANCE(y, x, ee->y, ee->x);
@@ -267,7 +267,7 @@ bool flee; /* True if destination (ee) is player and monster is running away
 		/* Can we move onto the spot? */	
 		if (!diag_ok(er, &tryp, tp)) continue;
 
-		ch = mvwinch(cw, y, x);	/* Screen character */
+		ch = CCHAR( mvwinch(cw, y, x) );	/* Screen character */
 
 		/*
 		 * Stepping on player is NOT okay if we are fleeing.
@@ -694,13 +694,13 @@ register struct thing *th;
     }
 
 
-    rch = mvwinch(stdscr, old_pos.y, old_pos.x); 
+    rch = CCHAR( mvwinch(stdscr, old_pos.y, old_pos.x) ); 
     if (th->t_oldch == floor && rch != floor && !isatrap(rch))
 	mvwaddch(cw, old_pos.y, old_pos.x, rch);
     else
 	mvwaddch(cw, old_pos.y, old_pos.x, th->t_oldch);
-    sch = mvwinch(cw, ch_ret.y, ch_ret.x); /* What player sees */
-    rch = mvwinch(stdscr, ch_ret.y, ch_ret.x); /* What's really there */
+    sch = CCHAR( mvwinch(cw, ch_ret.y, ch_ret.x) ); /* What player sees */
+    rch = CCHAR( mvwinch(stdscr, ch_ret.y, ch_ret.x) ); /* What's really there */
 
     /* If we have a tunneling monster, it may be making a tunnel */
     if (on(*th, CANTUNNEL)	&&
@@ -789,7 +789,7 @@ register struct thing *th;
     if (!ce(ch_ret, old_pos)) th->t_oldpos = old_pos;
 
     /* If the monster is on a trap, trap it */
-    sch = mvinch(ch_ret.y, ch_ret.x);
+    sch = CCHAR( mvinch(ch_ret.y, ch_ret.x) );
     if (isatrap(sch)) {
 	if (cansee(ch_ret.y, ch_ret.x)) th->t_oldch = sch;
 	be_trapped(th, &ch_ret);
@@ -904,7 +904,7 @@ register coord *shooting;
     ery += dy;
     erx += dx;
     while ((ery != eey) || (erx != eex)) {
-	switch (ch = winat(ery, erx)) {
+	switch (ch = CCHAR( winat(ery, erx) )) {
 	    case '|':
 	    case '-':
 	    case WALL:

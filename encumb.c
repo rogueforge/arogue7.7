@@ -170,7 +170,7 @@ wghtchk()
 
 	inwhgt = TRUE;
 	if (pstats.s_pack > pstats.s_carry) {
-	    ch = mvwinch(stdscr, hero.y, hero.x);
+	    ch = CCHAR( mvwinch(stdscr, hero.y, hero.x) );
 	    if((ch != FLOOR && ch != PASSAGE)) {
 		extinguish(wghtchk);
 		fuse(wghtchk,TRUE,1,AFTER);

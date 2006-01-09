@@ -303,7 +303,7 @@ bool is_scroll;
 	    for (i = 1; i < lines-2; i++)
 		for (j = 0; j < cols; j++)
 		{
-		    switch (nch = ch = mvwinch(hw, i, j))
+		    switch (nch = ch = CCHAR( mvwinch(hw, i, j) ))
 		    {
 			case SECRETDOOR:
 			    nch = secretdoor (i, j);

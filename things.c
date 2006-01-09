@@ -385,7 +385,7 @@ struct linked_list *item;
 	    }
 	}
 
-	switch(ch = mvwinch(stdscr, hero.y, hero.x)) {
+	switch(ch = CCHAR(mvwinch(stdscr, hero.y, hero.x))) {
 	case PASSAGE: 
 	case SCROLL:
 	case POTION:

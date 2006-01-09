@@ -255,7 +255,7 @@ int flags;
 	    mvwaddch(mw, y, x, ' ');
 	    mvwaddch(mw, tp->t_pos.y, tp->t_pos.x, tp->t_type);
 	    if (tp->t_pos.y != y || tp->t_pos.x != x)
-		tp->t_oldch = mvwinch(cw, tp->t_pos.y, tp->t_pos.x);
+		tp->t_oldch = CCHAR( mvwinch(cw, tp->t_pos.y, tp->t_pos.x) );
 	    /*
 	     * check to see if room that creature appears in should
 	     * light up
@@ -327,7 +327,7 @@ int flags;
 
 	    direction->y += hero.y;
 	    direction->x += hero.x;
-	    ch = winat(direction->y, direction->x);
+	    ch = CCHAR( winat(direction->y, direction->x) );
 	    if (isalpha(ch))
 	    {
 		strike = *obj;
@@ -535,7 +535,7 @@ int flags;
 		    for(m2=tp->t_pos.y-1 ; m2<=tp->t_pos.y+1 ; m2++) {
 			if (m1 == hero.x && m2 == hero.y)
 			    continue;
-			ch = winat(m2,m1);
+			ch = CCHAR( winat(m2,m1) );
 			if (shoot_ok(ch)) {
 			    mp.x = m1;	/* create it */
 			    mp.y = m2;
@@ -898,9 +898,9 @@ int damage;
     bounces = 0;	/* No bounces yet */
     for (y = 0; y < BOLT_LENGTH && !used; y++)
     {
-	ch = winat(pos.y, pos.x);
+	ch = CCHAR( winat(pos.y, pos.x) );
 	spotpos[y].place = pos;
-	spotpos[y].oldch = mvwinch(cw, pos.y, pos.x);
+	spotpos[y].oldch = CCHAR( mvwinch(cw, pos.y, pos.x) );
 
 	/* Are we at hero? */
 	if (ce(pos, hero)) goto at_hero;
@@ -916,8 +916,8 @@ int damage;
 		    dir.x = -dir.x;
 		}
 		else {
-		    char chx = mvinch(pos.y-dir.y, pos.x),
-			 chy = mvinch(pos.y, pos.x-dir.x);
+		    char chx = CCHAR( mvinch(pos.y-dir.y, pos.x) ),
+			 chy = CCHAR( mvinch(pos.y, pos.x-dir.x) );
 		    bool anychange = FALSE; /* Did we change anthing */
 
 		    if (chy == WALL || chy == SECRETDOOR ||
