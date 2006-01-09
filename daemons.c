@@ -207,7 +207,6 @@ unphase()
  *	Player can no longer fly
  */
 
-void
 land()
 {
     turn_off(player, ISFLY);
@@ -236,7 +235,6 @@ sight()
  *	Restore player's strength
  */
 
-void
 res_strength(howmuch)
 int howmuch;
 {
@@ -463,7 +461,7 @@ register struct object *obj;
 /*
  * otto's irresistable dance wears off 
  */
-void
+
 undance()
 {
     turn_off(player, ISDANCE);
@@ -568,7 +566,7 @@ unskill()
 /*
  * charge up the cloak of Emori
  */
-void
+
 cloak_charge(obj)
 register struct object *obj;
 {
