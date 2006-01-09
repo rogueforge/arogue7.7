@@ -40,6 +40,8 @@ extern char toupper();
 /*
  * Maximum number of different things
  */
+#define MAXDAEMONS	10
+#define MAXFUSES	20
 #define	MAXROOMS	9
 #define	MAXTHINGS	9
 #define	MAXOBJ		9
@@ -1032,6 +1034,7 @@ struct thing {
     struct linked_list *t_using;	/* What the thing is using */
     struct stats t_stats;		/* Physical description */
     struct stats maxstats;		/* maximum(or initial) stats */
+    int t_reserved;
 };
 
 /*
@@ -1110,6 +1113,16 @@ struct quill {
     short s_cost;		/* cost of writing it */
 };
 
+struct delayed_action {
+	int d_type;
+	int (*d_func)();
+	union {
+	    int d_arg;
+	    void *d_varg;
+	};
+	int d_time;
+} ;
+
 struct linked_list	*find_mons(), *find_obj(), *get_item(), *new_item(),
 			*new_thing(), *wake_monster(), *get_hurl(), 
 			*spec_item(), *creat_item(), *wield_weap();
@@ -1138,9 +1151,9 @@ bool	blue_light(), can_blink(), creat_mons(), add_pack(),
 	straight_shot(), maze_view(), lit_room(), get_delta(), save_file(),
 	save_game(), m_use_it(), m_use_pack(), get_dir(), need_dir();
 long	lseek(), check_level();
-void	genmonsters(), land(), undance(), cloak_charge(),
+void	genmonsters(), 
 	add_intelligence(), add_strength(), add_wisdom(), add_dexterity(),
-	add_constitution(), add_charisma(), res_intelligence(), res_strength(),
+	add_constitution(), add_charisma(), res_intelligence(), 
 	res_wisdom(), res_dexterity(), res_constitution(), res_charisma();
 
 
@@ -1163,7 +1176,7 @@ extern struct linked_list *mlist;	/* List of monsters on the level */
 extern struct linked_list *tlist;	/* list of monsters fallen down traps */
 extern struct death_type deaths[];	/* all the ways to die */
 extern struct thing player;		/* The rogue */
-extern struct monster monsters[];	/* The initial monster states */
+extern struct monster monsters[NUMMONST+1];	/* The initial monster states */
 extern struct linked_list *lvl_obj;	/* List of objects on this level */
 extern struct linked_list *monst_dead;	/* Indicates monster that got killed */
 extern struct object *cur_weapon;	/* Which weapon he is weilding */
@@ -1280,3 +1293,8 @@ extern char *retstr;
 extern LEVTYPE levtype;
 extern void (*add_abil[NUMABILITIES])(); /* Functions to change abilities */
 extern void (*res_abil[NUMABILITIES])(); /* Functions to change abilities */
+extern int  cNCOLORS, cNWOOD, cNMETAL, cNSTONES;
+extern char *rainbow[], *stones[], *wood[], *metal[];
+extern int  land(), wghtchk(), res_strength(int), undance(), cloak_charge(struct object *);
+extern struct delayed_action d_list[MAXDAEMONS];
+extern struct delayed_action f_list[MAXFUSES];
