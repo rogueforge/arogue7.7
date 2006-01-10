@@ -217,6 +217,7 @@ LEVTYPE	ltype;		/* designates type of level to create */
     /*
      * Free up the monsters on the last level
      */
+    t_free_list(monst_dead);
     t_free_list(mlist);
     o_free_list(lvl_obj);		/* Free up previous objects (if any) */
     for (rp = rooms; rp < &rooms[MAXROOMS]; rp++)
@@ -298,7 +299,7 @@ LEVTYPE	ltype;		/* designates type of level to create */
 		attach(rooms[rm].r_fires, fire_item);
 		rooms[rm].r_flags |= HASFIRE;
 	    }
-
+	    turn_off(*tp,ISELSEWHERE);
 	    detach(tlist, item);
 	    attach(mlist, item);
 	}

@@ -13,6 +13,7 @@
  */
 
 #include <ctype.h>
+#include <limits.h>
 #include "curses.h"
 #include "rogue.h"
 #define	MAXINT	INT_MAX
@@ -781,7 +782,7 @@ register struct room *rer, *ree;
 runners(segments)
 int segments;    /* Number of segments since last called */
 {
-    register struct linked_list *item, *nitem;
+    register struct linked_list *item;
     register struct thing *tp;
     register min_time = 20;	/* Minimum time until a monster can act */
 
@@ -796,9 +797,24 @@ int segments;    /* Number of segments since last called */
      *	     end in case he killed the next one.
      */
 
-    for (item = mlist; item != NULL; item = nitem) {
-	nitem = next(item); /* Get next item now since monster may disappear */
+    for (item = mlist; item != NULL; item = next(item))	{
 	tp = THINGPTR(item);
+	turn_on(*tp, ISREADY);
+    }
+
+    for (;;) {
+
+	for (item = mlist; item != NULL; item = next(item)) {
+	    tp = THINGPTR(item);
+
+	    if (on(*tp, ISREADY))
+		break;
+	}
+
+	if (item == NULL)
+	    break;
+
+	turn_off(*tp, ISREADY);
 
 	/* If we are not awake, just skip us */
 	if (off(*tp, ISRUN) && off(*tp, ISHELD)) continue;
@@ -834,18 +850,16 @@ int segments;    /* Number of segments since last called */
 	/* Heal the creature if it's not in the middle of some action */
 	if (tp->t_action == A_NIL) doctor(tp);
 
-	monst_dead = NULL; /* Indicate that this monster is alive */
-
-	while (monst_dead != item &&
+	while (off(*tp,ISELSEWHERE) &&
+	    off(*tp,ISDEAD) &&
 	       tp->t_no_move <= 0 && off(*tp, ISHELD) && on(*tp, ISRUN)) {
 	    /* Let's act (or choose an action if t_action = A_NIL) */
 	    m_act(tp);
 	}
 
-	if (monst_dead != item) {
+	if (off(*tp,ISELSEWHERE) && off(*tp,ISDEAD)) {
 	    if (tp->t_no_move < min_time) min_time = tp->t_no_move;
 	    if (tp->t_quiet < 0) tp->t_quiet = 0;
-	    nitem = next(item);	/* get next monster since this is valid */
 	}
     }
     return(min_time);

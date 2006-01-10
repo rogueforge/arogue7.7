@@ -473,7 +473,6 @@ register struct thing *tp;
 
 	/* Get rid of the monster */
 	killed(seller, FALSE, FALSE, FALSE);
-	monst_dead = seller;
 	return;
     }
 
@@ -493,7 +492,6 @@ register struct thing *tp;
 
 	/* Get rid of the monster */
 	killed(seller, FALSE, FALSE, FALSE);
-	monst_dead = seller;
 	return;
     }
 
@@ -508,7 +506,6 @@ register struct thing *tp;
     /* Get rid of the monster */
     if (item != NULL) detach(tp->t_pack, item);	/* Take it out of the pack */
     killed(seller, FALSE, FALSE, FALSE);
-    monst_dead = seller;
 
     if (item == NULL) return;
 
