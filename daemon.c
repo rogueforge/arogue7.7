@@ -130,6 +130,9 @@ reg int (*func)();
 	 * Take it out of the list
 	 */
 	dev->d_type = EMPTY;
+	dev->d_arg  = NULL;
+	dev->d_func = NULL;
+	dev->d_time = 0;
 	demoncnt -= 1;			/* update count */
 }
 
@@ -203,6 +206,9 @@ reg int (*func)();
 	if ((wire = find_slot(func)) == NULL)
 		return;
 	wire->d_type = EMPTY;
+	wire->d_func = NULL;
+	wire->d_arg = NULL;
+	wire->d_time = 0;
 	fusecnt -= 1;
 }
 
@@ -227,7 +233,8 @@ reg int flag;
 	    if(flag == wire->d_type && wire->d_time > 0	&&
 	      --wire->d_time == 0) {
 		wire->d_type = EMPTY;
-		(*wire->d_func)(wire->d_arg);
+		if (wire->d_func != NULL)
+		    (*wire->d_func)(wire->d_arg);
 		fusecnt -= 1;
 	    }
 	}
