@@ -134,15 +134,21 @@ save_file(savefd)
 register int savefd;
 {
     register unsigned num_to_write, num_written;
+    FILE *savef;
+    int ret;
 
     wmove(cw, lines-1, 0);
     draw(cw);
     lseek(savefd, 0L, 0);
     fstat(savefd, &sbuf);
-    num_to_write = 0;
+    num_to_write = strlen(version) + 1;
     num_written = ENCWRITE(version, num_to_write, savefd);
-    close(savefd);
-    if (num_to_write == num_written) return(TRUE);
+    sprintf(prbuf,"%d x %d\n", LINES, COLS);
+    ENCWRITE(prbuf,80,savefd);
+    savef = fdopen(savefd,"wb");
+    ret = rs_save_file(savef);
+    fclose(savef);
+    if (num_to_write == num_written && ret == 0) return(TRUE);
     else return(FALSE);
 }
 
@@ -174,11 +180,17 @@ char **envp;
 	printf("Sorry, saved game is out of date.\n");
 	return FALSE;
     }
-
+    ENCREAD(buf, 80, inf);
+    sscanf(buf, "%d x %d\n", &lines, &cols);
     fstat(inf, &sbuf2);
     fflush(stdout);
-    lseek(inf, 0L, 0);
-    ENCREAD(version, (unsigned int) sbuf2.st_size, inf);
+    
+    if (rs_restore_file(inf) == FALSE)
+    {
+	printf("Cannot restore file\n");
+	close(inf);
+	return(FALSE);
+    }
 
     /*
      * Get the lines and columns from the previous game
@@ -220,38 +232,15 @@ char **envp;
     if (cols > 85) cols = 85;
     if (lines > 24) lines = 24;
 
-    /*
-     * we do not close the file so that we will have a hold of the
-     * inode for as long as possible
-     */
-
-    if (!wizard) {
-	if (sbuf2.st_ino != sbuf.st_ino || sbuf2.st_dev != sbuf.st_dev) {
-	    printf("Sorry, saved game is not in the same file.\n");
-	    return FALSE;
-	}
-#ifndef NOCHECKACCESS
-	else if (sbuf2.st_ctime - sbuf.st_ctime > FUDGE_TIME) {
-	    printf("Sorry, file has been touched.\n");
-	    return FALSE;
-	}
-#endif
-    }
     mpos = 0;
     mvwprintw(msgw, 0, 0, "%s: %s", file, ctime(&sbuf2.st_mtime));
 
     /*
      * defeat multiple restarting from the same place
      */
-    if (!wizard) {
-	if (sbuf2.st_nlink != 1) {
-	    printf("Cannot restore from a linked file\n");
-	    return FALSE;
-	}
-	else if (unlink(file) < 0) {
-	    printf("Cannot unlink file\n");
-	    return FALSE;
-	}
+    if (!wizard && md_unlink_open_file(file, inf) < 0) {
+	printf("Cannot unlink file\n");
+	return FALSE;
     }
 
     environ = envp;
