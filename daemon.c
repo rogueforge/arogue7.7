@@ -130,7 +130,7 @@ reg int (*func)();
 	 * Take it out of the list
 	 */
 	dev->d_type = EMPTY;
-	dev->d_arg  = NULL;
+	dev->d_arg  = 0;
 	dev->d_func = NULL;
 	dev->d_time = 0;
 	demoncnt -= 1;			/* update count */
@@ -207,7 +207,7 @@ reg int (*func)();
 		return;
 	wire->d_type = EMPTY;
 	wire->d_func = NULL;
-	wire->d_arg = NULL;
+	wire->d_arg = 0;
 	wire->d_time = 0;
 	fusecnt -= 1;
 }
