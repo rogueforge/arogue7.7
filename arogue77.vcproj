@@ -257,6 +257,12 @@
 		<File
 			RelativePath="aguide.mm">
 		</File>
+		<File
+			RelativePath="arogue77.doc">
+		</File>
+		<File
+			RelativePath="arogue77.html">
+		</File>
 	</Files>
 	<Globals>
 	</Globals>
