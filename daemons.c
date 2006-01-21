@@ -235,6 +235,7 @@ sight()
  *	Restore player's strength
  */
 
+void
 res_strength(howmuch)
 int howmuch;
 {
