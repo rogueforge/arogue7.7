@@ -16,133 +16,134 @@
 # Makefile for rogue
 #
 
+
+DISTNAME=arogue7.7.1
+PROGRAM=arogue77
+
+O=o
+
 HDRS=	rogue.h mach_dep.h network.h
-OBJS=	vers.o		\
-	actions.o	\
-	chase.o		\
-	command.o	\
-	daemon.o	\
-	daemons.o	\
-	eat.o		\
-	effects.o	\
-	fight.o		\
-	encumb.o	\
-	init.o		\
-	io.o		\
-	list.o		\
-	main.o		\
-	maze.o		\
-	misc.o		\
-	monsters.o	\
-	move.o		\
-	new_level.o	\
-	options.o	\
-	outside.o	\
-	pack.o		\
-	passages.o	\
-	player.o	\
-	potions.o	\
-	rings.o		\
-	rip.o		\
-	rooms.o		\
-	save.o		\
-	scrolls.o	\
-	sticks.o	\
-	things.o	\
-	trader.o	\
-	util.o		\
-	weapons.o	\
-	wear.o		\
-	wizard.o	\
-	rogue.o	
 
-CFILES=	vers.c		\
-	actions.c	\
-	chase.c		\
-	command.c	\
-	daemon.c	\
-	daemons.c	\
-	eat.c		\
-	effects.c	\
-	fight.c		\
-	encumb.c	\
-	init.c		\
-	io.c		\
-	list.c		\
-	main.c		\
-	maze.c		\
-	misc.c		\
-	monsters.c	\
-	move.c		\
-	new_level.c	\
-	options.c	\
-	outside.c	\
-	pack.c		\
-	passages.c	\
-	player.c	\
-	potions.c	\
-	rings.c		\
-	rip.c		\
-	rooms.c		\
-	save.c		\
-	scrolls.c	\
-	sticks.c	\
-	things.c	\
-	trader.c	\
-	util.c		\
-	weapons.c	\
-	wear.c		\
-	wizard.c	\
-	rogue.c	
+OBJS1 =	vers.$(O) actions.$(O) chase.$(O) command.$(O) daemon.$(O) \
+	daemons.$(O) eat.$(O) effects.$(O) encumb.$(O) fight.$(O) init.$(O) \
+        io.$(O) list.$(O) main.$(O) maze.$(O) mdport.$(O) misc.$(O) \
+        monsters.$(O)
+OBJS2 = move.$(O) new_level.$(O) options.$(O) outside.$(O) pack.$(O) \
+        passages.$(O) player.$(O) potions.$(O) rings.$(O) rip.$(O) rogue.$(O) \
+        rooms.$(O) save.$(O) scrolls.$(O) state.$(O) sticks.$(O) things.$(O) \
+        trader.$(O) util.$(O) weapons.$(O) wear.$(O) wizard.$(O) xcrypt.$(O)
+OBJS  =	$(OBJS1) $(OBJS2)
 
+CFILES=	vers.c actions.c chase.c command.c daemon.c \
+	daemons.c eat.c effects.c encumb.c fight.c init.c \
+        io.c list.c main.c maze.c mdport.c misc.c monsters.c \
+        move.c new_level.c options.c outside.c pack.c \
+	passages.c player.c potions.c rings.c rip.c rogue.c \
+	rooms.c save.c scrolls.c state.c sticks.c things.c \
+	trader.c util.c weapons.c wear.c wizard.c xcrypt.c
+MISC_C=	
+DOCSRC= aguide.mm
+DOCS  = $(PROGRAM).doc $(PROGRAM).html
+MISC  =	Makefile $(MISC_C) LICENSE.TXT $(PROGRAM).sln $(PROGRAM).vcproj $(DOCS)\
+        $(DOCSRC)
 
-# Define -DUSG5_2 as an option to CFLAGS if you are running System V Release 2.
-# Define -DUSG5_0 as an option to CFLAGS if you are running System V Release 0.
-# For a BSD installation, the makefile will automatically set the -DBSD option.
-#
-# There are ifdefs in the code for PC7300.  Do NOT define this flag unless you
-# have the modified libtam.a package.  This package is not currently available
-# in the Toolchest or TOADS database.  Rogue will run on the UNIX PC without
-# it, but it will not use the hardware windowing features.  Be sure, though, to
-# set -DUSG5_0 (for PC releases at least through 3.0)..
-#
-# Use the -g option only if you want the symbol table available for debugging.
-#
-CFLAGS=-c -O -DUSG5_2
-LDFLAGS=-s
-CC=gcc
+CC    = gcc
+ROPTS = -DUSG5_2
+COPTS = -O3
+CFLAGS= $(COPTS) $(ROPTS) 
+LIBS =	-lcurses
+RM    = rm -f
 
-# For System V Release 2, curses and terminfo are available via the -lcurses
-# library call.  If that is not available, set CURSESLIB to the path name
-# of the archive file containing your curses library and TERMLIB to the path
-# name of the archive file containing your termcap or terminfo library.
-# With the UNIX PC, through release 3.0 (at least), set CURSESLIB to -lcurses
-# and TERMLIB to -ltermlib
-#
-# Note that for System V Release 2, -lcurses automatically includes
-# the terminfo library.  For BSD systems, the makefile takes care
-# of including the curses and termcap libraries.
-#
-CURSESLIB=-lcurses
-TERMLIB=
-SHLIB=
+.SUFFIXES: .obj
+
+.c.obj:
+	$(CC) $(CFLAGS) /c $*.c
+    
+$(PROGRAM): $(HDRS) $(OBJS)
+	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(LIBS) -o $@
+    
+clean:
+	$(RM) $(OBJS1)
+	$(RM) $(OBJS2)
+	$(RM) core a.exe a.out a.exe.stackdump $(PROGRAM) $(PROGRAM).exe $(PROGRAM).lck
+	$(RM) $(PROGRAM).tar $(PROGRAM).tar.gz $(PROGRAM).zip 
+    
+dist.src:
+	make clean
+	tar cf $(DISTNAME)-src.tar $(CFILES) $(HDRS) $(MISC)
+	gzip -f $(DISTNAME)-src.tar
+
+doc.nroff:
+	tbl aguide.mm | nroff -mm | colcrt - > arogue77.doc
+
+doc.groff:
+	groff -P-c -t -mm -Tascii aguide.mm | sed -e 's/.\x08//g' > arogue77.doc
+	groff -t -mm -Thtml aguide.mm > arogue77.ht
+
+dist.irix:
+	make clean
+	make CC=cc COPTS="-woff 1116 -O3" $(PROGRAM)
+	tar cf $(DISTNAME)-irix.tar $(PROGRAM) LICENSE.TXT $(DOCS)
+	gzip -f $(DISTNAME)-irix.tar
+
+dist.aix:
+	make clean
+	make CC=xlc COPTS="-qmaxmem=16768 -O3 -qstrict" $(PROGRAM)
+	tar cf $(DISTNAME)-aix.tar $(PROGRAM) LICENSE.TXT $(DOCS)
+	gzip -f $(DISTNAME)-aix.tar
+
+dist.linux:
+	make clean
+	make $(PROGRAM)
+	tar cf $(DISTNAME)-linux.tar $(PROGRAM) LICENSE.TXT $(DOCS)
+	gzip -f $(DISTNAME)-linux.tar
+	
+dist.interix:
+	@$(MAKE) clean
+	@$(MAKE) COPTS="-ansi" $(PROGRAM)
+	tar cf $(DISTNAME)-interix.tar $(PROGRAM) LICENSE.TXT $(DOCS)
+	gzip -f $(DISTNAME)-interix.tar
+	
+dist.cygwin:
+	@$(MAKE) --no-print-directory clean
+	@$(MAKE) --no-print-directory $(PROGRAM)
+	tar cf $(DISTNAME)-cygwin.tar $(PROGRAM).exe LICENSE.TXT $(DOCS)
+	gzip -f $(DISTNAME)-cygwin.tar
 
 #
-# If you have fixes to the terminfo routines, define them in TERMOBJ.
-# For instance, the standard terminfo library does not erase to the end of
-# the line correctly for terminals without a built-in clear-to-end-of-line
-# feature.  So we use a replacement:
+# Use MINGW32-MAKE to build this target
 #
-# TERMOBJ=$(HOME)/src/rogue/terminfo/clreolinln.o
+dist.mingw32:
+	@$(MAKE) --no-print-directory RM="cmd /c del" clean
+	@$(MAKE) --no-print-directory LIBS="-lpdcurses" $(PROGRAM)
+	cmd /c del $(DISTNAME)-mingw32.zip
+	zip $(DISTNAME)-mingw32.zip $(PROGRAM).exe LICENSE.TXT $(DOCS)
+	
+dist.msys:
+	@$(MAKE) --no-print-directory clean
+	@$(MAKE) --no-print-directory LIBS="-lcurses" $(PROGRAM)
+	tar cf $(DISTNAME)-msys.tar $(PROGRAM).exe LICENSE.TXT $(DOCS)
+	gzip -f $(DISTNAME)-msys.tar
+	
+dist.djgpp:
+	@$(MAKE) --no-print-directory clean
+	@$(MAKE) --no-print-directory LDFLAGS="-L$(DJDIR)/LIB" \
+	LIBS="-lpdcurses" $(PROGRAM)
+	rm -f $(DISTNAME)-djgpp.zip
+	zip $(DISTNAME)-djgpp.zip $(PROGRAM) LICENSE.TXT $(DOCS)
+
 #
-TERMOBJ=
+# Use NMAKE to build this targer
+#
+dist.win32:
+	@$(MAKE) /NOLOGO O="obj" RM="-del" clean
+	@$(MAKE) /NOLOGO O="obj" CC="CL" \
+	    LIBS="..\pdcurses\pdcurses.lib shell32.lib user32.lib Advapi32.lib" \
+	    COPTS="-nologo -I..\pdcurses \
+	    -Ox -wd4033 -wd4716" $(PROGRAM)
+	-del $(DISTNAME)-win32.zip
+	zip $(DISTNAME)-win32.zip $(PROGRAM).exe LICENSE.TXT $(DOCS)
 
-a.out: $(HDRS) $(OBJS)
-	     $(CC) $(LDFLAGS) $(OBJS) $(TERMOBJ) $(CURSESLIB) $(TERMLIB) $(SHLIB) 
-	size a.out
-
-rogue: a.out
-	mv a.out rogue
 
 actions.o:	rogue.h
 chase.o:	rogue.h
@@ -190,33 +191,3 @@ util.o:		rogue.h
 weapons.o:	rogue.h
 wear.o:		rogue.h
 wizard.o:	rogue.h
-
-install: rogue
-	chmod 111 rogue
-	mv rogue /usr/games/rogue
-	touch /usr/games/lib/rogue_roll
-	chmod 666 /usr/games/lib/rogue_roll
-
-lint:  
-	lint -xb -DUSG5_2 $(CFILES)  > linterrs
-
-clean: shrink
-
-shrink:
-	rm -f $(OBJS) core rogue *.out ? rogue.tar
-
-count:
-	wc -l $(HDRS) $(CFILES)
-
-realcount:
-	if test -f /vmunix \
-	     ;then cc -E -DBSD $(CFILES) | ssp - | wc -l \
-	     ;else cc -E $(CFILES) | ssp - | wc -l ;fi
-
-edit:  edit.o  
-	if test -f /vmunix \
-	     ;then $(CC) $(LDFLAGS) -DBSD edit.o -o edit \
-	     ;else $(CC) $(LDFLAGS) edit.o -o edit ;fi
-
-.c.o:
-	     $(CC) $(CFLAGS) $<
