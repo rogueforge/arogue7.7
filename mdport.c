@@ -45,6 +45,8 @@
 #include <unistd.h>
 #endif
 
+#include <stdlib.h>
+
 #if defined(_WIN32) && !defined(__MINGW32__)
 #define PATH_MAX _PATH_MAX
 #endif
