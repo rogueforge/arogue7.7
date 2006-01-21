@@ -1614,7 +1614,7 @@ rs_write_daemons(FILE *savef, struct delayed_action *d_list, int count)
             func = 15;
         else if (d_list[i].d_func == unstink)
             func = 16;
-        else if (d_list[i].d_func == res_strength)
+        else if (d_list[i].d_func == (int (*)()) res_strength)
             func = 17;
         else if (d_list[i].d_func == undance)
             func = 18;
@@ -1669,21 +1669,21 @@ rs_write_daemons(FILE *savef, struct delayed_action *d_list, int count)
         else if (d_list[i].d_func == eat_gold)
         {
             int index;
-            index = find_list_ptr(player.t_pack, d_list[i].d_varg);
+            index = find_list_ptr(player.t_pack, d_list[i].d_.varg);
             rs_write_int(savef,index);
         }
         else if (d_list[i].d_func == changeclass)
         {
-            rs_write_int(savef, d_list[i].d_arg);
+            rs_write_int(savef, d_list[i].d_.arg);
         }
         else if (d_list[i].d_func == cloak_charge)
         {
             int index;
-            index = find_list_ptr(player.t_pack, d_list[i].d_varg);
+            index = find_list_ptr(player.t_pack, d_list[i].d_.varg);
             rs_write_int(savef,index);
         }
         else
-            rs_write_int(savef, d_list[i].d_arg);
+            rs_write_int(savef, d_list[i].d_.arg);
 
 		rs_write_int(savef, d_list[i].d_time);
     }
@@ -1748,7 +1748,7 @@ rs_read_daemons(int inf, struct delayed_action *d_list, int count)
                      break;
             case 16: d_list[i].d_func = unstink;
                      break;
-            case 17: d_list[i].d_func = res_strength;
+            case 17: d_list[i].d_func = (int (*)()) res_strength;
                      break;
             case 18: d_list[i].d_func = undance;
                      break;
@@ -1799,36 +1799,36 @@ rs_read_daemons(int inf, struct delayed_action *d_list, int count)
         if (d_list[i].d_func == doctor)
         {
 	    rs_read_int(inf, &dummy);
-            d_list[i].d_varg = &player;
+            d_list[i].d_.varg = &player;
         }
         else if (d_list[i].d_func == eat_gold)
         {
 	    rs_read_int(inf, &dummy);
-            d_list[i].d_varg = get_list_item(player.t_pack, dummy);
-            if (d_list[i].d_varg == NULL)
+            d_list[i].d_.varg = get_list_item(player.t_pack, dummy);
+            if (d_list[i].d_.varg == NULL)
 		d_list[i].d_type = 0;
 	}
         else if (d_list[i].d_func == changeclass)
         {
-	    rs_read_int(inf, &d_list[i].d_arg);
+	    rs_read_int(inf, &d_list[i].d_.arg);
         }
         else if (d_list[i].d_func == cloak_charge)
         {
 	    rs_read_int(inf, &dummy);
-            d_list[i].d_varg = get_list_item(player.t_pack,dummy);
+            d_list[i].d_.varg = get_list_item(player.t_pack,dummy);
 
-	    if (d_list[i].d_varg == NULL)
+	    if (d_list[i].d_.varg == NULL)
 		d_list[i].d_type = 0;
         }
         else
-	    rs_read_int(inf, &d_list[i].d_arg);
+	    rs_read_int(inf, &d_list[i].d_.arg);
 
         rs_read_int(inf, &d_list[i].d_time);
 
 	if (d_list[i].d_func == NULL) 
 	{
 	    d_list[i].d_time = 0;
-	    d_list[i].d_varg = NULL;
+	    d_list[i].d_.varg = NULL;
 	    d_list[i].d_type = 0;
 	}
 
@@ -2744,7 +2744,7 @@ rs_save_file(FILE *savef)
     rs_write_int(savef,cur_max);
     rs_write_int(savef,mpos);
     rs_write_int(savef,level);
-    rs_write_long(savef,purse);
+    rs_write_int(savef,purse);
     rs_write_int(savef,inpack);
     rs_write_int(savef,total);
     rs_write_int(savef,no_food);
@@ -2761,11 +2761,11 @@ rs_save_file(FILE *savef)
     rs_write_int(savef,chant_time);
     rs_write_int(savef,pray_time);
     rs_write_int(savef,spell_power);
-    rs_write_long(savef,turns);
+    rs_write_int(savef,turns);
     rs_write_int(savef,quest_item);
     rs_write_int(savef,cols);
     rs_write_int(savef,lines);
-    rs_write_int(savef,nfloors);
+    rs_write_char(savef,nfloors);
     rs_write(savef,curpurch,LINELEN);
     rs_write_char(savef,PLAYER);
     rs_write_char(savef,take);
@@ -2882,7 +2882,7 @@ rs_restore_file(int inf)
     rs_read_int(inf,&cur_max);
     rs_read_int(inf,&mpos);
     rs_read_int(inf,&level);
-    rs_read_long(inf,&purse);
+    rs_read_int(inf,&purse);
     rs_read_int(inf,&inpack);
     rs_read_int(inf,&total);
     rs_read_int(inf,&no_food);
@@ -2899,11 +2899,11 @@ rs_restore_file(int inf)
     rs_read_int(inf,&chant_time);
     rs_read_int(inf,&pray_time);
     rs_read_int(inf,&spell_power);
-    rs_read_long(inf,&turns);
+    rs_read_int(inf,&turns);
     rs_read_int(inf,&quest_item);
     rs_read_int(inf,&cols);
     rs_read_int(inf,&lines);
-    rs_read_int(inf,&nfloors);
+    rs_read_char(inf,&nfloors);
     rs_read(inf,curpurch,LINELEN);
     rs_read_char(inf,&PLAYER);
     rs_read_char(inf,&take);
