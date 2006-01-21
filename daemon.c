@@ -104,7 +104,7 @@ reg int arg, type, (*func)();
 	if (dev != NULL) {
 		dev->d_type = type;
 		dev->d_func = func;
-		dev->d_arg = arg;
+		dev->d_.arg = arg;
 		dev->d_time = DAEMON;
 		demoncnt += 1;			/* update count */
 	}
@@ -130,7 +130,7 @@ reg int (*func)();
 	 * Take it out of the list
 	 */
 	dev->d_type = EMPTY;
-	dev->d_arg  = 0;
+	dev->d_.arg  = 0;
 	dev->d_func = NULL;
 	dev->d_time = 0;
 	demoncnt -= 1;			/* update count */
@@ -155,7 +155,7 @@ reg int flag;
 	 * Executing each one, giving it the proper arguments
 	 */
 		if (dev->d_type == flag && dev->d_time == DAEMON)
-			(*dev->d_func)(dev->d_arg);
+			(*dev->d_func)(dev->d_.arg);
 }
 
 
@@ -172,7 +172,7 @@ reg int (*func)(), arg, time, type;
 	if (wire != NULL) {
 		wire->d_type = type;
 		wire->d_func = func;
-		wire->d_arg = arg;
+		wire->d_.arg = arg;
 		wire->d_time = time;
 		fusecnt += 1;			/* update count */
 	}
@@ -207,7 +207,7 @@ reg int (*func)();
 		return;
 	wire->d_type = EMPTY;
 	wire->d_func = NULL;
-	wire->d_arg = 0;
+	wire->d_.arg = 0;
 	wire->d_time = 0;
 	fusecnt -= 1;
 }
@@ -234,7 +234,7 @@ reg int flag;
 	      --wire->d_time == 0) {
 		wire->d_type = EMPTY;
 		if (wire->d_func != NULL)
-		    (*wire->d_func)(wire->d_arg);
+		    (*wire->d_func)(wire->d_.arg);
 		fusecnt -= 1;
 	    }
 	}

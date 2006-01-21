@@ -1122,9 +1122,9 @@ struct delayed_action {
 	int d_type;
 	int (*d_func)();
 	union {
-	    int d_arg;
-	    void *d_varg;
-	};
+	    int arg;
+	    void *varg;
+	} d_;
 	int d_time;
 } ;
 
@@ -1158,7 +1158,7 @@ bool	blue_light(), can_blink(), creat_mons(), add_pack(),
 long	lseek(), check_level();
 void	genmonsters(), 
 	add_intelligence(), add_strength(), add_wisdom(), add_dexterity(),
-	add_constitution(), add_charisma(), res_intelligence(), 
+	add_constitution(), add_charisma(), res_intelligence(), res_strength(int),
 	res_wisdom(), res_dexterity(), res_constitution(), res_charisma();
 
 
@@ -1300,8 +1300,8 @@ extern void (*add_abil[NUMABILITIES])(); /* Functions to change abilities */
 extern void (*res_abil[NUMABILITIES])(); /* Functions to change abilities */
 extern int  cNCOLORS, cNWOOD, cNMETAL, cNSTONES;
 extern char *rainbow[], *stones[], *wood[], *metal[];
-extern int  land(), wghtchk(), res_strength(int), undance(), cloak_charge(struct object *);
+extern int  land(), wghtchk(), undance(), cloak_charge(struct object *);
 extern struct delayed_action d_list[MAXDAEMONS];
 extern struct delayed_action f_list[MAXFUSES];
 #define CCHAR(x) ( (char) (x & A_CHARTEXT) )
-extern char *md_gethostname(), *md_getusername();
+extern char *md_gethostname(), *md_getusername(), *md_gethomedir(), *md_getroguedir(), *md_crypt();
