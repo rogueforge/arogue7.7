@@ -25,7 +25,7 @@
  * ordered according to the attribute definitions in rogue.h.
  */
 
-void (*add_abil[NUMABILITIES])() = {
+const void (*add_abil[NUMABILITIES])() = {
     add_intelligence, add_strength, add_wisdom, add_dexterity,
     add_constitution, add_charisma
 };
