@@ -145,7 +145,7 @@ register int savefd;
     num_written = ENCWRITE(version, num_to_write, savefd);
     sprintf(prbuf,"%d x %d\n", LINES, COLS);
     ENCWRITE(prbuf,80,savefd);
-    savef = fdopen(savefd,"wb");
+    savef = (FILE *) fdopen(savefd,"wb");
     ret = rs_save_file(savef);
     fclose(savef);
     if (num_to_write == num_written && ret == 0) return(TRUE);
