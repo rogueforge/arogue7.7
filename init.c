@@ -355,7 +355,7 @@ init_player()
 		weap_item = spec_item(WEAPON, SWORD, 5, 5);
 	    obj = OBJPTR(weap_item);
 	    obj->o_flags |= ISKNOW;
-	    add_pack(weap_item, TRUE);
+	    add_pack(weap_item, TRUE, NULL);
 	    cur_weapon = obj;
 	    if (player.t_ctype != C_MONK) {
 		j = PLATE_ARMOR;
@@ -365,7 +365,7 @@ init_player()
 		obj = OBJPTR(armor_item);
 		obj->o_flags |= (ISKNOW | ISPROT);
 		obj->o_weight = armors[j].a_wght;
-		add_pack(armor_item, TRUE);
+		add_pack(armor_item, TRUE, NULL);
 		cur_armor = obj;
 	    }
 	    purse += 10000;
