@@ -267,7 +267,7 @@ register struct linked_list *item;
     }
     bag->o_ac--;
     detach(bag->contents, item);
-    if (!add_pack(item, FALSE))
+    if (!add_pack(item, FALSE, NULL))
 	put_contents(bag, item);
 }
 
@@ -828,7 +828,7 @@ got_scroll:
 
     obj->o_charges -= quill_scrolls[which_scroll].s_cost;
     item = spec_item(SCROLL, quill_scrolls[which_scroll].s_which, 0, 0);
-    if (add_pack(item, FALSE) == FALSE) {
+    if (add_pack(item, FALSE, NULL) == FALSE) {
 	(OBJPTR(item))->o_pos = hero;
 	fall(item, TRUE);
     }
