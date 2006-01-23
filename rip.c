@@ -34,6 +34,7 @@
 #include <signal.h>
 #include <ctype.h>
 #include <sys/types.h>
+#include <fcntl.h>
 #include "mach_dep.h"
 #include "network.h"
 #include "rogue.h"
@@ -132,7 +133,7 @@ register short monst;
     mvaddstr(15, 28-((strlen(buf)+1)/2), buf);
     killer = killname(monst);
     mvaddstr(17, 28-((strlen(killer)+1)/2), killer);
-    mvaddstr(18, 28, (sprintf(prbuf, "%2d", lt->tm_year), prbuf));
+    mvaddstr(18, 26, (sprintf(prbuf, "%4d", 1900+lt->tm_year), prbuf));
     move(lines-1, 0);
     refresh();
     score(pstats.s_exp, KILLED, monst);
@@ -213,11 +214,12 @@ short monst;
     register int outfd;
     register char *killer;
     register int prflags = 0;
-    register int fd, num_read;
+    register int fd;
     short upquest, wintype, uplevel, uptype;	/* For network updating */
     char upsystem[SYSLEN], uplogin[LOGLEN];
     char *thissys;	/* Holds the name of this system */
     char *compatstr=NULL; /* Holds scores for writing compatible score files */
+    char scoreline[100];
 #define REASONLEN 3
     static char *reason[] = {
 	"killed",
@@ -235,7 +237,7 @@ short monst;
 	    packend = "at your untimely demise";
 	mvaddstr(lines - 1, 0, retstr);
 	refresh();
-	gets(prbuf);
+	getstr(prbuf);
 	showpack(packend);
     }
     purse = 0;	/* Steal all the gold */
@@ -244,7 +246,7 @@ short monst;
      * Open file and read list
      */
 
-    if ((fd = open(score_file, 2)) < 0) return;
+    if ((fd = open(score_file, O_RDWR | O_CREAT, 0666)) < 0) return;
     outfd = fd;
 
 #ifndef SYSTEM
@@ -279,7 +281,7 @@ short monst;
 	mvaddstr(lines - 1, 0, retstr);
 	refresh();
 	fflush(stdout);
-	gets(prbuf);
+	getstr(prbuf);
     }
 
     /* Check for special options */
@@ -296,9 +298,18 @@ short monst;
 #endif
 
     /* Read the score and convert it to a compatible format */
-    compatstr = (char *) malloc(NUMSCORE * SCORELEN);
-    num_read = encread(compatstr, NUMSCORE * SCORELEN, fd); /* Read it */
-    scorein(compatstr, top_ten, num_read);	/* Convert it */
+    for(i = 0; i < NUMSCORE; i++)
+    {
+	encread(top_ten[i].sc_name, NAMELEN, fd);
+	encread(top_ten[i].sc_system, SYSLEN, fd);
+	encread(top_ten[i].sc_login, LOGLEN, fd);
+	encread(scoreline, 100, fd);
+	sscanf(scoreline, " %lu %hd %hd %hd %hd %hd \n",
+	    &top_ten[i].sc_score, &top_ten[i].sc_flags, 
+	    &top_ten[i].sc_level, &top_ten[i].sc_ctype,
+	    &top_ten[i].sc_monster, &top_ten[i].sc_quest
+	    );
+    }
 
     /* Get some values if this is an update */
     if (flags == UPDATE) {
@@ -554,7 +565,7 @@ short monst;
 		if (prflags == EDITSCORE)
 		{
 		    fflush(stdout);
-		    gets(prbuf);
+		    getstr(prbuf);
 		    printf("\n");
 		    if (prbuf[0] == 'd') {
 			for (sc2 = scp; sc2 < &top_ten[NUMSCORE-1]; sc2++)
@@ -569,7 +580,7 @@ short monst;
 		    }
 		    else if (prbuf[0] == 'e') {
 			printf("Death type: ");
-			gets(prbuf);
+			getstr(prbuf);
 			if (prbuf[0] == 'M' || prbuf[0] == 'm')
 			    do {
 			        scp->sc_monster =
@@ -583,15 +594,31 @@ short monst;
 		else printf("\n");
 	    }
 	}
+	if ((flags != SCOREIT) && (flags != UPDATE)) {
+            printf("\n[Press return to exit]");
+            fflush(stdout);
+            fgets(prbuf,80,stdin);
+	}
 /*	if (prflags == EDITSCORE) endwin();*/	/* End editing windowing */
     }
     lseek(outfd, 0L, 0);
     /*
      * Update the list file
      */
-    scoreout(top_ten, compatstr); /* Get a compatibile format score string */
-    encwrite(compatstr, NUMSCORE * SCORELEN, outfd);
-    free(compatstr);
+
+    for(i = 0; i < NUMSCORE; i++)
+    {
+          memset(scoreline,0,100);
+          encwrite(top_ten[i].sc_name, NAMELEN, outfd);
+          encwrite(top_ten[i].sc_system, SYSLEN, outfd);
+          encwrite(top_ten[i].sc_login, LOGLEN, outfd);
+          sprintf(scoreline, " %lu %hd %hd %hd %hd %hd \n",
+              top_ten[i].sc_score, top_ten[i].sc_flags, 
+	      top_ten[i].sc_level, top_ten[i].sc_ctype,
+	      top_ten[i].sc_monster, top_ten[i].sc_quest);
+          encwrite(scoreline,100,outfd);
+    }
+
     close(outfd);
 }
 
