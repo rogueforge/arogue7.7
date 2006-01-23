@@ -1153,7 +1153,7 @@ int	nohaste(), spell_recovery(),
 	usage_time(), eat_gold(), chant_recovery(), prayer_recovery(), 
 	dsrpt_monster();
 bool	blue_light(), can_blink(), creat_mons(), add_pack(),
-	straight_shot(), maze_view(), lit_room(), get_delta(), save_file(),
+	straight_shot(), maze_view(), lit_room(), getdelta(), save_file(),
 	save_game(), m_use_it(), m_use_pack(), get_dir(), need_dir();
 long	lseek(), check_level();
 void	genmonsters(), 
