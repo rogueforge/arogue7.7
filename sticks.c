@@ -304,7 +304,7 @@ int flags;
 	    int dice;
 	    static struct object bolt =
 	    {
-		MISSILE , {0, 0}, "", 0, 0, "1d4 " , NULL, 0, WS_MISSILE, 50, 1
+		MISSILE , {0, 0}, "", 0, 0, "1d4 " , "", 0, WS_MISSILE, 50, 1
 	    };
 
 	    if (!obj)
@@ -333,9 +333,9 @@ int flags;
 		strike = *obj;
 		strike.o_hplus  = 6;
 		if (EQUAL(ws_type[which], "staff"))
-		    strike.o_damage = "3d8";
+		    strncpy(strike.o_damage,"3d8",sizeof(strike.o_damage));
 		else
-		    strike.o_damage = "2d8";
+		    strncpy(strike.o_damage,"2d8",sizeof(strike.o_damage));
 		fight(direction, &strike, FALSE);
 	    }
 	}
@@ -703,20 +703,20 @@ register struct object *cur;
     if (EQUAL(ws_type[cur->o_which], "staff")) {
 	cur->o_weight = 100;
 	cur->o_charges = 5 + rnd(10);
-	cur->o_damage = "2d3";
+	strncpy(cur->o_damage, "2d3", sizeof(cur->o_damage));
 	cur->o_hplus = 1;
 	cur->o_dplus = 0;
 	switch (cur->o_which) {
 	    case WS_HIT:
 		cur->o_hplus = 3;
 		cur->o_dplus = 3;
-		cur->o_damage = "2d8";
+		strncpy(cur->o_damage, "2d8", sizeof(cur->o_damage));
 	    when WS_LIGHT:
 		cur->o_charges = 20 + rnd(10);
 	    }
     }
     else {
-	cur->o_damage = "1d3";
+	strncpy(cur->o_damage, "1d3", sizeof(cur->o_damage));
 	cur->o_weight = 60;
 	cur->o_hplus = 1;
 	cur->o_dplus = 0;
@@ -725,12 +725,12 @@ register struct object *cur;
 	    case WS_HIT:
 		cur->o_hplus = 3;
 		cur->o_dplus = 3;
-		cur->o_damage = "1d8";
+		strncpy(cur->o_damage, "1d8", sizeof(cur->o_damage));
 	    when WS_LIGHT:
 		cur->o_charges = 10 + rnd(10);
 	    }
     }
-    cur->o_hurldmg = "1d1";
+    strncpy(cur->o_hurldmg, "1d1", sizeof(cur->o_hurldmg));
 
 }
 
@@ -968,7 +968,7 @@ int damage;
 		     * If our prey shot this, let's record the fact that
 		     * he can shoot, regardless of whether he hits us.
 		     */
-		    if (ce(*tp->t_dest, shooter->t_pos)) tp->t_wasshot = TRUE;
+		    if ((tp->t_dest != NULL) && ce(*tp->t_dest, shooter->t_pos)) tp->t_wasshot = TRUE;
 
 		    if (!save(VS_BREATH, tp, -(shooter->t_stats.s_lvl/10))) {
 			if (see_monster) {
