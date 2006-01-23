@@ -180,23 +180,15 @@ char **envp;
 	printf("Sorry, saved game is out of date.\n");
 	return FALSE;
     }
-    ENCREAD(buf, 80, inf);
-    sscanf(buf, "%d x %d\n", &lines, &cols);
-    fstat(inf, &sbuf2);
-    fflush(stdout);
     
-    if (rs_restore_file(inf) == FALSE)
-    {
-	printf("Cannot restore file\n");
-	close(inf);
-	return(FALSE);
-    }
-
     /*
      * Get the lines and columns from the previous game
      */
-    oldcol = cols;
-    oldline = lines;
+
+    ENCREAD(buf, 80, inf);
+    sscanf(buf, "%d x %d\n", &oldline, &oldcol);
+    fstat(inf, &sbuf2);
+    fflush(stdout);
 
     /*
      * Set the new terminal and make sure we aren't going to a smaller screen.
@@ -223,10 +215,31 @@ char **envp;
     }
     restartterm(newterm, 1, 0);
 #endif
+
+    initscr();
+ 
     if (COLS < oldcol || LINES < oldline) {
+	endwin();
 	printf("Cannot restart the game on a smaller screen.\n");
 	return FALSE;
     }
+
+    setup();
+    /*
+     * Set up windows
+     */
+    cw = newwin(lines, cols, 0, 0);
+    mw = newwin(lines, cols, 0, 0);
+    hw = newwin(lines, cols, 0, 0);
+    msgw = newwin(4, cols, 0, 0);
+
+    if (rs_restore_file(inf) != 0)
+    {
+	printf("Cannot restore file\n");
+	close(inf);
+	return(FALSE);
+    }
+
     cols = COLS;
     lines = LINES;
     if (cols > 85) cols = 85;
