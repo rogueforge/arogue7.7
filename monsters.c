@@ -771,7 +771,7 @@ wanderer()
 	do {
 	    i = rnd_room();
 	} until (canteleport || hr != &rooms[i] || levtype == MAZELEV ||
-		 levtype == OUTSIDE);
+		 levtype == OUTSIDE || levtype == POSTLEV);
 
 	/* Make sure the monster does not teleport on top of the player */
 	do {
