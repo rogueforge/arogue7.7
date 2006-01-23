@@ -210,7 +210,7 @@ command()
 		    when 'N' : do_run('n');
 		    when A_PICKUP:
 			player.t_action = A_NIL;
-			if (add_pack(NULL, FALSE)) {
+			if (add_pack(NULL, FALSE, NULL)) {
 			    char tch;
 
 			    tch = CCHAR( mvwinch(stdscr, hero.y, hero.x) );
@@ -449,7 +449,7 @@ command()
 				if (cur_weapon==NULL || cur_weapon->o_type !=
 				    RELIC) {
 				    item = spec_item(WEAPON, TWOSWORD, 5, 5);
-				    add_pack(item, TRUE);
+				    add_pack(item, TRUE, NULL);
 				    cur_weapon = OBJPTR(item);
 				    (OBJPTR(item))->o_flags |= (ISKNOW|ISPROT);
 				}
@@ -464,7 +464,7 @@ command()
 				    obj->o_flags |= (ISKNOW | ISPROT);
 				    obj->o_weight = armors[PLATE_ARMOR].a_wght;
 				    cur_armor = obj;
-				    add_pack(item, TRUE);
+				    add_pack(item, TRUE, NULL);
 				}
 				purse += 20000;
 			    }
