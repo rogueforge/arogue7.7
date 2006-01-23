@@ -492,7 +492,7 @@ register struct thing *tp;
     register int damage;
     static struct object blast =
     {
-	MISSILE, {0, 0}, "", 0, 0, "150" , NULL, 0, 0, 0, 0
+	MISSILE, {0, 0}, "", 0, "", "150" , NULL, 0, 0, 0, 0
     };
 
     turn_off(*tp, CANSONIC);
@@ -520,7 +520,7 @@ register struct thing *tp;
 {
     static struct object missile =
     {
-	MISSILE, {0, 0}, "", 0, 0, "0d4 " , NULL, 0, WS_MISSILE, 100, 1
+	MISSILE, {0, 0}, "", 0, "", "0d4 " , NULL, 0, WS_MISSILE, 100, 1
     };
 
     sprintf(missile.o_hurldmg, "%dd4", tp->t_stats.s_lvl);
