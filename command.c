@@ -701,7 +701,7 @@ register bool is_thief, door_chime;
 		    player.t_action = A_NIL;
 		    player.t_using = NULL;
 
-		    if (fight_flush) flushinp();
+		    if (fight_flush) md_flushinp();
 		    msg(tr_name(tp->tr_type));
 	    }
 	    else if (ch == SECRETDOOR) {

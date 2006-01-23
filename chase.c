@@ -775,7 +775,7 @@ register struct thing *th;
 	(off(*th, ISSHADOW)    || on(player, CANSEE)) &&
 	(off(*th, CANSURPRISE) || ISWEARING(R_ALERT))) {
 		running = FALSE;
-		if (fight_flush) flushinp();
+		if (fight_flush) md_flushinp();
     }
 
     th->t_oldch = sch;

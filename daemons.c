@@ -320,7 +320,7 @@ stomach()
 	    addmsg("You feel too weak from lack of food. ");
 	msg("You faint");
 	running = FALSE;
-	if (fight_flush) flushinp();
+	if (fight_flush) md_flushinp();
 	count = 0;
 	hungry_state = F_FAINT;
     }
@@ -343,7 +343,7 @@ stomach()
 	if (food_left < MORETIME && oldfood >= MORETIME) {
 	    msg("You are starting to feel weak");
 	    running = FALSE;
-	    if (fight_flush) flushinp();
+	    if (fight_flush) md_flushinp();
 	    count = 0;
 	    hungry_state = F_WEAK;
 	}

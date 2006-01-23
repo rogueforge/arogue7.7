@@ -338,7 +338,7 @@ register struct thing *tp;
 		    tp->t_index, breath, damage);
 
     running = FALSE;
-    if (fight_flush) flushinp();
+    if (fight_flush) md_flushinp();
 }
 
 /*
@@ -506,7 +506,7 @@ register struct thing *tp;
 	death(tp->t_index);
 
     running = FALSE;
-    if (fight_flush) flushinp();
+    if (fight_flush) md_flushinp();
     dsrpt_player();
 }
 
@@ -530,7 +530,7 @@ register struct thing *tp;
     turn_off(*tp, CANSURPRISE);
 
     running = FALSE;
-    if (fight_flush) flushinp();
+    if (fight_flush) md_flushinp();
 }
 
 /*

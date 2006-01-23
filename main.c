@@ -449,7 +449,7 @@ int sig;
     clearok(curscr, TRUE);
     touchwin(cw);
     draw(cw);
-    flushinp();
+    md_flushinp();
 }
 # endif
 

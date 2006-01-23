@@ -416,7 +416,7 @@ register coord *tc;
     /* Move the cursor back onto the hero */
     wmove(cw, hero.y, hero.x);
 
-    flushinp();
+    md_flushinp();
     return(ch);
 }
 

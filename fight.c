@@ -289,7 +289,7 @@ bool thrown;
 	/* If it couldn't surprise, let's tell the player. */
 	else miss(weapon, see_att, TRUE, mname, NULL, thrown, terse);
     }
-    if (fight_flush) flushinp();
+    if (fight_flush) md_flushinp();
     count = 0;
     status(FALSE);
     return(did_hit);

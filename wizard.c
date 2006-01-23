@@ -626,7 +626,7 @@ teleport()
 
     count = 0;
     running = FALSE;
-    flushinp();
+    md_flushinp();
     return rm;
 }
 
