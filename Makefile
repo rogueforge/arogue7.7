@@ -48,7 +48,7 @@ MISC  =	Makefile $(MISC_C) LICENSE.TXT $(PROGRAM).sln $(PROGRAM).vcproj $(DOCS)\
         $(DOCSRC)
 
 CC    = gcc
-ROPTS = -DUSG5_2
+ROPTS =
 COPTS = -O3
 CFLAGS= $(COPTS) $(ROPTS) 
 LIBS =	-lcurses
