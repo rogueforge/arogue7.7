@@ -263,7 +263,7 @@ extern char toupper();
 #undef CTRL
 #define CTRL(ch) (ch & 037)
 
-#define ALLOC(x) malloc((unsigned int) x)
+#define ALLOC(x) calloc((unsigned int) x,1)
 #define FREE(x) free((char *) x)
 #define	EQSTR(a, b, c)	(strncmp(a, b, c) == 0)
 #define	EQUAL(a, b)	(strcmp(a, b) == 0)
