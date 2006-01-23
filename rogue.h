@@ -991,7 +991,7 @@ struct stats {
     int s_hpt;				/* Hit points */
     int s_pack;				/* current weight of his pack */
     int s_carry;			/* max weight he can carry */
-    char *s_dmg;			/* String describing damage done */
+    char s_dmg[30];			/* String describing damage done */
 };
 
 /*
@@ -1068,8 +1068,8 @@ struct object {
     coord o_pos;			/* Where it lives on the screen */
     char *o_text;			/* What it says if you read it */
     char o_launch;			/* What you need to launch it */
-    char *o_damage;			/* Damage if used like sword */
-    char *o_hurldmg;			/* Damage if thrown */
+    char o_damage[8];			/* Damage if used like sword */
+    char o_hurldmg[8];			/* Damage if thrown */
     struct linked_list *contents;	/* contents of this object */
     int o_count;			/* Count for plural objects */
     int o_which;			/* Which object of a type it is */
