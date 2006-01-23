@@ -622,7 +622,7 @@ md_erasechar()
 {
 #ifdef BSD
     return(_tty.sg_erase); /* process erase character */
-#else if defined(USG5_0)
+#elif defined(USG5_0)
     return(_tty.c_cc[VERASE]); /* process erase character */
 #else /* USG5_2 .... curses */
     return( erasechar() ); /* process erase character */
@@ -634,7 +634,7 @@ md_killchar()
 {
 #ifdef BSD
     return(_tty.sg_kill);
-#else if defined(USG5_0)
+#elif defined(USG5_0)
     return(_tty.c_cc[VKILL]);
 #else /* USG5_2 ..... curses */
     return( killchar() );
@@ -664,7 +664,7 @@ md_flushinp()
 {
 #ifdef BSD
     ioctl(0, TIOCFLUSH);
-#else if defined(USG5_0)
+#elif defined(USG5_0)
     ioctl(_tty_ch,TCFLSH,0)
 #else /* USG5_2.... curses */
     flushinp();
