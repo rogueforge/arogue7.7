@@ -344,7 +344,7 @@ init_player()
 	    pstats.s_lvl = 1;
 	    pstats.s_hpt = 500;
 	    pstats.s_carry = totalenc(&player);
-	    pstats.s_dmg = "3d4";
+	    strncpy(pstats.s_dmg, "3d4", sizeof(pstats.s_dmg));
 	    check_level();
 	    mpos = 0;
 	    if (player.t_ctype == C_FIGHTER ||
@@ -526,7 +526,7 @@ init_player()
 	    pstats.s_lvl = 1;
 	    pstats.s_lvladj = 0;
 	    pstats.s_exp = 0L;
-	    pstats.s_dmg = "1d4";
+	    strncpy(pstats.s_dmg, "1d4", sizeof(pstats.s_dmg));
 	    pstats.s_carry = totalenc(&player);
 
 	    /* Get the hit points. */
