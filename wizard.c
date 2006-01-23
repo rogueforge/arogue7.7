@@ -516,25 +516,9 @@ passwd()
     mpos = 0;
     sp = buf;
     while ((c = readchar()) != '\n' && c != '\r' && c != '\033')
-#ifdef BSD
-	if (c == _tty.sg_kill)
-#endif
-#ifdef USG5_0
-	if (c == _tty.c_cc[VKILL])
-#endif
-#ifdef USG5_2
-	if (c == killchar())
-#endif
+	if (c == md_killchar())
 	    sp = buf;
-#ifdef BSD
-	else if (c == _tty.sg_erase && sp > buf)
-#endif
-#ifdef USG5_0
-	else if (c == _tty.c_cc[VERASE] && sp > buf)
-#endif
-#ifdef USG5_2
-	else if (c == erasechar() && sp > buf)
-#endif
+	else if (c == md_erasechar() && sp > buf)
 	    sp--;
 	else
 	    *sp++ = c;

@@ -159,9 +159,6 @@ char **envp;
     register int inf;
     extern char **environ;
     char buf[LINELEN];
-#ifndef USG5_2
-    char *newterm;		/* For new terminal type */
-#endif
     STAT sbuf2;
     int oldcol, oldline;	/* Old number of columns and lines */
 
@@ -189,32 +186,6 @@ char **envp;
     sscanf(buf, "%d x %d\n", &oldline, &oldcol);
     fstat(inf, &sbuf2);
     fflush(stdout);
-
-    /*
-     * Set the new terminal and make sure we aren't going to a smaller screen.
-     */
-#ifndef USG5_2
-    /* Set columns and lines to 0 so that setterm() will reset the values */
-    COLS = 0;
-    LINES = 0;
-
-    if ((newterm = getenv("TERM")) == NULL ||
-	setterm(newterm) == ERR) {
-	printf("Bad or missing terminal type.\n");
-	return FALSE;
-    }
-#endif
-/* 
- * this code should work but does not because of curses bug 
- * curses fails to turn echo off
- */
-#if 0	
-    if ((newterm = getenv("TERM")) == NULL) {
-	printf("Bad or missing terminal type.\n");
-	return FALSE;
-    }
-    restartterm(newterm, 1, 0);
-#endif
 
     initscr();
  

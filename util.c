@@ -1185,9 +1185,6 @@ register char *s1, *s2;
 register int len;
 {
     register char *sp;
-#if USG5_0
-    char *unctrl();
-#endif
 
     while (len--)
     {

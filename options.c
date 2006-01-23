@@ -220,15 +220,7 @@ WINDOW *win;
     {
 	if (c == -1)
 	    continue;
-#ifdef BSD
-	else if (c == _tty.sg_erase) /* process erase character */
-#endif
-#ifdef USG5_0
-	else if (c == _tty.c_cc[VERASE]) /* process erase character */
-#endif
-#ifdef USG5_2
-	else if (c == erasechar()) /* process erase character */
-#endif
+	else if (c == md_erasechar()) /* process erase character */
 	{
 	    if (sp > buf)
 	    {
@@ -240,15 +232,7 @@ WINDOW *win;
 	    }
 	    continue;
 	}
-#ifdef BSD
-	else if (c == _tty.sg_kill)  /* process kill character */
-#endif
-#ifdef USG5_0
-	else if (c == _tty.c_cc[VKILL])  /* process kill character */
-#endif
-#ifdef USG5_2
-	else if (c == killchar()) /* process kill character */
-#endif
+	else if (c == md_killchar()) /* process kill character */
 	{
 	    sp = buf;
 	    wmove(win, oy, ox);
