@@ -385,7 +385,7 @@ bool back_stab;
 	 */
 	if(weap->o_type==STICK && weap->o_which==WS_HIT && weap->o_charges==0)
 	{
-	    weap->o_damage = "1d6";
+	    strncpy(weap->o_damage, "1d6", sizeof(weap->o_damage));
 	    weap->o_hplus = weap->o_dplus = 0;
 	}
     }
