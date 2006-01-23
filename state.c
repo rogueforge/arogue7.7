@@ -48,7 +48,7 @@
 #define RSID_TRAP         0xABCD000D
 #define RSID_WINDOW       0xABCD000E
 #define RSID_DAEMONS      0xABCD000F
-#define RSID_IWEAPS       0xABCD0010
+#define RSID_STICKS       0xABCD0010
 #define RSID_IARMOR       0xABCD0011
 #define RSID_SPELLS       0xABCD0012
 #define RSID_ILIST        0xABCD0013
@@ -924,30 +924,28 @@ rs_read_coord_list(int inf, struct linked_list **list)
     rs_read_marker(inf, RSID_COORDLIST);
 
     if (rs_read_int(inf,&cnt) != 0)
+	return(READSTAT);
+
+    for (i = 0; i < cnt; i++)
     {
-	for (i = 0; i < cnt; i++)
-        {
-	    l = new_item(sizeof(coord));
-            l->l_prev = previous;
+	l = new_item(sizeof(coord));
+        l->l_prev = previous;
 
-            if (previous != NULL)
-		previous->l_next = l;
+        if (previous != NULL)
+	    previous->l_next = l;
 
-            rs_read_coord(inf,(coord *) l->l_data);
+        rs_read_coord(inf,(coord *) l->l_data);
 
-	    if (previous == NULL)
-		head = l;
+	if (previous == NULL)
+	    head = l;
                 
-	    previous = l;
-        }
-            
-        if (l != NULL)
-	    l->l_next = NULL;
-    
-        *list = head;
+	previous = l;
     }
-    else
-	format_error = TRUE;
+            
+    if (l != NULL)
+	l->l_next = NULL;
+    
+    *list = head;
 
     return(READSTAT);
 }
@@ -1089,6 +1087,7 @@ rs_write_stats(FILE *savef, struct stats *s)
     if (write_error)
         return(WRITESTAT);
 
+    rs_write_marker(savef, RSID_STATS);
     rs_write_short(savef, s->s_str);
     rs_write_short(savef, s->s_intel);
     rs_write_short(savef, s->s_wisdom);
@@ -1133,194 +1132,6 @@ rs_read_stats(int inf, struct stats *s)
 }
 
 int
-rs_write_mstats(FILE *savef, struct mstats *s)
-{
-    rs_write_marker(savef, RSID_MSTATS);
-    rs_write_short(savef, s->s_str);
-    rs_write_short(savef, s->s_dex);
-    rs_write_short(savef, s->s_move);
-    rs_write_ulong(savef, s->s_exp);
-    rs_write_short(savef, s->s_lvl);
-    rs_write_short(savef, s->s_arm);
-    rs_write(savef, s->s_hpt, sizeof(s->s_hpt));
-    rs_write(savef, s->s_dmg, sizeof(s->s_dmg));
-    return(WRITESTAT);
-}
-
-int
-rs_read_mstats(int inf, struct mstats *s)
-{
-    rs_read_marker(inf, RSID_MSTATS);
-    rs_read_short(inf,&s->s_str);
-    rs_read_short(inf,&s->s_dex);
-    rs_read_short(inf,&s->s_move);
-    rs_read_ulong(inf,&s->s_exp);
-    rs_read_short(inf,&s->s_lvl);
-    rs_read_short(inf,&s->s_arm);
-    rs_read(inf,s->s_hpt,sizeof(s->s_hpt));
-    rs_read(inf,s->s_dmg,sizeof(s->s_dmg));
-    return(READSTAT);
-}
-
-int
-rs_write_init_weps(FILE *savef, struct init_weps *w, int count)
-{
-    int i;
-
-    rs_write_marker(savef, RSID_IWEAPS);
-    rs_write_int(savef, count);
-
-    for(i=0;i<count;i++)
-    {
-        rs_write(savef, w[i].w_name, sizeof(w[i].w_name));
-        rs_write(savef, w[i].w_dam, sizeof(w[i].w_dam));
-        rs_write(savef, w[i].w_hrl, sizeof(w[i].w_hrl));
-        rs_write_char(savef, w[i].w_launch);
-        rs_write_int(savef, w[i].w_flags);
-        rs_write_int(savef, w[i].w_rate);
-        rs_write_int(savef, w[i].w_wght);
-        rs_write_int(savef, w[i].w_worth);
-    }
-
-    return(WRITESTAT);
-}
-
-int
-rs_read_init_weps(int inf, struct init_weps *w,int count)
-{
-    int i, value;
-
-    rs_read_marker(inf, RSID_IWEAPS);
-    rs_read_int(inf, &value);
-
-    if (value != count)
-	format_error = TRUE;
-    else for (i = 0; i < count; i++)
-    {
-        rs_read(inf, w[i].w_name, sizeof(w[i].w_name));
-        rs_read(inf, w[i].w_dam, sizeof(w[i].w_dam));
-        rs_read(inf, w[i].w_hrl, sizeof(w[i].w_hrl));
-        rs_read_char(inf, &w[i].w_launch);
-        rs_read_int(inf, &w[i].w_flags);
-        rs_read_int(inf, &w[i].w_rate);
-        rs_read_int(inf, &w[i].w_wght);
-        rs_read_int(inf, &w[i].w_worth);
-    }
-
-    return(READSTAT);
-}
-
-int
-rs_write_init_armor(FILE *savef, struct init_armor *a, int count)
-{
-    int i;
-
-    rs_write_marker(savef, RSID_IARMOR);
-    rs_write_int(savef, count);
-
-    for(i=0;i<count;i++)
-    {
-        rs_write(savef, a[i].a_name, sizeof(a[i].a_name));
-        rs_write_int(savef, a[i].a_prob);
-        rs_write_int(savef, a[i].a_class);
-        rs_write_int(savef, a[i].a_worth);
-        rs_write_int(savef, a[i].a_wght);
-    }
-
-    return(WRITESTAT);
-}
-
-int
-rs_read_init_armor(int inf, struct init_armor *a,int count)
-{
-    int value,i;
-
-    rs_read_marker(inf, RSID_IARMOR);
-    rs_read_int(inf, &value);
-
-    for(i=0;i<count;i++)
-    {
-        rs_read(inf, a[i].a_name, sizeof(a[i].a_name));
-        rs_read_int(inf, &a[i].a_prob);
-        rs_read_int(inf, &a[i].a_class);
-        rs_read_int(inf, &a[i].a_worth);
-        rs_read_int(inf, &a[i].a_wght);
-    }
-
-    return(READSTAT);
-}
-
-int
-rs_write_spells(FILE *savef, struct spells *s, int count)
-{
-    int i;
-
-    rs_write_marker(savef, RSID_SPELLS);
-    rs_write_int(savef, count);
-
-    for(i=0;i<count;i++)
-    {
-        rs_write_short(savef, s[i].s_which);
-        rs_write_short(savef, s[i].s_cost);
-        rs_write_short(savef, s[i].s_type);
-        rs_write_int(savef, s[i].s_flag);
-    }
-
-    return(WRITESTAT);
-}
-
-rs_read_spells(int inf, struct spells *s, int count)
-{
-    int i, value;
-
-    rs_read_marker(inf, RSID_SPELLS);
-    rs_read_int(inf, &value);
-
-    for(i=0;i<count;i++)
-    {
-        rs_read_short(inf, &s[i].s_which);
-        rs_read_short(inf, &s[i].s_cost);
-        rs_read_short(inf, &s[i].s_type);
-        rs_read_int(inf, &s[i].s_flag);
-    }
-
-    return(READSTAT);
-}
-
-int
-rs_write_quills(FILE *savef, struct quill *s, int count)
-{
-    int i;
-
-    rs_write_marker(savef, RSID_SPELLS);
-    rs_write_int(savef, count);
-
-    for(i=0;i<count;i++)
-    {
-        rs_write_short(savef, s[i].s_which);
-        rs_write_short(savef, s[i].s_cost);
-    }
-
-    return(WRITESTAT);
-}
-
-rs_read_quills(int inf, struct quill *s, int count)
-{
-    int i, value;
-
-    rs_read_marker(inf, RSID_SPELLS);
-    rs_read_int(inf, &value);
-
-    for(i=0;i<count;i++)
-    {
-        rs_read_short(inf, &s[i].s_which);
-        rs_read_short(inf, &s[i].s_cost);
-    }
-
-    return(READSTAT);
-}
-
-int
 rs_write_magic_items(FILE *savef, struct magic_item *i, int count)
 {
     int n;
@@ -1330,11 +1141,11 @@ rs_write_magic_items(FILE *savef, struct magic_item *i, int count)
 
     for(n=0;n<count;n++)
     {
-        rs_write(savef,i[n].mi_name,sizeof(i[n].mi_name));
+/*      rs_write(savef,i[n].mi_name,sizeof(i[n].mi_name));  */
         rs_write_int(savef,i[n].mi_prob);
-        rs_write_int(savef,i[n].mi_worth);
-        rs_write_int(savef,i[n].mi_curse);
-        rs_write_int(savef,i[n].mi_bless);
+/*      rs_write_int(savef,i[n].mi_worth);		    */
+/*      rs_write_int(savef,i[n].mi_curse);		    */
+/*      rs_write_int(savef,i[n].mi_bless);		    */
     }
     
     return(WRITESTAT);
@@ -1356,11 +1167,11 @@ rs_read_magic_items(int inf, struct magic_item *mi, int count)
     {
 	for(n = 0; n < value; n++)
         {
-	    rs_read(inf,mi[n].mi_name,sizeof(mi[n].mi_name));
-            rs_read_int(inf,&mi[n].mi_prob);
-            rs_read_int(inf,&mi[n].mi_worth);
-            rs_read_int(inf,&mi[n].mi_curse);
-            rs_read_int(inf,&mi[n].mi_bless);
+/*	    rs_read(inf,mi[n].mi_name,sizeof(mi[n].mi_name));	*/
+	    rs_read_int(inf,&mi[n].mi_prob);
+/*          rs_read_int(inf,&mi[n].mi_worth);			*/
+/*          rs_read_int(inf,&mi[n].mi_curse);			*/
+/*          rs_read_int(inf,&mi[n].mi_bless);			*/
         }
     }
     
@@ -1382,7 +1193,7 @@ rs_write_scrolls(FILE *savef)
         rs_write_string(savef,s_guess[i]);
     }
 
-    return(READSTAT);
+    return(WRITESTAT);
 }
 
 int
@@ -1517,6 +1328,8 @@ rs_write_sticks(FILE *savef)
     if (write_error)
         return(WRITESTAT);
 
+    rs_write_marker(savef, RSID_STICKS);
+
     for (i = 0; i < MAXSTICKS; i++)
     {
         if (strcmp(ws_type[i],"staff") == 0)
@@ -1545,11 +1358,12 @@ rs_read_sticks(int inf)
     if (read_error || format_error)
         return(READSTAT);
 
+    rs_read_marker(inf, RSID_STICKS);
+
     for(i = 0; i < MAXSTICKS; i++)
     { 
         rs_read_int(inf,&list);
         ws_made[i] = NULL;
-        rs_read_int(inf, &j);
 
         if (list == 0)
         {
@@ -1863,6 +1677,8 @@ rs_write_room(FILE *savef, struct room *r)
             rs_write_int(savef,i);
             l = l->l_next;
         }
+    else
+	i = 0;
     
     return(WRITESTAT);
 }
@@ -1990,7 +1806,8 @@ rs_write_door_reference(FILE *savef, coord *exit)
     {
         rs_write_int(savef,-1);
 	rs_write_int(savef,-1);
-	abort();
+	if (exit != NULL)
+	    abort();
     }
     else
     {
@@ -2014,109 +1831,6 @@ rs_read_door_reference(int inf, coord **exit)
     else
 	*exit = get_list_item(rooms[i].r_exit, idx);
 
-    return(READSTAT);
-}
-
-int
-rs_write_h_list(FILE *savef, struct h_list *h)
-{
-    rs_write_int(savef, RSID_HLIST);
-    rs_write_char(savef, h->h_ch);
-    rs_write(savef, h->h_desc, sizeof(h->h_desc));
-    return(WRITESTAT);
-}
-
-int
-rs_read_h_list(int inf, struct h_list *h)
-{
-    int id;
-
-    rs_read_int(inf, &id);
-
-    rs_read_char(inf, &h->h_ch);
-    rs_read(inf, h->h_desc,sizeof(h->h_desc));
-    return(READSTAT);
-}
-
-int
-rs_write_death_types(FILE *savef, struct death_type *d,int count)
-{
-    int i;
-
-    rs_write_int(savef, RSID_DEATHTYPE);
-    rs_write_int(savef, count);
-
-    for(i=0; i < count; i++)
-    {
-        rs_write_int(savef, d[i].reason);
-        rs_write(savef, d[i].name, sizeof(d[i].name));
-    }
-
-    return(WRITESTAT);
-}
-
-int
-rs_read_death_types(int inf, struct death_type *d, int count)
-{
-    int id,value,i;
-
-    rs_read_int(inf, &id);
-    rs_read_int(inf, &value);
-    if (value != count)
-	format_error = 1;
-    else for(i=0;i < count;i++)
-    {
-        rs_read_int(inf, &d[i].reason);
-        rs_read(inf, d[i].name,sizeof(d[i].name));
-    }
-    return(READSTAT);
-}
-
-int
-rs_write_character_types(FILE *savef, struct character_types *c, int count)
-{
-    int i;
-
-    rs_write_int(savef, RSID_CTYPES);
-    rs_write_int(savef,count);
-
-    for(i=0;i<count;i++)
-    {
-        rs_write(savef, c[i].name, sizeof(c[i].name));
-        rs_write_long(savef, c[i].start_exp);
-        rs_write_long(savef, c[i].cap);
-        rs_write_int(savef, c[i].hit_pts);
-        rs_write_int(savef, c[i].base);
-        rs_write_int(savef, c[i].max_lvl);
-        rs_write_int(savef, c[i].factor);
-        rs_write_int(savef, c[i].offset);
-        rs_write_int(savef, c[i].range);
-    }
-    return(WRITESTAT);
-}
-
-int
-rs_read_character_types(int inf, struct character_types *c,int count)
-{
-    int id,value,i;
-
-    rs_read_int(inf, &id);
-    rs_read_int(inf, &value);
-
-    if (value != count)
-        format_error = TRUE;
-    else for (i = 0; i < count; i++)
-    {
-        rs_read(inf, c[i].name,sizeof(c[i].name));
-        rs_read_long(inf, &c[i].start_exp);
-        rs_read_long(inf, &c[i].cap);
-        rs_read_int(inf, &c[i].hit_pts);
-        rs_read_int(inf, &c[i].base);
-        rs_read_int(inf, &c[i].max_lvl);
-        rs_read_int(inf, &c[i].factor);
-        rs_read_int(inf, &c[i].offset);
-        rs_read_int(inf, &c[i].range);
-    }
     return(READSTAT);
 }
 
@@ -2175,7 +1889,11 @@ rs_write_monsters(FILE *savef, struct monster *m, int count)
     rs_write_int(savef, count);
 
     for(n=0;n<count;n++)
-        rs_write_mstats(savef, &m[n].m_stats);
+    {
+        rs_write_boolean(savef, m[n].m_normal);
+        rs_write_boolean(savef, m[n].m_wander);
+        rs_write_short(savef, m[n].m_numsum);
+    }
     
     return(WRITESTAT);
 }
@@ -2196,8 +1914,12 @@ rs_read_monsters(int inf, struct monster *m, int count)
         format_error = TRUE;
 
     for(n = 0; n < count; n++)
-        rs_read_mstats(inf, &m[n].m_stats);
-    
+    {
+        rs_read_boolean(inf, &m[n].m_normal);
+        rs_read_boolean(inf, &m[n].m_wander);
+	rs_read_short(inf, &m[n].m_numsum);
+    }
+
     return(READSTAT);
 }
 
@@ -2207,6 +1929,7 @@ rs_write_object(FILE *savef, struct object *o)
     if (write_error)
         return(WRITESTAT);
 
+    rs_write_marker(savef, RSID_OBJECT);
     rs_write_int(savef, o->o_type);
     rs_write_coord(savef, o->o_pos);
     rs_write_char(savef, o->o_launch);
@@ -2237,15 +1960,15 @@ rs_read_object(int inf, struct object *o)
     rs_read_int(inf, &o->o_type);
     rs_read_coord(inf, &o->o_pos);
     rs_read_char(inf, &o->o_launch);
-    rs_read(inf, o->o_damage,sizeof(o->o_damage));
-    rs_read(inf, o->o_hurldmg,sizeof(o->o_hurldmg));
+    rs_read(inf, o->o_damage, sizeof(o->o_damage));
+    rs_read(inf, o->o_hurldmg, sizeof(o->o_hurldmg));
     rs_read_int(inf, &o->o_count);
     rs_read_int(inf, &o->o_which);
     rs_read_int(inf, &o->o_hplus);
     rs_read_int(inf, &o->o_dplus);
-    rs_read_int(inf,&o->o_ac);
+    rs_read_int(inf, &o->o_ac);
     rs_read_long(inf,&o->o_flags);
-    rs_read_int(inf,&o->o_group);
+    rs_read_int(inf, &o->o_group);
     rs_read_int(inf, &o->o_weight);
     rs_read(inf, o->o_mark, MARKLEN);
     rs_read_object_list(inf,&o->contents);
@@ -2284,9 +2007,7 @@ rs_read_object_list(int inf, struct linked_list **list)
     {
         l = new_item(sizeof(struct object));
 
-        memset(l,0,sizeof(struct object));
-
-        l->l_prev = previous;
+	l->l_prev = previous;
 
         if (previous != NULL)
             previous->l_next = l;
@@ -2458,6 +2179,7 @@ rs_write_thing(FILE *savef, struct thing *t)
     if (t->t_using != NULL)
         i = find_list_ptr(t->t_pack, t->t_using->l_data);
     rs_write_int(savef, i);
+    rs_write_int(savef, t->t_selection);
     rs_write_stats(savef, &t->t_stats);
     rs_write_stats(savef, &t->maxstats);
     
@@ -2479,10 +2201,10 @@ rs_read_thing(int inf, struct thing *t)
     if (index == 0)
         return(READSTAT);
 
-    rs_read_boolean(inf,&t->t_wasshot);
-    rs_read_uchar(inf, &t->t_type);
-    rs_read_uchar(inf, &t->t_disguise);
-    rs_read_uchar(inf, &t->t_oldch);
+    rs_read_boolean(inf, &t->t_wasshot);
+    rs_read_char(inf, &t->t_type);
+    rs_read_char(inf, &t->t_disguise);
+    rs_read_char(inf, &t->t_oldch);
     rs_read_short(inf, &t->t_ctype);
     rs_read_short(inf, &t->t_index);
     rs_read_short(inf, &t->t_no_move);
@@ -2531,6 +2253,7 @@ rs_read_thing(int inf, struct thing *t)
     rs_read_object_list(inf,&t->t_pack);
     rs_read_int(inf,&index);
     t->t_using = get_list_item(t->t_pack, index);
+    rs_read_int(inf, &t->t_selection);
     rs_read_stats(inf,&t->t_stats);
     rs_read_stats(inf,&t->maxstats);
     
@@ -2694,52 +2417,41 @@ rs_read_thing_references(int inf, struct linked_list *list, struct thing *items[
 int
 rs_save_file(FILE *savef)
 {
-    int i, weapon, armor, ring, misc, room = -1;
+    int i;
 
     if (write_error)
         return(WRITESTAT);
 
-    rs_write_thing(savef, &player);                     /* rogue.c          */
-    rs_write_object_list(savef, lvl_obj);               /* rogue.c          */
-    rs_write_thing_list(savef, mlist);                /* rogue.c          */
-    rs_write_thing_list(savef, tlist);                /* rogue.c          */
+    rs_write_object_list(savef, lvl_obj);
+    rs_write_thing(savef, &player);
+    rs_write_thing_list(savef, mlist);
+    rs_write_thing_list(savef, tlist);
+    rs_write_thing_list(savef, monst_dead);
  
-    rs_write_traps(savef, traps, MAXTRAPS);             /* rogue.c          */
+    rs_write_traps(savef, traps, MAXTRAPS);
 
-    armor = find_list_ptr(player.t_pack, cur_armor);
-    rs_write_int(savef, armor);                         /* rogue.c          */
+    rs_write_object_reference(savef, player.t_pack, cur_armor);
 
     for (i = 0; i < NUM_FINGERS; i++)
-    {
-        ring = find_list_ptr(player.t_pack, cur_ring[i]);
-        rs_write_int(savef, ring);                      /* rogue.c          */
-    }
+	rs_write_object_reference(savef, player.t_pack, cur_ring[i]);
 
     for (i = 0; i < NUM_MM; i++)
-    {
-        misc = find_list_ptr(player.t_pack, cur_misc[i]);
-        rs_write_int(savef, misc);                      /* rogue.c          */
-    }
+	rs_write_object_reference(savef, player.t_pack, cur_misc[i]);
 
-    for (i=0; i<MAXRELIC; i++)
-       rs_write_int(savef,cur_relic[i]);                /* rogue.c          */
+    rs_write_ints(savef, cur_relic, MAXRELIC);
 
+    rs_write_rooms(savef, rooms, MAXROOMS);
+    rs_write_room_reference(savef,oldrp);
 
-    rs_write_rooms(savef, rooms, MAXROOMS);             /* rogue.c          */
+    rs_write_object_reference(savef, player.t_pack, cur_weapon);
 
-    for (i = 0; i < MAXROOMS; i++)
-        if (&rooms[i] == oldrp)
-            room = i;
-    rs_write_int(savef, room);                          /* rogue.c          */
-
-    weapon = find_list_ptr(player.t_pack, cur_weapon);
-    rs_write_int(savef, weapon);                        /* rogue..c         */
     rs_write_int(savef,char_type);
     rs_write_int(savef,foodlev);
     rs_write_int(savef,ntraps);
     rs_write_int(savef,trader);
     rs_write_int(savef,curprice);
     rs_write_int(savef,seed);
+    rs_write_int(savef,dnum);
     rs_write_int(savef,max_level);
     rs_write_int(savef,cur_max);
     rs_write_int(savef,mpos);
@@ -2770,6 +2482,7 @@ rs_save_file(FILE *savef)
     rs_write_char(savef,PLAYER);
     rs_write_char(savef,take);
     rs_write(savef,prbuf,LINELEN*2);
+    rs_write(savef,outbuf,BUFSIZ);
     rs_write_char(savef,runch);
     rs_write_scrolls(savef);
     rs_write_potions(savef);
@@ -2777,100 +2490,87 @@ rs_save_file(FILE *savef)
     rs_write_sticks(savef);
     rs_write_misc(savef);
     rs_write(savef,whoami,LINELEN);
+    rs_write(savef,huh,LINELEN);
+    rs_write(savef,file_name,LINELEN);
+    rs_write(savef,score_file,LINELEN);
+    rs_write(savef,home,LINELEN);
     rs_write_window(savef, cw);
     rs_write_window(savef, hw);
     rs_write_window(savef, mw);
     rs_write_window(savef, msgw);
     rs_write_window(savef, stdscr);
-    rs_write_boolean(savef,pool_teleport);
-    rs_write_boolean(savef,inwhgt);
-    rs_write_boolean(savef,after);
-    rs_write_boolean(savef,waswizard);
-    rs_write_boolean(savef, playing);                       /* rogue.h/init.c   */
-    rs_write_boolean(savef, running);                       /* rogue.h/init.c   */
-    rs_write_boolean(savef, wizard);                        /* rogue.h/init.c   */
-    rs_write_boolean(savef, notify);                        /* rogue.h/init.c   */
-    rs_write_boolean(savef, fight_flush);                   /* rogue.h/init.c   */
-    rs_write_boolean(savef, terse);                         /* rogue.h/init.c   */
-    rs_write_boolean(savef, auto_pickup);                     /* rogue.h/init.c   */
-    rs_write_boolean(savef, menu_overlay);                     /* rogue.h/init.c   */
-    rs_write_boolean(savef, door_stop);                     /* rogue.h/init.c   */
-    rs_write_boolean(savef, jump);                          /* rogue.h/init.c   */
-    rs_write_boolean(savef, slow_invent);                   /* rogue.h/init.c   */
-    rs_write_boolean(savef, firstmove);                     /* rogue.h/init.c   */
-    rs_write_boolean(savef, askme);                         /* rogue.h/init.c   */
-    rs_write_boolean(savef, in_shell);                      /* rogue.h/init.c   */
-    rs_write_boolean(savef, daytime);                      /* rogue.h/init.c   */
-    rs_write_levtype(savef,levtype); 
-    rs_write_character_types(savef,char_class,NUM_CHARTYPES);
-    rs_write_strings(savef,abilities,NUMABILITIES);
-    for(i=0;i<9;i++)
-        rs_write_coord(savef,grid[i]);
-    rs_write_death_types(savef,deaths,DEATHNUM);
-    rs_write_init_weps(savef,weaps,MAXWEAPONS);
-    rs_write_init_armor(savef,armors,MAXARMORS);
-    rs_write_magic_items(savef, things,   NUMTHINGS);   /* rogue.h/init.c   */
-    rs_write_magic_items(savef, s_magic,  MAXSCROLLS);  /* rogue.h/init.c   */
-    rs_write_magic_items(savef, p_magic,  MAXPOTIONS);  /* rogue.h/init.c   */
-    rs_write_magic_items(savef, r_magic,  MAXRINGS);    /* rogue.h/init.c   */
-    rs_write_magic_items(savef, ws_magic, MAXSTICKS);   /* rogue.h/init.c   */   
-    rs_write_magic_items(savef, m_magic, MAXMM);   /* rogue.h/init.c   */
-    rs_write_magic_items(savef, rel_magic, MAXRELIC);   /* rogue.h/init.c   */
-    rs_write_magic_items(savef, foods, MAXFOODS);   /* rogue.h/init.c   */
-    rs_write_spells(savef,magic_spells,MAXSPELLS);
-    rs_write_spells(savef,cleric_spells,MAXPRAYERS);
-    rs_write_spells(savef,druid_spells,MAXCHANTS);
-    rs_write_quills(savef,quill_scrolls,MAXQUILL);
+    rs_write_boolean(savef, pool_teleport);
+    rs_write_boolean(savef, inwhgt);
+    rs_write_boolean(savef, after);
+    rs_write_boolean(savef, waswizard);
+    rs_write_boolean(savef, playing);
+    rs_write_boolean(savef, running);
+    rs_write_boolean(savef, wizard);
+    rs_write_boolean(savef, notify);
+    rs_write_boolean(savef, fight_flush);
+    rs_write_boolean(savef, terse);
+    rs_write_boolean(savef, auto_pickup);
+    rs_write_boolean(savef, menu_overlay);
+    rs_write_boolean(savef, door_stop);
+    rs_write_boolean(savef, jump);
+    rs_write_boolean(savef, slow_invent);
+    rs_write_boolean(savef, firstmove);
+    rs_write_boolean(savef, askme);
+    rs_write_boolean(savef, in_shell);
+    rs_write_boolean(savef, daytime);
+    rs_write_levtype(savef, levtype);
+    rs_write_magic_items(savef, things,  MAXTHINGS);
+    rs_write_magic_items(savef, s_magic,  MAXSCROLLS);
+    rs_write_magic_items(savef, p_magic,  MAXPOTIONS);
+    rs_write_magic_items(savef, r_magic,  MAXRINGS);
+    rs_write_magic_items(savef, ws_magic, MAXSTICKS);
+    rs_write_magic_items(savef, m_magic, MAXMM);
+    rs_write_magic_items(savef, rel_magic, MAXRELIC);
+    rs_write_magic_items(savef, foods, MAXFOODS);
 
-    rs_write_daemons(savef, d_list, MAXDAEMONS);            /* daemon.c         */
-    rs_write_daemons(savef, f_list, MAXFUSES);              /* daemon.c         */
-    rs_write_monsters(savef,monsters,
-        sizeof(monsters)/sizeof(struct monster));           /* mons_def.c       */
+    rs_write_daemons(savef, d_list, MAXDAEMONS);
+    rs_write_daemons(savef, f_list, MAXFUSES);
+
+    rs_write_monsters(savef, monsters, NUMMONST+1);
+
     return(WRITESTAT);
 }
 
 int
 rs_restore_file(int inf)
 {
-    int weapon, armor, ring, misc, room = -1, i;
+    int i;
     
     if (read_error || format_error)
         return(READSTAT);
 
-    rs_read_thing(inf, &player);                        /* rogue.h          */
-    rs_read_object_list(inf, &lvl_obj);                 /* rogue.h/init.c   */
-    rs_read_thing_list(inf, &mlist);                  /* rogue.h/init.c   */
-    rs_read_thing_list(inf, &tlist);                  /* rogue.h/init.c   */
+    rs_read_object_list(inf, &lvl_obj);
+    rs_read_thing(inf, &player);
+    rs_read_thing_list(inf, &mlist);
+    rs_read_thing_list(inf, &tlist);
+    rs_read_thing_list(inf, &monst_dead);
+
     rs_fix_thing(&player);
     rs_fix_thing_list(mlist);
+    rs_fix_thing_list(tlist);
+    rs_fix_thing_list(monst_dead);
+
     rs_read_traps(inf, traps, MAXTRAPS);
 
-
-    rs_read_int(inf, &armor);                           /* rogue.h          */
-    cur_armor = get_list_item(player.t_pack,armor);
+    rs_read_object_reference(inf, player.t_pack, &cur_armor);
 
     for(i = 0; i < NUM_FINGERS; i++)
-    {
-        rs_read_int(inf,&ring);
-        cur_ring[i] = get_list_item(player.t_pack,ring);
-    }
+        rs_read_object_reference(inf, player.t_pack, &cur_ring[i]);
 
     for(i = 0; i < NUM_MM; i++)
-    {
-        rs_read_int(inf,&misc);
-        cur_misc[i] = get_list_item(player.t_pack,misc);
-    }
+        rs_read_object_reference(inf, player.t_pack, &cur_misc[i]);
 
-    for(i=0;i<MAXRELIC;i++)
-        rs_read_int(inf,&cur_relic[i]);
+    rs_read_ints(inf, cur_relic, MAXRELIC);
 
     rs_read_rooms(inf, rooms, MAXROOMS);
-    rs_read_int(inf, &room);
-    
-    oldrp = &rooms[room];
+    rs_read_room_reference(inf,&oldrp);
 
-    rs_read_int(inf,&weapon);   
-    cur_weapon = get_list_item(player.t_pack,weapon);
+    rs_read_object_reference(inf, player.t_pack, &cur_weapon);
 
     rs_read_int(inf,&char_type);
     rs_read_int(inf,&foodlev);
@@ -2878,6 +2578,7 @@ rs_restore_file(int inf)
     rs_read_int(inf,&trader);
     rs_read_int(inf,&curprice);
     rs_read_int(inf,&seed);
+    rs_read_int(inf,&dnum);
     rs_read_int(inf,&max_level);
     rs_read_int(inf,&cur_max);
     rs_read_int(inf,&mpos);
@@ -2908,6 +2609,7 @@ rs_restore_file(int inf)
     rs_read_char(inf,&PLAYER);
     rs_read_char(inf,&take);
     rs_read(inf,prbuf,LINELEN*2);
+    rs_read(inf,outbuf,BUFSIZ);
     rs_read_char(inf,&runch);
     rs_read_scrolls(inf);
     rs_read_potions(inf);
@@ -2915,56 +2617,48 @@ rs_restore_file(int inf)
     rs_read_sticks(inf);
     rs_read_misc(inf);
     rs_read(inf,whoami,LINELEN);
+    rs_read(inf,huh,LINELEN);
+    rs_read(inf,file_name,LINELEN);
+    rs_read(inf,score_file,LINELEN);
+    rs_read(inf,home,LINELEN);
     rs_read_window(inf, cw);
     rs_read_window(inf, hw);
     rs_read_window(inf, mw);
     rs_read_window(inf, msgw);
     rs_read_window(inf, stdscr);
-    rs_read_boolean(inf,&pool_teleport);
-    rs_read_boolean(inf,&inwhgt);
-    rs_read_boolean(inf,&after);
-    rs_read_boolean(inf,&waswizard);
-    rs_read_boolean(inf, &playing);                       /* rogue.h/init.c   */
-    rs_read_boolean(inf, &running);                       /* rogue.h/init.c   */
-    rs_read_boolean(inf, &wizard);                        /* rogue.h/init.c   */
-    rs_read_boolean(inf, &notify);                        /* rogue.h/init.c   */
-    rs_read_boolean(inf, &fight_flush);                   /* rogue.h/init.c   */
-    rs_read_boolean(inf, &terse);                         /* rogue.h/init.c   */
-    rs_read_boolean(inf, &auto_pickup);                     /* rogue.h/init.c   */
-    rs_read_boolean(inf, &menu_overlay);                     /* rogue.h/init.c   */
-    rs_read_boolean(inf, &door_stop);                     /* rogue.h/init.c   */
-    rs_read_boolean(inf, &jump);                          /* rogue.h/init.c   */
-    rs_read_boolean(inf, &slow_invent);                   /* rogue.h/init.c   */
-    rs_read_boolean(inf, &firstmove);                     /* rogue.h/init.c   */
-    rs_read_boolean(inf, &askme);                         /* rogue.h/init.c   */
-    rs_read_boolean(inf, &in_shell);                      /* rogue.h/init.c   */
-    rs_read_boolean(inf, &daytime);                      /* rogue.h/init.c   */
-    rs_read_levtype(inf,&levtype);
-    rs_read_character_types(inf,char_class,NUM_CHARTYPES);
-    rs_read_new_strings(inf,abilities,NUMABILITIES);
-    for(i=0;i<9;i++)
-        rs_read_coord(inf,&grid[i]);
-    rs_read_death_types(inf,deaths,DEATHNUM);
-    rs_read_init_weps(inf,weaps,MAXWEAPONS);
-    rs_read_init_armor(inf,armors,MAXARMORS);
-    rs_read_magic_items(inf, things,NUMTHINGS);         /* rogue.h/init.c   */
-    rs_read_magic_items(inf, s_magic,MAXSCROLLS);       /* rogue.h/init.c   */
-    rs_read_magic_items(inf, p_magic,MAXPOTIONS);       /* rogue.h/init.c   */
-    rs_read_magic_items(inf, r_magic,MAXRINGS);         /* rogue.h/init.c   */
-    rs_read_magic_items(inf, ws_magic,MAXSTICKS);       /* rogue.h/init.c   */
-    rs_read_magic_items(inf, m_magic,MAXMM);       /* rogue.h/init.c   */
-    rs_read_magic_items(inf, rel_magic,MAXRELIC);       /* rogue.h/init.c   */
-    rs_read_magic_items(inf, foods,MAXFOODS);       /* rogue.h/init.c   */
-    rs_read_spells(inf,magic_spells,MAXSPELLS);
-    rs_read_spells(inf,cleric_spells,MAXPRAYERS);
-    rs_read_spells(inf,druid_spells,MAXCHANTS);
-    rs_read_quills(inf,quill_scrolls,MAXQUILL);
+    rs_read_boolean(inf, &pool_teleport);
+    rs_read_boolean(inf, &inwhgt);
+    rs_read_boolean(inf, &after);
+    rs_read_boolean(inf, &waswizard);
+    rs_read_boolean(inf, &playing);
+    rs_read_boolean(inf, &running);
+    rs_read_boolean(inf, &wizard);
+    rs_read_boolean(inf, &notify);
+    rs_read_boolean(inf, &fight_flush);
+    rs_read_boolean(inf, &terse);
+    rs_read_boolean(inf, &auto_pickup);
+    rs_read_boolean(inf, &menu_overlay);
+    rs_read_boolean(inf, &door_stop);
+    rs_read_boolean(inf, &jump);
+    rs_read_boolean(inf, &slow_invent);
+    rs_read_boolean(inf, &firstmove);
+    rs_read_boolean(inf, &askme);
+    rs_read_boolean(inf, &in_shell);
+    rs_read_boolean(inf, &daytime);
+    rs_read_levtype(inf, &levtype);
+    rs_read_magic_items(inf, things, MAXTHINGS);
+    rs_read_magic_items(inf, s_magic, MAXSCROLLS);
+    rs_read_magic_items(inf, p_magic, MAXPOTIONS);
+    rs_read_magic_items(inf, r_magic, MAXRINGS);
+    rs_read_magic_items(inf, ws_magic, MAXSTICKS);
+    rs_read_magic_items(inf, m_magic, MAXMM);
+    rs_read_magic_items(inf, rel_magic, MAXRELIC);
+    rs_read_magic_items(inf, foods, MAXFOODS);
 
-    rs_read_daemons(inf, d_list, MAXDAEMONS);               /* daemon.c         */
-    rs_read_daemons(inf, f_list, MAXFUSES);                 /* daemon.c         */
+    rs_read_daemons(inf, d_list, MAXDAEMONS);
+    rs_read_daemons(inf, f_list, MAXFUSES);
 
-    rs_read_monsters(inf,monsters,
-        sizeof(monsters)/sizeof(struct monster));           /* mons_def.c       */
+    rs_read_monsters(inf, monsters, NUMMONST + 1);
 
     return(READSTAT);
 }
