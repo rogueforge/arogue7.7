@@ -242,7 +242,7 @@ bool max_monster;
     tp->t_stats.s_lvladj = 0;
     tp->t_stats.s_lvl = mp->m_stats.s_lvl;
     tp->t_stats.s_arm = mp->m_stats.s_arm;
-    tp->t_stats.s_dmg = mp->m_stats.s_dmg;
+    strncpy(tp->t_stats.s_dmg, mp->m_stats.s_dmg, sizeof(tp->t_stats.s_dmg));
     tp->t_stats.s_str = mp->m_stats.s_str;
     tp->t_stats.s_dext = mp->m_stats.s_dex;
     tp->t_movement = mp->m_stats.s_move;
@@ -336,8 +336,12 @@ bool max_monster;
 				    : (rnd(3) + 1) * ((rnd(3) < 2) ? 1 : -1);
 	cur1->o_dplus = (rnd(4) < 3) ? 0
 				    : (rnd(3) + 1) * ((rnd(3) < 2) ? 1 : -1);
-	cur->o_damage = cur->o_hurldmg =
-		cur1->o_damage = cur1->o_hurldmg = "0d0";
+
+        strncpy(cur->o_damage, "0d0", sizeof(cur->o_damage));  
+	strncpy(cur->o_hurldmg, "0d0", sizeof(cur->o_hurldmg));  
+	strncpy(cur1->o_damage, "0d0", sizeof(cur1->o_damage));  
+	strncpy(cur1->o_hurldmg, "0d0", sizeof(cur1->o_hurldmg));  
+
 	cur->o_ac = cur1->o_ac = 11;
 	cur->o_count = cur1->o_count = 1;
 	cur->o_group = cur1->o_group = 0;
