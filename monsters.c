@@ -535,7 +535,7 @@ register struct thing *tp;
     /* Remove the POST flag that we used for get_item() */
     obj->o_flags &= ~ISPOST;
 
-    if (add_pack(item, FALSE) == FALSE) {
+    if (add_pack(item, FALSE, NULL) == FALSE) {
 	obj->o_pos = hero;
 	fall(item, TRUE);
     }
