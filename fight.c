@@ -407,7 +407,7 @@ bool back_stab;
 	return (FALSE);
     }
     if (on(*def_er, CARRYCLOAK)	&& def != &pstats		&& 
-        weap->o_type != MISSILE	&& off (*att_er, MISSEDDISP)	&&
+        (weap == NULL || weap->o_type != MISSILE) && off(*att_er, MISSEDDISP) &&
 	pstats.s_intel < 22) {
 	turn_on(*att_er, MISSEDDISP);
 	msg("You feel amazed");
