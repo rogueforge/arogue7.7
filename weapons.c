@@ -209,8 +209,8 @@ char type;
 	register struct init_weps *iwp;
 
 	iwp = &weaps[type];
-	weap->o_damage = iwp->w_dam;
-	weap->o_hurldmg = iwp->w_hrl;
+	strncpy(weap->o_damage, iwp->w_dam, sizeof(weap->o_damage));
+	strncpy(weap->o_hurldmg, iwp->w_hrl, sizeof(weap->o_hurldmg));
 	weap->o_launch = iwp->w_launch;
 	weap->o_flags = iwp->w_flags;
 	weap->o_weight = iwp->w_wght;
