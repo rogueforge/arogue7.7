@@ -318,7 +318,7 @@ int which_item, which_type;
     }
     mpos = 0;
     obj->o_flags |= ISKNOW;
-    if (add_pack(item, FALSE) == FALSE) {
+    if (add_pack(item, FALSE, NULL) == FALSE) {
 	obj->o_pos = hero;
 	fall(item, TRUE);
     }

@@ -29,13 +29,16 @@
  * use it as the linked_list pointer instead of gettting it off the ground.
  */
 bool
-add_pack(item, silent)
-register struct linked_list *item;
+add_pack(item, silent, packret)
+register struct linked_list *item, **packret;
 bool silent;
 {
     register struct linked_list *ip, *lp, *ap;
     register struct object *obj, *op;
     register bool exact, from_floor;
+
+    if (packret != NULL)
+	*packret = NULL;
 
     if (item == NULL)
     {
@@ -353,6 +356,8 @@ picked_up:
     }
 
     updpack(FALSE, &player);
+    if (packret != NULL)
+	*packret = item;
     return(TRUE);
 }
 
@@ -1448,7 +1453,7 @@ register y, x;
 	    }
 	    else {
 		detach(lvl_obj, item);
-		if (add_pack(item, FALSE)) {
+		if (add_pack(item, FALSE, NULL)) {
 		    /*
 		     * We make sure here that the dungeon floor gets 
 		     * updated with what's left on the vacated spot.

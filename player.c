@@ -532,7 +532,7 @@ steal()
 	updpack(TRUE, tp);
 
 	/* Give it to player */
-	if (add_pack(s_item, FALSE) == FALSE) {
+	if (add_pack(s_item, FALSE, NULL) == FALSE) {
 	   (OBJPTR(s_item))->o_pos = hero;
 	   fall(s_item, TRUE);
 	}

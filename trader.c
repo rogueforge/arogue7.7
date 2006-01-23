@@ -64,7 +64,7 @@ buy_it()
 	 */
 	item = find_obj(hero.y, hero.x);
 	mpos = 0;
-	if (add_pack(NULL,TRUE)) {	/* try to put it in his pack */
+	if (add_pack(NULL, TRUE, &item)) {	/* try to put it in his pack */
 	    purse -= curprice;		/* take his money */
 	    ++trader;			/* another transaction */
 	    trans_line();		/* show remaining deals */
