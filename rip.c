@@ -234,11 +234,13 @@ short monst;
 	if (flags == CHICKEN)
 	    packend = "when you quit";
 	else
+	{
 	    packend = "at your untimely demise";
-	mvaddstr(lines - 1, 0, retstr);
-	refresh();
-	getstr(prbuf);
-	showpack(packend);
+	    mvaddstr(lines - 1, 0, retstr);
+	    refresh();
+	    getstr(prbuf);
+	}
+	 showpack(packend);
     }
     purse = 0;	/* Steal all the gold */
 
