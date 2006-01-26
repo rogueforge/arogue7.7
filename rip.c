@@ -525,9 +525,7 @@ short monst;
 	if (flags != SCOREIT) {
 	    clear();
 	    refresh();
-#if USG5_2 
 	    endwin();
-#endif
 	}
 	/*
 	* Print the list

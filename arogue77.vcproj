@@ -20,7 +20,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				AdditionalIncludeDirectories="../pdcurses"
-				PreprocessorDefinitions="WIN32;_DEBUG;_CONSOLE;USG5_2;DUMP"
+				PreprocessorDefinitions="WIN32;_DEBUG;_CONSOLE;DUMP"
 				MinimalRebuild="TRUE"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="5"

@@ -33,10 +33,6 @@ extern char toupper();
 #define exfork fork	/* Standard fork with no paging available */
 #endif
 
-#ifndef USG5_2
-#define	flushinp()	flushout()
-#endif
-
 /*
  * Maximum number of different things
  */
@@ -285,13 +281,6 @@ extern char toupper();
 	     (on(*monst, CANSURPRISE) && !ISWEARING(R_ALERT)))
 #define is_stealth(tp) \
     (rnd(25) < (tp)->t_stats.s_dext || (tp == &player && ISWEARING(R_STEALTH)))
-
-#ifdef BSD
-#define flushout() ioctl(0, TIOCFLUSH)
-#endif
-#if USG5_0
-#define flushout() ioctl(_tty_ch,TCFLSH,0)
-#endif
 
 #define has_light(rp) (((rp)->r_flags & HASFIRE) || ISWEARING(R_LIGHT))
 
