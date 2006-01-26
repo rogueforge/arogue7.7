@@ -329,6 +329,7 @@ char **envp;
     mw = newwin(lines, cols, 0, 0);
     hw = newwin(lines, cols, 0, 0);
     msgw = newwin(4, cols, 0, 0);
+    keypad(cw,TRUE);
 
     init_player();			/* Roll up the rogue */
     waswizard = wizard;
