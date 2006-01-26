@@ -560,13 +560,12 @@ md_htonl(unsigned long int x)
 }
 
 int
-md_rand(range)
-register int range;
+md_rand()
 {
 #ifdef _WIN32
-    return(range <= 0 ? 0 : rand() % range);
+    return(rand());
 #else
-    return(range <= 0 ? 0 : random() % range);
+    return(random());
 #endif
 }
 
