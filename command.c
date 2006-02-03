@@ -599,7 +599,6 @@ int sig;
 	move(lines-1, 0);
 	draw(stdscr);
 	score(pstats.s_exp + (long) purse, CHICKEN, 0);
-	endwin();
 #ifdef PC7300
 	endhardwin();
 #endif
