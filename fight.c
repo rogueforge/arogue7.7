@@ -1025,13 +1025,14 @@ register struct object *obj;
  *	Called to put a monster to death
  */
 
+int chance = 0;/* cumulative chance for goodies to loose it */
+
 killed(item, pr, points, treasure)
 register struct linked_list *item;
 bool pr, points, treasure;
 {
     register struct thing *tp, *mp;
     register struct linked_list *pitem, *nexti, *mitem;
-    static int chance = 0;/* cumulative chance for goodies to loose it */
     char *monst;
 
     tp = THINGPTR(item);
