@@ -386,7 +386,7 @@ register char *str;
 			register int len = strlen(value);
 			register int i;
 
-			if (isupper(value[0])) value[0] = _tolower(value[0]);
+			if (isupper(value[0])) value[0] = tolower(value[0]);
 			for (i=0; i<NUM_CHARTYPES-1; i++) {
 			    if (EQSTR(value, char_class[i].name, len)) {
 				*op->o_opt = i;

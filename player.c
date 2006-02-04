@@ -672,9 +672,9 @@ char		*type;		/* type of thing--> spell, prayer, chant */
 	wclear(hw);
 	touchwin(hw);
 	wmove(hw, 2, 0);
-	*type = _toupper(*type);
+	*type = toupper(*type);
 	wprintw(hw, "	Cost	%s", type);
-	*type = _tolower(*type);
+	*type = tolower(*type);
 	mvwaddstr(hw, 3, 0,
 		"-----------------------------------------------");
 	maxlen = 47;	/* Maximum width of header */
@@ -721,9 +721,9 @@ char		*type;		/* type of thing--> spell, prayer, chant */
 
 	/* Design prompts */
 	sprintf(label, "Current %s power is %d", type, spell_left);
-	*type = _toupper(*type);
+	*type = toupper(*type);
 	sprintf(title, "	Cost	%s", type);
-	*type = _tolower(*type);
+	*type = tolower(*type);
 	sprintf(prbuf, "Select a %s or press Cancl to continue.", type);
 
 	/* Set up the main menu structure */
