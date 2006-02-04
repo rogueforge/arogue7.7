@@ -150,7 +150,7 @@ reg int flag;
 	/*
 	 * Loop through the devil list
 	 */
-	for (dev = d_list; dev < &d_list[MAXDAEMONS]; dev++)
+	for (dev = d_list; dev <= &d_list[MAXDAEMONS-1]; dev++)
 	/*
 	 * Executing each one, giving it the proper arguments
 	 */
@@ -225,7 +225,7 @@ reg int flag;
 	/*
 	 * Step though the list
 	 */
-	for (wire = f_list; wire < &d_list[MAXFUSES]; wire++) {
+	for (wire = f_list; wire <= &d_list[MAXFUSES-1]; wire++) {
 	/*
 	 * Decrementing counters and starting things we want.  We also need
 	 * to remove the fuse from the list once it has gone off.

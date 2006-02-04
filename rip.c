@@ -257,7 +257,7 @@ short monst;
     thissys = SYSTEM;
 #endif
 
-    for (scp = top_ten; scp < &top_ten[NUMSCORE]; scp++)
+    for (scp = top_ten; scp <= &top_ten[NUMSCORE-1]; scp++)
     {
 	scp->sc_score = 0L;
 	for (i = 0; i < NAMELEN; i++)
@@ -532,7 +532,7 @@ short monst;
 	*/
 	printf("\nTop %d Adventurers:\nRank     Score\tName\n",
 		NUMSCORE);
-	for (scp = top_ten; scp < &top_ten[NUMSCORE]; scp++) {
+	for (scp = top_ten; scp <= &top_ten[NUMSCORE-1]; scp++) {
 	    const char *class;
 
 	    if (scp->sc_score != 0) {
