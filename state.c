@@ -1663,7 +1663,6 @@ rs_write_room(FILE *savef, struct room *r)
     rs_write_coord(savef, r->r_pos);
     rs_write_coord(savef, r->r_max);
     rs_write_long(savef, r->r_flags);
-    rs_write_coord_list(savef, r->r_exit);
 
     l = r->r_fires;
     i = list_size(l);
@@ -1677,9 +1676,9 @@ rs_write_room(FILE *savef, struct room *r)
             rs_write_int(savef,i);
             l = l->l_next;
         }
-    else
-	i = 0;
     
+    rs_write_coord_list(savef, r->r_exit);
+
     return(WRITESTAT);
 }
 
@@ -1695,7 +1694,6 @@ rs_read_room(int inf, struct room *r)
     rs_read_coord(inf,&r->r_pos);
     rs_read_coord(inf,&r->r_max);
     rs_read_long(inf,&r->r_flags);
-    rs_read_coord_list(inf, &r->r_exit);
 
     rs_read_int(inf, &i);
     fires = NULL;
@@ -1717,7 +1715,10 @@ rs_read_room(int inf, struct room *r)
         }
         i--;
     }
+
     r->r_fires=fires; 
+
+    rs_read_coord_list(inf, &r->r_exit);
 
     return(READSTAT);
 }
@@ -1867,8 +1868,8 @@ rs_read_traps(int inf, struct trap *trap, int count)
     {
 	for(n=0;n<value;n++)
         {   
-	    rs_read_uchar(inf,&trap[n].tr_type);
-            rs_read_uchar(inf,&trap[n].tr_show);
+	    rs_read_char(inf,&trap[n].tr_type);
+            rs_read_char(inf,&trap[n].tr_show);
             rs_read_coord(inf,&trap[n].tr_pos);
             rs_read_long(inf,&trap[n].tr_flags);
 	}
@@ -1935,6 +1936,7 @@ rs_write_object(FILE *savef, struct object *o)
     rs_write_char(savef, o->o_launch);
     rs_write(savef, o->o_damage, sizeof(o->o_damage));
     rs_write(savef, o->o_hurldmg, sizeof(o->o_hurldmg));
+    rs_write_object_list(savef, o->contents);
     rs_write_int(savef, o->o_count);
     rs_write_int(savef, o->o_which);
     rs_write_int(savef, o->o_hplus);
@@ -1945,7 +1947,6 @@ rs_write_object(FILE *savef, struct object *o)
     rs_write_int(savef, o->o_weight);
     rs_write(savef, o->o_mark, MARKLEN);
        
-    rs_write_object_list(savef, o->contents);
     
     return(WRITESTAT);
 }
@@ -1962,6 +1963,7 @@ rs_read_object(int inf, struct object *o)
     rs_read_char(inf, &o->o_launch);
     rs_read(inf, o->o_damage, sizeof(o->o_damage));
     rs_read(inf, o->o_hurldmg, sizeof(o->o_hurldmg));
+    rs_read_object_list(inf,&o->contents);
     rs_read_int(inf, &o->o_count);
     rs_read_int(inf, &o->o_which);
     rs_read_int(inf, &o->o_hplus);
@@ -1971,7 +1973,6 @@ rs_read_object(int inf, struct object *o)
     rs_read_int(inf, &o->o_group);
     rs_read_int(inf, &o->o_weight);
     rs_read(inf, o->o_mark, MARKLEN);
-    rs_read_object_list(inf,&o->contents);
     
     return(READSTAT);
 }
@@ -2429,6 +2430,8 @@ rs_save_file(FILE *savef)
     rs_write_thing_list(savef, monst_dead);
  
     rs_write_traps(savef, traps, MAXTRAPS);
+    rs_write_rooms(savef, rooms, MAXROOMS);
+    rs_write_room_reference(savef,oldrp);
 
     rs_write_object_reference(savef, player.t_pack, cur_armor);
 
@@ -2439,9 +2442,6 @@ rs_save_file(FILE *savef)
 	rs_write_object_reference(savef, player.t_pack, cur_misc[i]);
 
     rs_write_ints(savef, cur_relic, MAXRELIC);
-
-    rs_write_rooms(savef, rooms, MAXROOMS);
-    rs_write_room_reference(savef,oldrp);
 
     rs_write_object_reference(savef, player.t_pack, cur_weapon);
 
@@ -2528,10 +2528,16 @@ rs_save_file(FILE *savef)
     rs_write_magic_items(savef, rel_magic, MAXRELIC);
     rs_write_magic_items(savef, foods, MAXFOODS);
 
+    rs_write_monsters(savef, monsters, NUMMONST+1);
+
     rs_write_daemons(savef, d_list, MAXDAEMONS);
     rs_write_daemons(savef, f_list, MAXFUSES);
+    rs_write_int(savef, demoncnt);
+    rs_write_int(savef, fusecnt);
 
-    rs_write_monsters(savef, monsters, NUMMONST+1);
+    rs_write_int(savef, between);
+
+    rs_write_int(savef, chance);
 
     return(WRITESTAT);
 }
@@ -2556,6 +2562,8 @@ rs_restore_file(int inf)
     rs_fix_thing_list(monst_dead);
 
     rs_read_traps(inf, traps, MAXTRAPS);
+    rs_read_rooms(inf, rooms, MAXROOMS);
+    rs_read_room_reference(inf,&oldrp);
 
     rs_read_object_reference(inf, player.t_pack, &cur_armor);
 
@@ -2566,9 +2574,6 @@ rs_restore_file(int inf)
         rs_read_object_reference(inf, player.t_pack, &cur_misc[i]);
 
     rs_read_ints(inf, cur_relic, MAXRELIC);
-
-    rs_read_rooms(inf, rooms, MAXROOMS);
-    rs_read_room_reference(inf,&oldrp);
 
     rs_read_object_reference(inf, player.t_pack, &cur_weapon);
 
@@ -2654,11 +2659,16 @@ rs_restore_file(int inf)
     rs_read_magic_items(inf, m_magic, MAXMM);
     rs_read_magic_items(inf, rel_magic, MAXRELIC);
     rs_read_magic_items(inf, foods, MAXFOODS);
+    rs_read_monsters(inf, monsters, NUMMONST + 1);
 
     rs_read_daemons(inf, d_list, MAXDAEMONS);
     rs_read_daemons(inf, f_list, MAXFUSES);
+    rs_read_int(inf, &demoncnt);
+    rs_read_int(inf, &fusecnt);
 
-    rs_read_monsters(inf, monsters, NUMMONST + 1);
+    rs_read_int(inf, &between);
+
+    rs_read_int(inf, &chance);
 
     return(READSTAT);
 }
