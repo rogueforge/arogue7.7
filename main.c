@@ -330,6 +330,7 @@ char **envp;
     hw = newwin(lines, cols, 0, 0);
     msgw = newwin(4, cols, 0, 0);
     keypad(cw,TRUE);
+    keypad(msgw,TRUE);
 
     init_player();			/* Roll up the rogue */
     waswizard = wizard;
@@ -445,8 +446,10 @@ int sig;
     fflush(stdout);
     kill(0, SIGTSTP);
     signal(SIGTSTP, tstp);
-    crmode();
+    raw();
     noecho();
+    keypad(cw,1);
+    keypad(msgw,1);
     clearok(curscr, TRUE);
     touchwin(cw);
     draw(cw);
@@ -501,7 +504,7 @@ setup()
 #ifdef SIGQUIT
     signal(SIGQUIT, endit);
 #endif
-    crmode();				/* Cbreak mode */
+    raw();				/* Cbreak mode */
     noecho();				/* Echo off */
 }
 

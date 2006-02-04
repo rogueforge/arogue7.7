@@ -1033,7 +1033,9 @@ shell()
 
 	printf(retstr);
 	noecho();
-	crmode();
+	raw();
+	keypad(cw,1);
+	keypad(msgw,1);
 	in_shell = FALSE;
 	wait_for('\n');
 	clearok(cw, TRUE);

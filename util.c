@@ -561,7 +561,7 @@ coord *direction;
     do
     {
 	gotit = TRUE;
-	switch (wgetch(msgw))
+	switch (md_readchar(msgw))
 	{
 	    case 'h': case'H': direction->y =  0; direction->x = -1;
 	    when 'j': case'J': direction->y =  1; direction->x =  0;
@@ -571,6 +571,9 @@ coord *direction;
 	    when 'u': case'U': direction->y = -1; direction->x =  1;
 	    when 'b': case'B': direction->y =  1; direction->x = -1;
 	    when 'n': case'N': direction->y =  1; direction->x =  1;
+	    case 0:
+	    when 3: quit(0);
+		    return(FALSE);
 	    when ESCAPE: return (FALSE);
 	    otherwise:
 		mpos = 0;

@@ -204,6 +204,9 @@ char **envp;
     hw = newwin(lines, cols, 0, 0);
     msgw = newwin(4, cols, 0, 0);
 
+    keypad(cw,1);
+    keypad(msgw,1);
+
     if (rs_restore_file(inf) != 0)
     {
 	printf("Cannot restore file\n");
