@@ -33,10 +33,11 @@
 				Name="VCCustomBuildTool"/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="pdcurses.lib"
+				AdditionalDependencies="shfolder.lib pdcurses.lib"
 				OutputFile="$(OutDir)/arogue77.exe"
 				LinkIncremental="2"
 				AdditionalLibraryDirectories="../pdcurses"
+				IgnoreAllDefaultLibraries="FALSE"
 				IgnoreDefaultLibraryNames="LIBC.LIB"
 				GenerateDebugInformation="TRUE"
 				ProgramDatabaseFile="$(OutDir)/arogue77.pdb"
