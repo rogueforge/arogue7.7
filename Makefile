@@ -130,7 +130,7 @@ dist.djgpp:
 	@$(MAKE) --no-print-directory LDFLAGS="-L$(DJDIR)/LIB" \
 	LIBS="-lpdcurses" $(PROGRAM)
 	rm -f $(DISTNAME)-djgpp.zip
-	zip $(DISTNAME)-djgpp.zip $(PROGRAM) LICENSE.TXT $(DOCS)
+	zip $(DISTNAME)-djgpp.zip $(PROGRAM).exe LICENSE.TXT $(DOCS)
 
 #
 # Use NMAKE to build this targer
@@ -138,7 +138,7 @@ dist.djgpp:
 dist.win32:
 	@$(MAKE) /NOLOGO O="obj" RM="-del" clean
 	@$(MAKE) /NOLOGO O="obj" CC="CL" \
-	    LIBS="..\pdcurses\pdcurses.lib shell32.lib user32.lib Advapi32.lib" \
+	    LIBS="..\pdcurses\pdcurses.lib shfolder.lib user32.lib Advapi32.lib" \
 	    COPTS="-nologo -I..\pdcurses \
 	    -Ox -wd4033 -wd4716" $(PROGRAM)
 	-del $(DISTNAME)-win32.zip
