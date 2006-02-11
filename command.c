@@ -133,6 +133,8 @@ command()
 		    while (isdigit(ch))
 		    {
 			count = count * 10 + (ch - '0');
+			if (count > 255)
+				count = 255;
 			ch = readchar();
 		    }
 		    countch = ch;
