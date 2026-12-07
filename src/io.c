@@ -76,7 +76,7 @@ endmsg()
     /* Needed to track where we are for 5.0 (PC) curses */
     register int x, y;
 
-    strcpy(huh, msgbuf);
+    strncpy(huh, msgbuf, LINELEN - 1);
     if (mpos) {
 	/*
 	 * If this message will fit on the line (plus space for --More--
@@ -118,7 +118,7 @@ va_list args;
     /*
      * Do the printf into buf
      */
-    vsprintf((char *) &msgbuf[newpos], fmt, args);
+    vsnprintf((char *) &msgbuf[newpos], BUFSIZ - newpos, fmt, args);
     newpos = strlen(msgbuf);
 }
 
