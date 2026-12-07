@@ -72,6 +72,8 @@ int flags;
     }
 
     tp = NULL;
+    is_player = FALSE;
+    mname = "something";
     switch (which) {
 	case WS_POLYMORPH:
 	case WS_SLOW_M:
