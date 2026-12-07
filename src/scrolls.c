@@ -75,10 +75,14 @@ bool is_scroll;
     if (which < 0) {
 	if (on(player, ISBLIND)) {
 	    msg("You can't see to read anything");
+	    player.t_using = NULL;
+	    player.t_action = A_NIL;
 	    return;
 	}
 	if (on(player, ISINWALL)) {
 	    msg("You can't see the scroll while inside rock!");
+	    player.t_using = NULL;
+	    player.t_action = A_NIL;
 	    return;
 	}
 

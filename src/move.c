@@ -573,10 +573,14 @@ dip_it()
 	tp = trap_at(hero.y,hero.x);
 	if (tp == NULL || tp->tr_type != POOL) {
 	    msg("I see no shimmering pool here");
+	    player.t_using = NULL;
+	    player.t_action = A_NIL;
 	    return;
 	}
 	if (tp->tr_flags & ISGONE) {
 	    msg("This shimmering pool appears to have been used once already.");
+	    player.t_using = NULL;
+	    player.t_action = A_NIL;
 	    return;
 	}
 
@@ -1530,7 +1534,11 @@ register int y, x;
 	case PASSAGE:
 	    break;
 	default:
-	    if (is_player) msg("The trap failed!");
+	    if (is_player) {
+		msg("The trap failed!");
+		player.t_using = NULL;
+		player.t_action = A_NIL;
+	    }
 	    return;
     }
 
