@@ -380,6 +380,7 @@ short monst;
 #ifdef WIZARD
 	    if (prflags == ADDSCORE) {	/* Overlay characteristic by new ones */
 	 	char buffer[LINELEN];
+		static char newlogin[LOGLEN];
 		int atoi();
 		unsigned long atol();
 
@@ -402,6 +403,7 @@ short monst;
 		move(2, 16);
 		get_str(buffer, stdscr);
 		quest_item = atoi(buffer);
+		if (quest_item < 0 || quest_item >= MAXRELIC) quest_item = 0;
 
 		/* Get the character's name */
 		move(3, 6);
@@ -416,7 +418,8 @@ short monst;
 		/* Get the login */
 		move(5, 7);
 		get_str(buffer, stdscr);
-		strncpy(login, buffer, LOGLEN);
+		strncpy(newlogin, buffer, LOGLEN);
+		login = newlogin;
 
 		/* Get the level */
 		move(6, 7);
@@ -430,7 +433,7 @@ short monst;
 		    if (EQSTR(buffer, char_class[i].name, strlen(buffer)))
 			break;
 		}
-		player.t_ctype = i;
+		player.t_ctype = i < NUM_CHARTYPES ? i : 0;
 
 		/* Get the win type */
 		move(8, 8);
