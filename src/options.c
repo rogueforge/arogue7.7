@@ -395,7 +395,9 @@ register char *str;
 		    strucpy(start, str, sp - str);
 
 		    /* Put the value into the option field */
-		    if (op->o_putfunc != put_abil) 
+		    if (op->o_putfunc == put_quest)
+			break;
+		    else if (op->o_putfunc != put_abil) 
 			strcpy(op->o_opt, value);
 
 		    else if (*op->o_opt == -1) { /* Only init ability once */
