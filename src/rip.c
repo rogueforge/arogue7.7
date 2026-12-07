@@ -583,7 +583,8 @@ short monst;
 		if (prflags == EDITSCORE)
 		{
 		    fflush(stdout);
-		    gets(prbuf);
+		    if (fgets(prbuf, LINELEN, stdin) == NULL)
+			prbuf[0] = '\0';
 		    printf("\n");
 		    if (prbuf[0] == 'd') {
 			for (sc2 = scp; sc2 < &top_ten[NUMSCORE-1]; sc2++)
@@ -598,7 +599,8 @@ short monst;
 		    }
 		    else if (prbuf[0] == 'e') {
 			printf("Death type: ");
-			gets(prbuf);
+			if (fgets(prbuf, LINELEN, stdin) == NULL)
+			    prbuf[0] = '\0';
 			if (prbuf[0] == 'M' || prbuf[0] == 'm')
 			    do {
 			        scp->sc_monster =
