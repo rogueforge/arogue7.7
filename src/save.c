@@ -20,6 +20,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <signal.h>
+#include <errno.h>
 #include "rogue.h"
 #include <fcntl.h>
 #include "mach_dep.h"
@@ -39,9 +40,8 @@ extern struct uwdata wdata;
 
 typedef struct stat STAT;
 
-extern char *sys_errlist[], version[], encstr[];
+extern char version[], encstr[], *strerror();
 /* extern bool _endwin; */
-extern int errno;
 
 char *sbrk();
 
@@ -87,7 +87,7 @@ save_game()
 	strcpy(file_name, buf);
 gotfile:
 	if ((savefd = open(file_name, O_WRONLY|O_CREAT|O_TRUNC,0666)) < 0)
-	    msg(sys_errlist[errno]);	/* fake perror() */
+	    msg(strerror(errno));	/* fake perror() */
     } while (savefd < 0);
 
     /*
