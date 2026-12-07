@@ -683,7 +683,6 @@ bool back_stab;
 		    if ((pstats.s_hpt += vampiric_damage/2) > max_stats.s_hpt)
 			pstats.s_hpt = max_stats.s_hpt;
 		}
-		debug ("hplus=%d dmg=%d", hplus, damage);
 	    }
 	}
 	if ((cp = strchr(cp, '/')) == NULL)
