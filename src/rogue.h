@@ -1112,14 +1112,16 @@ struct linked_list	*find_mons(), *find_obj(), *get_item(), *new_item(),
 			*spec_item(), *creat_item(), *wield_weap();
 struct room		*roomin();
 struct trap		*trap_at();
+struct delayed_action	*find_slot();
 
 /* char	*malloc(), *getenv(), *tr_name(), *new(), *sprintf(), */
 char	*malloc(), *getenv(), *tr_name(), *new(),
 	*vowelstr(), *inv_name(), *strcpy(), *strcat(),
 	*ctime(), *num(), *ring_num(), *misc_num(), *blesscurse(), *p_kind(),
-	*typ_name(), *prname(), *monster_name();
+	*typ_name(), *prname(), *monster_name(), *weap_name(), *misc_name();
 coord	*rndmove(), *can_shoot(), *fallpos(), *doorway(), get_coordinates();
 int	msg(char *fmt, ...), addmsg(char *fmt, ...);
+int	start_daemon(int (*)(), long, int), fuse(int (*)(), long, int, int);
 short	randmonster(), id_monst(), movement();
 int	auto_save(), quit(), bugkill(), endit(), nohaste(), spell_recovery(),
 	doctor(), runners(), swander(), tstp(), unconfuse(), unsee(), fumble(),

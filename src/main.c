@@ -361,7 +361,7 @@ char **envp;
     /*
      * Start up daemons and fuses
      */
-    start_daemon(doctor, &player, AFTER);
+    start_daemon(doctor, (long) &player, AFTER);
     fuse(swander, 0, WANDERTIME, AFTER);
     if (player.t_ctype == C_MAGICIAN || player.t_ctype == C_RANGER)
 	    fuse(spell_recovery, 0, SPELLTIME, AFTER);

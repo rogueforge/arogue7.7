@@ -266,7 +266,7 @@ picked_up:
 		if (obj->o_charges < 0) /* should never happen, but.... */
 		    obj->o_charges = 0;
 		if (obj->o_charges == 0)
-			fuse(cloak_charge, obj, CLOAK_TIME, AFTER);
+			fuse(cloak_charge, (long) obj, CLOAK_TIME, AFTER);
 
 	    /* The amulet must be worn. */
 	    when STONEBONES_AMULET:
@@ -316,7 +316,7 @@ picked_up:
 		    else
 			purse = 1; /* fudge to get right msg from eat_gold() */
 		    eat_gold(obj);
-		    start_daemon(eat_gold, obj, AFTER);
+		    start_daemon(eat_gold, (long) obj, AFTER);
 		}
 		/* For the axe start a fuse to change player to a fighter. */
 		if (obj->o_which == AXE_AKLAD)

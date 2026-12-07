@@ -29,7 +29,7 @@
 struct delayed_action {
 	int d_type;
 	int (*d_func)();
-	int d_arg;
+	long d_arg;
 	int d_time;
 } ;
 struct delayed_action d_list[MAXDAEMONS] = {
@@ -100,7 +100,8 @@ reg int (*func)();
  *	Start a daemon, takes a function.
  */
 start_daemon(func, arg, type)
-reg int arg, type, (*func)();
+reg long arg;
+reg int type, (*func)();
 {
 	reg struct delayed_action *dev;
 
@@ -165,7 +166,8 @@ reg int flag;
  *	Start a fuse to go off in a certain number of turns
  */
 fuse(func, arg, time, type)
-reg int (*func)(), arg, time, type;
+reg long arg;
+reg int (*func)(), time, type;
 {
 	reg struct delayed_action *wire;
 
@@ -244,6 +246,6 @@ reg int flag;
  */
 activity()
 {
-	msg("Daemons = %d : Fuses = %d : Memory Items = %d : Memory Used = %d",
-	    demoncnt,fusecnt,total,sbrk(0));
+	msg("Daemons = %d : Fuses = %d : Memory Items = %d : Memory Used = %ld",
+	    demoncnt,fusecnt,total,(long) sbrk(0));
 }

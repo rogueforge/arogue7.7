@@ -841,7 +841,7 @@ int flag;
 		when EMORI_CLOAK:
 		    which = WS_PARALYZE;
 		    obj->o_charges = 0; /* one zap/day(whatever that is) */
-		    fuse(cloak_charge, obj, CLOAK_TIME, AFTER);
+		    fuse(cloak_charge, (long) obj, CLOAK_TIME, AFTER);
 		when ASMO_ROD:
 		    switch (rnd(3)) {
 			when 0:		which = WS_ELECT;
