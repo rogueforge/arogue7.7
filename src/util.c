@@ -426,7 +426,7 @@ get_coordinates()
 #ifdef PC7300
 	which = wgetc(0);
 #else
-	which = (getchar() & 0177);
+	which = (readchar() & 0177);
 #endif
 	switch(which) {
 #ifdef PC7300

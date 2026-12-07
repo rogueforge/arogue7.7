@@ -45,8 +45,11 @@ extern char version[], encstr[], *strerror();
 
 STAT sbuf;
 
+/*
+ * ask where to save the game, and save it
+ */
 bool
-save_game()
+save_it()
 {
     register int savefd;
     register int c;
@@ -62,7 +65,11 @@ save_game()
 	do
 	{
 	    c = readchar();
-	    if (c == ESCAPE) return(0);
+	    if (c == ESCAPE)
+	    {
+		msg("");
+		return(0);
+	    }
 	} while (c != 'n' && c != 'N' && c != 'y' && c != 'Y');
 	mpos = 0;
 	if (c == 'y' || c == 'Y')
@@ -100,17 +107,21 @@ gotfile:
 }
 
 /*
- * automatically save a file.  This is used if a HUP signal is
- * recieved
+ * automatically save a file.  This is used at the end of the input,
+ * which is where a hangup leads
  */
-auto_save()
+auto_save(sig)
+int sig;
 {
     register int savefd;
     register int i;
 
     for (i = 0; i < NSIG; i++)
 	signal(i, SIG_IGN);
-    if (file_name[0] != '\0'	&& 
+    if (rg_playing())		/* a file being played back is cut short */
+	rg_refuse("Sorry, saved game was not played back.");
+    if (sig == 0 && rg_saveable()	&&	/* only the end of input saves */
+	file_name[0] != '\0'	&& 
 	pstats.s_hpt > 0	&&
 	(savefd = open(file_name, O_WRONLY|O_CREAT|O_TRUNC, 0600)) >= 0)
 	save_file(savefd);
@@ -128,17 +139,26 @@ bool
 save_file(savefd)
 register int savefd;
 {
+#ifdef notdef
     register unsigned num_to_write, num_written;
+#else
+    register bool ok;
+#endif
 
     wmove(cw, lines-1, 0);
     draw(cw);
     lseek(savefd, 0L, 0);
+#ifdef notdef
     fstat(savefd, &sbuf);
     num_to_write = (char *) sbrk(0) - version;
     num_written = ENCWRITE(version, num_to_write, savefd);
     close(savefd);
     if (num_to_write == num_written) return(TRUE);
     else return(FALSE);
+#else
+    ok = rg_save(savefd);
+    return (close(savefd) == 0 && ok);
+#endif
 }
 
 restore(file, envp)
@@ -147,10 +167,12 @@ char **envp;
 {
     register int inf;
     extern char **environ;
-    char buf[LINELEN],
-	 *newterm;		/* For new terminal type */
-    STAT sbuf2;
+    char buf[LINELEN];
+#ifdef notdef
+    char *newterm;		/* For new terminal type */
     int oldcol, oldline;	/* Old number of columns and lines */
+#endif
+    STAT sbuf2;
 
     if (strcmp(file, "-r") == 0)
 	file = file_name;
@@ -170,8 +192,11 @@ char **envp;
 
     fstat(inf, &sbuf2);
     fflush(stdout);
-    brk(version + sbuf2.st_size);
     lseek(inf, 0L, 0);
+    if (!rg_load(inf, (long) sbuf2.st_size))
+	return FALSE;
+#ifdef notdef
+    brk(version + sbuf2.st_size);
     ENCREAD(version, (unsigned int) sbuf2.st_size, inf);
 
     /*
@@ -213,12 +238,14 @@ char **envp;
     lines = LINES;
     if (cols > 85) cols = 85;
     if (lines > 24) lines = 24;
+#endif
 
     /*
      * we do not close the file so that we will have a hold of the
      * inode for as long as possible
      */
 
+#ifdef notdef
     if (!wizard) {
 	if (sbuf2.st_ino != sbuf.st_ino || sbuf2.st_dev != sbuf.st_dev) {
 	    printf("Sorry, saved game is not in the same file.\n");
@@ -233,29 +260,23 @@ char **envp;
     }
     mpos = 0;
     mvwprintw(msgw, 0, 0, "%s: %s", file, ctime(&sbuf2.st_mtime));
+#endif
 
     /*
      * defeat multiple restarting from the same place
      */
-    if (!wizard) {
-	if (sbuf2.st_nlink != 1) {
+    if (!wizard && !rg_checking()) {
+	if (sbuf2.st_nlink != 1 || (lstat(file, &sbuf) >= 0 &&
+	    (sbuf.st_mode & S_IFMT) == S_IFLNK)) {
 	    printf("Cannot restore from a linked file\n");
-	    return FALSE;
-	}
-	else if (unlink(file) < 0) {
-	    printf("Cannot unlink file\n");
 	    return FALSE;
 	}
     }
 
     environ = envp;
-    strcpy(file_name, file);
-    setup();
-    clearok(curscr, TRUE);
-    touchwin(cw);
-    srand(getpid());
-    playit();
-    /*NOTREACHED*/
+    if (file != file_name)
+	strcpy(file_name, file);
+    return rg_play(file_name, inf, sbuf2.st_mtime);
 }
 
 #define ENCWBSIZ	1024

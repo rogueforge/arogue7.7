@@ -99,6 +99,8 @@ char	*killname();
 void
 byebye()
 {
+    if (rg_playing())		/* a file being played back is cut short */
+	rg_refuse("Sorry, saved game was not played back.");
     if (!isendwin()) {
         clear();
 	endwin();
@@ -232,6 +234,8 @@ short monst;
     int	endit();
     char *packend;
 
+    if (!rg_result(amount, flags, monst))
+	mvaddstr(lines - 2, 0, "Sorry, no record of this game could be written.");
     signal(SIGINT, byebye);
     if (flags != WINNER && flags != SCOREIT && flags != UPDATE) {
 	if (flags == CHICKEN)
@@ -743,7 +747,7 @@ char *howso;
 			cnt = 1;
 			mvaddstr(lines - 1, 0, morestr);
 			refresh();
-			wait_for(' ');
+			rg_space();
 			clear();
 		}
 	}
@@ -789,7 +793,7 @@ total_winner()
     }
     mvaddstr(lines - 1, 0, spacemsg);
     refresh();
-    wait_for(' ');
+    rg_space();
     clear();
     mvaddstr(0, 0, "   Worth  Item");
     oldpurse = purse;
