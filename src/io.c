@@ -37,6 +37,7 @@ msg(char *fmt, ...)
     if (*fmt == '\0')
     {
 	wclear(msgw);
+	overwrite(cw, msgw);
 	wmove(msgw, 0, 0);
 	clearok(msgw, FALSE);
 	draw(msgw);
@@ -89,13 +90,17 @@ endmsg()
 	    draw(cw);
 	    draw(msgw);
 	    wait_for(' ');
+	    overwrite(cw, msgw);
 	    wmove(msgw, 0, 0);
 	}
     }
-    else wmove(msgw, 0, 0);
+    else {
+	overwrite(cw, msgw);
+	wmove(msgw, 0, 0);
+    }
     waddstr(msgw, msgbuf);
     getyx(msgw, y, x);
-    wclrtobot(msgw);
+    wclrtoeol(msgw);
     mpos = newpos;
     newpos = 0;
     wmove(msgw, y, x);
