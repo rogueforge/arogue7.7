@@ -138,7 +138,7 @@ register short monst;
     mvaddstr(15, 28-((strlen(buf)+1)/2), buf);
     killer = killname(monst);
     mvaddstr(17, 28-((strlen(killer)+1)/2), killer);
-    mvaddstr(18, 28, (sprintf(prbuf, "%2d", lt->tm_year), prbuf));
+    mvaddstr(18, 26, (sprintf(prbuf, "%4d", 1900 + lt->tm_year), prbuf));
     move(lines-1, 0);
     refresh();
     score(pstats.s_exp, KILLED, monst);
