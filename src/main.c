@@ -48,12 +48,16 @@ char **envp;
      * get home and options from environment
      */
     if ((env = getenv("HOME")) != NULL)
-	strcpy(home, env);
+	strncpy(home, env, LINELEN);
     else if ((pw = getpwuid(getuid())) != NULL)
-	strcpy(home, pw->pw_dir);
+	strncpy(home, pw->pw_dir, LINELEN);
     else
 	home[0] = '\0';
-    strcat(home, "/");
+    if (home[LINELEN - 1] != '\0'
+	|| strlen(home) + sizeof "/rogue.save" > LINELEN)
+	home[0] = '\0';		/* too long to hold: taken as none */
+    else
+	strcat(home, "/");
 
     /* Get default save file */
     strcpy(file_name, home);

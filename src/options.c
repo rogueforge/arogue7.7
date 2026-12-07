@@ -370,28 +370,30 @@ register char *str;
 		else				/* string option */
 		{
 		    register char *start;
-		    char value[LINELEN];
+		    char value[LINELEN], rest[LINELEN];
 
 		    /*
 		     * Skip to start of string value
 		     */
 		    for (str = sp + 1; *str == '='; str++)
 			continue;
-		    if (*str == '~')
-		    {
-			strcpy((char *) value, home);
-			start = (char *) value + strlen(home);
-			while (*++str == '/')
-			    continue;
-		    }
-		    else
-			start = (char *) value;
 		    /*
 		     * Skip to end of string value
 		     */
 		    for (sp = str + 1; *sp && *sp != ','; sp++)
 			continue;
-		    strucpy(start, str, sp - str);
+		    strucpy(value, str, sp - str);
+		    if (*str == '~')
+		    {
+			for (start = str + 1; *start == '/'; start++)
+			    continue;
+			strucpy(rest, start, sp - start);
+			if (strlen(home) + strlen(rest) < LINELEN)
+			{
+			    strcpy(value, home);	/* in the home directory */
+			    strcat(value, rest);
+			}
+		    }
 
 		    /* Put the value into the option field */
 		    if (op->o_putfunc != put_abil) 

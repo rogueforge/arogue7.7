@@ -280,9 +280,9 @@ char **envp;
     }
 
     environ = envp;
-    if (file != file_name)
+    if (file != file_name && strlen(file) < LINELEN)
 	strcpy(file_name, file);
-    return rg_play(file_name, inf, sbuf2.st_mtime);
+    return rg_play(file, inf, sbuf2.st_mtime);
 }
 
 #define ENCWBSIZ	1024
