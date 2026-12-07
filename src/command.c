@@ -453,9 +453,11 @@ command()
 				if (cur_weapon==NULL || cur_weapon->o_type !=
 				    RELIC) {
 				    item = spec_item(WEAPON, TWOSWORD, 5, 5);
-				    add_pack(item, TRUE);
-				    cur_weapon = OBJPTR(item);
 				    (OBJPTR(item))->o_flags |= (ISKNOW|ISPROT);
+				    if (add_pack(item, TRUE))
+					cur_weapon = OBJPTR(item);
+				    else
+					o_discard(item);
 				}
 				/*
 				 * And his suit of armor
@@ -467,8 +469,10 @@ command()
 				        obj->o_which = STUDDED_LEATHER;
 				    obj->o_flags |= (ISKNOW | ISPROT);
 				    obj->o_weight = armors[PLATE_ARMOR].a_wght;
-				    cur_armor = obj;
-				    add_pack(item, TRUE);
+				    if (add_pack(item, TRUE))
+					cur_armor = obj;
+				    else
+					o_discard(item);
 				}
 				purse += 20000;
 			    }
