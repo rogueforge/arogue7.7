@@ -401,7 +401,17 @@ char **envp;
  */
 open_score()
 {
-    score_fd = open(SCOREFILE, O_RDWR);
+    register int i;
+
+    while ((i = open("/dev/null", O_RDWR)) >= 0 && i < 3)
+	continue;
+    if (i >= 3)
+	close(i);
+    if ((score_fd = open(SCOREFILE, O_RDWR)) >= 0 && score_fd < 3)
+    {
+	close(score_fd);
+	score_fd = -1;
+    }
     if ((setregid(getgid(), getgid()) < 0 || setreuid(getuid(), getuid()) < 0)
 	&& (getegid() != getgid() || geteuid() != getuid()))
     {
