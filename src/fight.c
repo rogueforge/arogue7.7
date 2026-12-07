@@ -167,7 +167,8 @@ bool thrown;
 		msg("Your %s passes right through %s!",
 		    weaps[weap->o_which].w_name, prname(mname, FALSE));
 	    }
-	    else if (weap->o_type == MISSILE && on(*tp, CARRYBAMULET)) {
+	    else if (weap != NULL && weap->o_type == MISSILE &&
+		     on(*tp, CARRYBAMULET)) {
 		    msg("The magic missile has no affect on %s",
 			prname(mname, FALSE));
 	    }
@@ -265,7 +266,8 @@ bool thrown;
 
 	did_hit = TRUE;
 
-	if (weapon->o_type == MISSILE && cur_relic[STONEBONES_AMULET]) {
+	if (weapon != NULL && weapon->o_type == MISSILE &&
+	    cur_relic[STONEBONES_AMULET]) {
 	    hit(weapon, see_att, TRUE, mname, NULL, FALSE, thrown, terse);
 	    msg("Your amulet seems to absorb the magic missile");
 	}
@@ -391,7 +393,7 @@ bool back_stab;
      * the first time. (unless its a hurled magic missile or the
      * attacker is very smart and can see thru the illusion)
      */
-    if (weap->o_type != MISSILE				&&
+    if ((weap == NULL || weap->o_type != MISSILE)	&&
 	def == &pstats					&&	
 	off(*att_er, MISSEDDISP)			&&
 	att->s_intel < 22				&&
@@ -404,7 +406,8 @@ bool back_stab;
 	return (FALSE);
     }
     if (on(*def_er, CARRYCLOAK)	&& def != &pstats		&& 
-        weap->o_type != MISSILE	&& off (*att_er, MISSEDDISP)	&&
+	(weap == NULL || weap->o_type != MISSILE)		&&
+	off (*att_er, MISSEDDISP)				&&
 	pstats.s_intel < 22) {
 	turn_on(*att_er, MISSEDDISP);
 	msg("You feel amazed");
@@ -661,7 +664,7 @@ bool back_stab;
 		    weap->o_type != RELIC && weap->o_flags & ISMETAL) {
 		    damage = 0;
 		}
-		if (weap->o_type == MISSILE) {
+		if (weap != NULL && weap->o_type == MISSILE) {
 		    if ((def == &pstats && cur_relic[STONEBONES_AMULET]) ||
 		        (att == &pstats && on(*def_er, CARRYBAMULET))) {
 			damage = 0;
