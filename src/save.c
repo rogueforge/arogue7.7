@@ -97,7 +97,9 @@ save_it()
 	}
 	strcpy(file_name, buf);
 gotfile:
-	if ((savefd = open(file_name, O_WRONLY|O_CREAT|O_TRUNC,0666)) < 0)
+	if (stat(file_name, &sbuf) >= 0 && (sbuf.st_mode & S_IFMT) == S_IFREG)
+	    unlink(file_name);
+	if ((savefd = open(file_name, O_WRONLY|O_CREAT|O_EXCL, 0400)) < 0)
 	    msg(strerror(errno));	/* fake perror() */
     } while (savefd < 0);
 
