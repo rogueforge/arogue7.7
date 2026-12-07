@@ -308,7 +308,8 @@ init_player()
     /* 
      * allow me to describe a super character 
      */
-    if (wizard && getuid() == AUTHOR && strcmp(getenv("SUPER"),"YES") == 0) {
+    if (wizard && getuid() == AUTHOR && getenv("SUPER") != NULL &&
+	strcmp(getenv("SUPER"),"YES") == 0) {
 	    pstats.s_str = 25;
 	    pstats.s_intel = 25;
 	    pstats.s_wisdom = 25;

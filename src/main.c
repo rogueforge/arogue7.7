@@ -357,7 +357,8 @@ char **envp;
 
 #ifdef WIZARD
     /* A super wizard doesn't have to get equipped */
-    if (wizard && getuid() == AUTHOR && strcmp(getenv("SUPER"),"YES") == 0) {
+    if (wizard && getuid() == AUTHOR && getenv("SUPER") != NULL &&
+	strcmp(getenv("SUPER"),"YES") == 0) {
 	level = 1;
 	new_level(NORMLEV);
     }
