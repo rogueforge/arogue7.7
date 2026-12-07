@@ -319,18 +319,21 @@ bool display;	/* is TRUE, display unconditionally */
     maxs_str = max_ptr->s_str;
 
     /* Print the line */
-    mvwaddstr(cw, lines - 2, 0, buf);
+    temp = cols - 1 - strlen(buf);
+    if (temp < 0)
+	temp = 0;
+    mvwaddnstr(cw, lines - 2, 0, buf, cols - 1);
     switch (hungry_state)
     {
 	when F_SATIATED:
-	    waddstr(cw, "  Satiated");
+	    waddnstr(cw, "  Satiated", temp);
 	when F_OK: ;
 	when F_HUNGRY:
-	    waddstr(cw, "  Hungry");
+	    waddnstr(cw, "  Hungry", temp);
 	when F_WEAK:
-	    waddstr(cw, "  Weak");
+	    waddnstr(cw, "  Weak", temp);
 	when F_FAINT:
-	    waddstr(cw, "  Fainting");
+	    waddnstr(cw, "  Fainting", temp);
     }
     wclrtoeol(cw);
     s_hungry = hungry_state;
