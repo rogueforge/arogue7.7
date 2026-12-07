@@ -361,7 +361,7 @@ char **envp;
     /*
      * Start up daemons and fuses
      */
-    daemon(doctor, &player, AFTER);
+    start_daemon(doctor, &player, AFTER);
     fuse(swander, 0, WANDERTIME, AFTER);
     if (player.t_ctype == C_MAGICIAN || player.t_ctype == C_RANGER)
 	    fuse(spell_recovery, 0, SPELLTIME, AFTER);
@@ -369,11 +369,11 @@ char **envp;
 	    fuse(chant_recovery, 0, SPELLTIME, AFTER);
     if (player.t_ctype == C_CLERIC || player.t_ctype == C_PALADIN)
 	    fuse(prayer_recovery, 0, SPELLTIME, AFTER);
-    daemon(stomach, 0, AFTER);
+    start_daemon(stomach, 0, AFTER);
     if (player.t_ctype == C_THIEF	||
 	player.t_ctype == C_ASSASIN	||
 	player.t_ctype == C_MONK)
-	    daemon(trap_look, 0, AFTER);
+	    start_daemon(trap_look, 0, AFTER);
 
     /* Does this character have any special knowledge? */
     switch (player.t_ctype) {

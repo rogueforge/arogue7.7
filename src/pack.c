@@ -316,7 +316,7 @@ picked_up:
 		    else
 			purse = 1; /* fudge to get right msg from eat_gold() */
 		    eat_gold(obj);
-		    daemon(eat_gold, obj, AFTER);
+		    start_daemon(eat_gold, obj, AFTER);
 		}
 		/* For the axe start a fuse to change player to a fighter. */
 		if (obj->o_which == AXE_AKLAD)
