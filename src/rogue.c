@@ -44,6 +44,7 @@ struct object *cur_ring[NUM_FINGERS];	/* Which rings are being worn */
 struct object  *cur_misc[NUM_MM];	/* which MM's are in use */
 int cur_relic[MAXRELIC];		/* Currently used relics */
 struct linked_list *lvl_obj = NULL; 
+struct linked_list *in_flight = NULL;	/* A missile on its way, if any */
 struct linked_list *mlist = NULL;
 struct linked_list *tlist = NULL;	/* list of monsters fallen down traps */
 struct linked_list *monst_dead = NULL;	/* monster killed by monster	*/
