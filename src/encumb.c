@@ -74,7 +74,7 @@ register struct thing *tp;
 
 	    temp = 0;
 	    for (i=0; i<NUM_FINGERS; i++) {
-		if (cur_ring[i]->o_which == R_CARRY) {
+		if (cur_ring[i] != NULL && cur_ring[i]->o_which == R_CARRY) {
 		    if (cur_ring[i]->o_flags & ISCURSED) temp--;
 		    else temp++;
 		}
