@@ -53,7 +53,7 @@ save_it()
 {
     register int savefd;
     register int c;
-    char buf[MAXPATH];
+    char buf[MAXPATH], oname[MAXPATH];
 
     /*
      * get file name
@@ -75,6 +75,7 @@ save_it()
 	if (c == 'y' || c == 'Y')
 	{
 	    msg("File name: %s", file_name);
+	    strcpy(buf, file_name);
 	    goto gotfile;
 	}
     }
@@ -95,20 +96,22 @@ save_it()
 	    strcpy(buf, home);		/* a file in the home directory */
 	    strcat(buf, prbuf);
 	}
-	strcpy(file_name, buf);
 gotfile:
-	if (stat(file_name, &sbuf) >= 0 && (sbuf.st_mode & S_IFMT) == S_IFREG)
-	    unlink(file_name);
-	if ((savefd = open(file_name, O_WRONLY|O_CREAT|O_EXCL, 0400)) < 0)
+	if (stat(buf, &sbuf) >= 0 && (sbuf.st_mode & S_IFMT) == S_IFREG)
+	    unlink(buf);
+	if ((savefd = open(buf, O_WRONLY|O_CREAT|O_EXCL, 0400)) < 0)
 	    msg(strerror(errno));	/* fake perror() */
     } while (savefd < 0);
 
     /*
      * write out encrpyted file (after a stat)
      */
+    strcpy(oname, file_name);
+    strcpy(file_name, buf);
     if (save_file(savefd) == FALSE) {
 	msg("Cannot create save file.");
 	unlink(file_name);
+	strcpy(file_name, oname);
 	return(FALSE);
     }
     else return(TRUE);
