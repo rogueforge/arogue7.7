@@ -28,6 +28,7 @@
 #include <sys/time.h>
 #else
 #include <time.h>
+#include <sys/time.h>
 #endif
 #include <signal.h>
 #include <ctype.h>
@@ -234,6 +235,7 @@ short monst;
     };
     int	endit();
     char *packend;
+    bool locked = TRUE;
 
     signal(SIGINT, byebye);
     if (flags != WINNER && flags != SCOREIT && flags != UPDATE) {
@@ -309,6 +311,8 @@ short monst;
 
     /* Read the score and convert it to a compatible format */
     compatstr = (char *) malloc(NUMSCORE * SCORELEN);
+    if (!waswizard || prflags == EDITSCORE)
+	locked = lock_score(fd);	/* closing the file lets it go */
     num_read = encread(compatstr, NUMSCORE * SCORELEN, fd); /* Read it */
     scorein(compatstr, top_ten, num_read);	/* Convert it */
 
@@ -346,7 +350,7 @@ short monst;
     /*
      * Insert player in list if need be
      */
-    if (!waswizard) {
+    if (!waswizard && locked) {
 	struct passwd *pp, *getpwuid();
 	char *login;
 
@@ -524,6 +528,8 @@ short monst;
 /*   if (flags != SCOREIT && flags != UPDATE && prflags != EDITSCORE)
 	endwin();	*/
 
+    if (prflags != EDITSCORE)
+	put_scores(top_ten, compatstr, outfd, !waswizard && locked);
     if (flags != UPDATE) {
 	if (flags != SCOREIT) {
 	    clear();
@@ -599,14 +605,80 @@ short monst;
 		else printf("\n");
 	    }
 	}
+	if (!locked)
+	    printf("\nThe score file was kept locked, and %s.\n",
+		waswizard ? "is left as it is" : "this score is not in it");
 /*	if (prflags == EDITSCORE) endwin();	/* End editing windowing */
     }
-    lseek(outfd, 0L, 0);
-    /*
-     * Update the list file
-     */
-    scoreout(top_ten, compatstr); /* Get a compatibile format score string */
-    encwrite(compatstr, NUMSCORE * SCORELEN, outfd);
+    if (prflags == EDITSCORE)
+	put_scores(top_ten, compatstr, outfd, locked);
+}
+
+/*
+ * lock_score:
+ *	Lock the score file, waiting up to LOCKWAIT seconds for a game
+ *	that has it locked, and return TRUE if it is locked now.  A game
+ *	that is stopped keeps its lock for as long as it is stopped, and
+ *	a lock cannot be taken from it.  The table is not written without
+ *	the lock: score() leaves the score out, and says so.
+ *
+ *	lockf() gives the lock to the games that wait for it one at a
+ *	time, in turn, and an alarm ends the wait.  Games that looked for
+ *	the lock now and again would give up together and write over each
+ *	other's scores.  The alarm goes off again every second after the
+ *	first, in case that came before the wait had begun.
+ */
+#define LOCKWAIT	10
+
+static
+lock_late(sig)
+int sig;
+{
+}
+
+lock_score(fd)
+int fd;
+{
+    struct sigaction sa, osa;
+    struct itimerval it;
+    sigset_t set;
+    bool locked;
+
+    sa.sa_handler = lock_late;		/* which does not start lockf() again */
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGALRM, &sa, &osa);
+    sigemptyset(&set);			/* the game may have been started */
+    sigaddset(&set, SIGALRM);		/* with the alarm held back */
+    sigprocmask(SIG_UNBLOCK, &set, (sigset_t *) NULL);
+    it.it_value.tv_sec = LOCKWAIT;
+    it.it_interval.tv_sec = 1;
+    it.it_value.tv_usec = it.it_interval.tv_usec = 0;
+    setitimer(ITIMER_REAL, &it, (struct itimerval *) NULL);
+    locked = lockf(fd, F_LOCK, (off_t) 0) == 0;
+    it.it_value.tv_sec = it.it_interval.tv_sec = 0;
+    setitimer(ITIMER_REAL, &it, (struct itimerval *) NULL);
+    sigaction(SIGALRM, &osa, (struct sigaction *) NULL);
+    return locked;
+}
+
+/*
+ * put_scores:
+ *	Update the list file: write the table back over the score file
+ *	if it has changed, and close it, which unlocks it.
+ */
+put_scores(scores, compatstr, outfd, changed)
+struct sc_ent scores[];
+char *compatstr;
+int outfd;
+int changed;
+{
+    if (changed)
+    {
+	lseek(outfd, (off_t) 0, 0);
+	scoreout(scores, compatstr); /* Get a compatibile format score string */
+	encwrite(compatstr, NUMSCORE * SCORELEN, outfd);
+    }
     free(compatstr);
     close(outfd);
 }
