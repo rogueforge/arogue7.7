@@ -18,6 +18,10 @@
 #include <stdarg.h>
 #include <unistd.h>
 
+#ifndef reg
+#define reg register
+#endif
+
 #ifdef BSD
 #undef tolower(c)
 #define _tolower(c)	((c)-'A'+'a')
