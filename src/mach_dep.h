@@ -36,7 +36,9 @@
 #define	FUDGE_TIME	50	/* fudge factor allowed in time for saved game*/
 #endif
 
+#ifndef DUMP
 #undef	DUMP		1	/* dump core rather than catch the signal     */
+#endif
 #undef	NOCHECKACCESS	1	/* If set, then don't check time on save file */
 
 
