@@ -314,13 +314,16 @@ char **envp;
     init_misc();			/* Set up miscellaneous magic */
     init_foods();			/* set up the food table */
 
+    if (LINES > NUMLINES)		/* the top left of a bigger screen */
+	LINES = NUMLINES;
+    if (COLS > NUMCOLS)
+	COLS = NUMCOLS;
     cols = COLS;
     lines = LINES;
-    if (cols > 85) cols = 85;
-    if (lines > 24) lines = 24;
-    if (lines < 23 || cols < 75) { /* give player a break if larger font used */
+    if (lines < 24 || cols < NUMCOLS) {
+	endwin();
 	printf("\nERROR: screen size too small for rogue\n");
-	byebye();
+	exit(1);
     }
 
     /*

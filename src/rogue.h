@@ -67,6 +67,8 @@ extern char toupper();
 #define NUMSCORE	10	/* number of entries in score file */
 #define HARDER		35	/* at this level start making things harder */
 #define LINELEN		256	/* characters in a buffer */
+#define NUMLINES	25	/* the most of a screen the game */
+#define NUMCOLS		80	/* plays on */
 #define JUG_EMPTY	-1	/* signifys that the alchemy jug is empty */
 #define MAXPURCH	(pstats.s_charisma/3) /* # of purchases at post */
 
