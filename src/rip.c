@@ -33,6 +33,7 @@
 #include <signal.h>
 #include <ctype.h>
 #include <sys/types.h>
+#include <sys/stat.h>
 #include <pwd.h>
 #include <fcntl.h>
 #include "mach_dep.h"
@@ -238,6 +239,7 @@ short monst;
     int	endit();
     char *packend;
     bool locked = TRUE;
+    struct stat sbuf;
 
     if (!rg_result(amount, flags, monst))
 	mvaddstr(lines - 2, 0, "Sorry, no record of this game could be written.");
@@ -259,8 +261,9 @@ short monst;
      */
 
     if (strcmp(score_file, SCOREFILE) != 0)
-	score_fd = open(score_file, O_RDWR);
-    if ((fd = score_fd) < 0) return;
+	score_fd = open(score_file, O_RDWR|O_NONBLOCK);
+    if ((fd = score_fd) < 0 || fstat(fd, &sbuf) < 0
+	|| (sbuf.st_mode & S_IFMT) != S_IFREG) return;
     outfd = fd;
 
 #ifndef SYSTEM
