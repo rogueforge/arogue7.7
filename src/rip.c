@@ -555,6 +555,10 @@ short monst;
 	    char *class;
 
 	    if (scp->sc_score != NULL) {
+		scp->sc_name[NAMELEN-1] = '\0';
+		sc_print(scp->sc_name, NAMELEN);
+		sc_print(scp->sc_system, SYSLEN);
+		sc_print(scp->sc_login, LOGLEN);
 		class = char_class[scp->sc_ctype].name;
 
 		/* Make sure we have an in-bound reason */
@@ -628,6 +632,19 @@ short monst;
     close(outfd);
 }
 
+/*
+ * sc_print:
+ *	Make what is in a field of an entry fit to print
+ */
+sc_print(sp, len)
+register char *sp;
+register int len;
+{
+    for (; len > 0 && *sp != '\0'; sp++, len--)
+	if (*sp < ' ' || *sp > '~')
+	    *sp = '?';
+}
+
 /*
  * scorein:
  *	Convert a character string that has been translated from a
