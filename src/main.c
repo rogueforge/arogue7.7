@@ -11,6 +11,8 @@
 
  */
 #include "curses.h"
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <signal.h>
 #include <fcntl.h>
 #include <pwd.h>
@@ -402,12 +404,17 @@ char **envp;
 open_score()
 {
     register int i;
+    struct stat sbuf, sbuf2;
 
     while ((i = open("/dev/null", O_RDWR)) >= 0 && i < 3)
 	continue;
     if (i >= 3)
 	close(i);
-    if ((score_fd = open(SCOREFILE, O_RDWR)) >= 0 && score_fd < 3)
+    if (lstat(SCOREFILE, &sbuf) >= 0 && (sbuf.st_mode & S_IFMT) == S_IFREG
+	&& sbuf.st_nlink == 1
+	&& (score_fd = open(SCOREFILE, O_RDWR|O_NONBLOCK)) >= 0
+	&& (score_fd < 3 || fstat(score_fd, &sbuf2) < 0
+	|| sbuf2.st_dev != sbuf.st_dev || sbuf2.st_ino != sbuf.st_ino))
     {
 	close(score_fd);
 	score_fd = -1;
