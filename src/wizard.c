@@ -533,7 +533,7 @@ passwd()
 	else if ((c == erasechar() || c == '\b' || c == 0177) && sp > buf)
 #endif
 	    sp--;
-	else
+	else if (sp < &buf[LINELEN - 1])
 	    *sp++ = c;
     if (sp == buf)
 	return FALSE;
