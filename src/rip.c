@@ -240,6 +240,7 @@ short monst;
     int	endit();
     char *packend;
     bool locked = TRUE;
+    char *why = "was kept locked";	/* why the table is left alone */
     struct stat sbuf;
 
     if (!rg_result(amount, flags, monst))
@@ -322,6 +323,10 @@ short monst;
     if (!waswizard || prflags == EDITSCORE)
 	locked = lock_score(fd);	/* closing the file lets it go */
     num_read = encread(compatstr, NUMSCORE * SCORELEN, fd); /* Read it */
+    if (num_read < 0 && locked) {	/* not an empty file: leave it */
+	locked = FALSE;
+	why = "could not be read";
+    }
     scorein(compatstr, top_ten, num_read);	/* Convert it */
     for (scp = sc2 = top_ten; scp < &top_ten[NUMSCORE]; scp++)
 	if ((scp - top_ten + 1) * (int) SCORELEN <= num_read
@@ -633,7 +638,7 @@ short monst;
 	    }
 	}
 	if (!locked)
-	    printf("\nThe score file was kept locked, and %s.\n",
+	    printf("\nThe score file %s, and %s.\n", why,
 		waswizard ? "is left as it is" : "this score is not in it");
 /*	if (prflags == EDITSCORE) endwin();	/* End editing windowing */
     }
