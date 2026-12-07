@@ -311,6 +311,7 @@ LEVTYPE	ltype;		/* designates type of level to create */
     }
 
     /* Restore any saved monsters */
+    rm = 0;
     for (item = savmonst; item != NULL; item = nitem) {
 	nitem = next(item);
 	tp = THINGPTR(item);
