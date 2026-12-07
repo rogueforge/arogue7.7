@@ -37,7 +37,7 @@ char **envp;
     struct passwd *getpwuid();
     char *getpass(), *crypt();
     int quit(), lowtime;
-    long now;
+    time_t now;
 #ifdef PC7300
     int hardwindow;	/* Do we have a hardware window? */
 #endif
@@ -700,7 +700,7 @@ ucount()
  */
 holiday()
 {
-	long now;
+	time_t now;
 	struct tm *localtime();
 	reg struct tm *ntime;
 
