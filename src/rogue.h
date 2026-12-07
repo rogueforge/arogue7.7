@@ -124,7 +124,7 @@ extern char toupper();
 #define C_SEARCH	's'
 #define C_SETTRAP	'^'
 #define C_TAKEOFF	'T'
-#define C_USE		CTRL(U)
+#define C_USE		CTRL('U')
 #define C_WEAR		'W'
 #define C_WIELD		'w'
 #define C_ZAP		'z'
@@ -252,9 +252,8 @@ extern char toupper();
 #define turn_off(thing, flag) \
     ((thing).t_flags[(flag >> FLAGSHIFT) & FLAGINDEX] &= ~flag)
 
-#ifndef BSD
-#define CTRL(ch) ('ch' & 037)
-#endif
+#undef CTRL
+#define CTRL(ch) ((ch) & 037)
 
 #define ALLOC(x) malloc((unsigned int) x)
 #define FREE(x) free((char *) x)

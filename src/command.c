@@ -268,7 +268,7 @@ command()
 		    when C_WEAR : wear();
 		    when C_TAKEOFF : take_off();
 		    when 'o' : option();
-		    when CTRL(N) : nameit();
+		    when CTRL('N') : nameit();
 		    when '=' : after = FALSE; display();
 		    when 'm' : nameitem(NULL, TRUE);
 		    when '>' : after = FALSE; d_level();
@@ -276,10 +276,10 @@ command()
 		    when '?' : after = FALSE; help();
 		    when '/' : after = FALSE; identify(NULL);
 		    when C_USE : use_mm(-1);
-		    when CTRL(T) :
+		    when CTRL('T') :
 			if (player.t_action == A_NIL) {
 			    if (get_dir(&player.t_newpos)) {
-				player.t_action = CTRL(T);
+				player.t_action = CTRL('T');
 				player.t_no_move = 2 * movement(&player);
 			    }
 			    else
@@ -330,9 +330,9 @@ command()
 		    when 'v' : after = FALSE;
 			       msg("Advanced Rogue Version %s.",
 				    release);
-		    when CTRL(L) : after = FALSE; clearok(curscr, TRUE);
+		    when CTRL('L') : after = FALSE; clearok(curscr, TRUE);
 				    touchwin(cw); /* MMMMMMMMMM */
-		    when CTRL(R) : after = FALSE; msg(huh);
+		    when CTRL('R') : after = FALSE; msg(huh);
 		    when 'S' : 
 			after = FALSE;
 			if (save_game())
@@ -350,7 +350,7 @@ command()
 			player.t_action = A_NIL;
 		    when ' ' : after = FALSE;	/* Do Nothing */
 #ifdef WIZARD
-		    when CTRL(P) :
+		    when CTRL('P') :
 			after = FALSE;
 			if (wizard)
 			{
@@ -391,17 +391,17 @@ command()
 			if (wizard) switch (ch)
 			{
 			    when 'M' : create_obj(TRUE, 0, 0);
-			    when CTRL(W) : wanderer();
-			    when CTRL(I) : inventory(lvl_obj, ALL);
-			    when CTRL(Z) : whatis(NULL);
-			    when CTRL(D) : level++; new_level(NORMLEV);
-			    when CTRL(F) : overlay(stdscr,cw);
-			    when CTRL(X) : overlay(mw,cw);
-			    when CTRL(J) : teleport();
-			    when CTRL(E) : msg("food left: %d\tfood level: %d", 
+			    when CTRL('W') : wanderer();
+			    when CTRL('I') : inventory(lvl_obj, ALL);
+			    when CTRL('Z') : whatis(NULL);
+			    when CTRL('D') : level++; new_level(NORMLEV);
+			    when CTRL('F') : overlay(stdscr,cw);
+			    when CTRL('X') : overlay(mw,cw);
+			    when CTRL('J') : teleport();
+			    when CTRL('E') : msg("food left: %d\tfood level: %d", 
 						    food_left, foodlev);
-			    when CTRL(A) : activity();
-			    when CTRL(C) : 
+			    when CTRL('A') : activity();
+			    when CTRL('C') : 
 			    {
 				int tlev;
 				prbuf[0] = NULL;
@@ -427,14 +427,14 @@ command()
 				    new_level(levtype);
 				}
 			    }
-			    when CTRL(G) :
+			    when CTRL('G') :
 			    {
 				item=get_item(pack,"charge",STICK,FALSE,FALSE);
 				if (item != NULL) {
 				    (OBJPTR(item))->o_charges=10000;
 				}
 			    }
-			    when CTRL(H) :
+			    when CTRL('H') :
 			    {
 				register int i;
 				register struct object *obj;
