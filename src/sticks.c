@@ -971,7 +971,8 @@ int damage;
 		     * If our prey shot this, let's record the fact that
 		     * he can shoot, regardless of whether he hits us.
 		     */
-		    if (ce(*tp->t_dest, shooter->t_pos)) tp->t_wasshot = TRUE;
+		    if (tp->t_dest != NULL && ce(*tp->t_dest, shooter->t_pos))
+			tp->t_wasshot = TRUE;
 
 		    if (!save(VS_BREATH, tp, -(shooter->t_stats.s_lvl/10))) {
 			if (see_monster) {
@@ -1021,7 +1022,7 @@ int damage;
 			 * Let the defender know that the attacker has
 			 * missiles!
 			 */
-			if (ce(*tp->t_dest, shooter->t_pos))
+			if (tp->t_dest != NULL && ce(*tp->t_dest, shooter->t_pos))
 			    tp->t_wasshot = TRUE;
 
 			used = TRUE;
