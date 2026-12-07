@@ -1264,10 +1264,10 @@ coord *cp;
 		 * Call winat() in the test because ch will not reveal
 		 * invisible monsters.
 		 */
-		if (isalpha(winat(y, x))) {
+		if (isalpha(winat(y, x)) &&
+		    (item = wake_monster(y, x)) != NULL) {
 		    struct thing *tp;	/* The monster */
 
-		    item = wake_monster(y, x);
 		    tp = THINGPTR(item);
 
 		    /* Previously not seen -- now can see it */

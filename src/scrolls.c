@@ -317,12 +317,13 @@ bool is_scroll;
 			case PASSAGE:
 			case ' ':
 			case STAIRS:
-			    if (mvwinch(mw, i, j) != ' ')
+			    if (mvwinch(mw, i, j) != ' ' &&
+				find_mons(i, j) != NULL)
 			    {
 				register struct thing *it;
 
 				it = THINGPTR(find_mons(i, j));
-				if (it && it->t_oldch == ' ')
+				if (it->t_oldch == ' ')
 				    it->t_oldch = nch;
 			    }
 			    break;
