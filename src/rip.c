@@ -313,7 +313,7 @@ short monst;
 #endif
 
     /* Read the score and convert it to a compatible format */
-    compatstr = (char *) malloc(NUMSCORE * SCORELEN);
+    if ((compatstr = (char *) malloc(NUMSCORE * SCORELEN)) == NULL) return;
     num_read = encread(compatstr, NUMSCORE * SCORELEN, fd); /* Read it */
     scorein(compatstr, top_ten, num_read);	/* Convert it */
 
