@@ -213,8 +213,10 @@ register coord *tc;
 	when TELTRAP:
 	    if (is_player) teleport();
 	    else {
-		register int rm;
+		register int rm, cnt = 0;
 	        struct room *old_room;	/* old room of monster */
+		struct room *new_room;	/* room it goes to */
+		coord opos;
 
 		/* 
 		 * Erase the monster from the old position 
@@ -247,11 +249,17 @@ register coord *tc;
 		}
 
 		/* Get a new position */
+		opos = th->t_pos;
 		do {
 		    rm = rnd_room();
 		    rnd_pos(&rooms[rm], &th->t_pos);
-		} until(winat(th->t_pos.y, th->t_pos.x) == FLOOR &&
-			!ce(th->t_pos, hero));
+		} until((winat(th->t_pos.y, th->t_pos.x) == FLOOR &&
+			 !ce(th->t_pos, hero)) || ++cnt > 5000);
+		new_room = &rooms[rm];
+		if (cnt > 5000) {	/* nowhere to go: stay put */
+		    th->t_pos = opos;
+		    new_room = roomin(&opos);
+		}
 
 		/* Put it there */
 		mvwaddch(mw, th->t_pos.y, th->t_pos.x, th->t_type);
@@ -260,16 +268,16 @@ register coord *tc;
 		 * check to see if room that creature appears in should
 		 * light up
 		 */
-	        if (on(*th, HASFIRE)) {
+	        if (on(*th, HASFIRE) && new_room != NULL) {
 		    register struct linked_list *fire_item;
 
 		    fire_item = creat_item();
 		    ldata(fire_item) = (char *) th;
-		    attach(rooms[rm].r_fires, fire_item);
+		    attach(new_room->r_fires, fire_item);
 
-		    rooms[rm].r_flags |= HASFIRE;
+		    new_room->r_flags |= HASFIRE;
 		    if(cansee(th->t_pos.y, th->t_pos.x) && 
-		       next(rooms[rm].r_fires) == NULL)
+		       next(new_room->r_fires) == NULL)
 			light(&hero);
 		}
 		if (can_see) 

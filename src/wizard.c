@@ -550,7 +550,7 @@ passwd()
 teleport()
 {
     register struct room *new_rp, *old_rp = roomin(&hero);
-    register int rm, which;
+    register int rm, which, cnt = 0;
     coord old;
     bool got_position = FALSE;
 
@@ -582,8 +582,12 @@ teleport()
 	do {
 	    rm = rnd_room();
 	    rnd_pos(&rooms[rm], &hero);
-	} until(winat(hero.y, hero.x) == FLOOR);
+	} until(winat(hero.y, hero.x) == FLOOR || ++cnt > 5000);
 	new_rp = &rooms[rm];
+	if (cnt > 5000) {	/* nowhere to go: stay put */
+	    hero = old;
+	    new_rp = old_rp;
+	}
     }
     player.t_oldpos = old;	/* Save last position */
 
