@@ -18,6 +18,8 @@
 #include "curses.h"
 #include <ctype.h>
 #include <signal.h>
+#include <errno.h>
+#include <sys/wait.h>
 #include "mach_dep.h"
 #include "rogue.h"
 #ifdef PC7300
@@ -1046,7 +1048,7 @@ shell()
 
 	int_value = signal(SIGINT, SIG_IGN);
 	quit_value = signal(SIGQUIT, SIG_IGN);
-	while (wait(&ret_status) != pid)
+	while (waitpid(pid, &ret_status, 0) != pid && errno != ECHILD)
 	    continue;
 	signal(SIGINT, int_value);
 	signal(SIGQUIT, int_value);
