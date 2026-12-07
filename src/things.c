@@ -434,6 +434,10 @@ struct linked_list *item;
     else {
 	detach(pack, obj);
         inpack--;
+	if (player.t_using == obj) {
+	    player.t_using = NULL;
+	    player.t_action = A_NIL;
+	}
     }
     if(ch == POOL) {
 	msg("Your %s sinks out of sight.",inv_name(op,TRUE));
