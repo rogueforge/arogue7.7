@@ -16,6 +16,7 @@
  */
 
 #include <stdarg.h>
+#include <unistd.h>
 
 #ifdef BSD
 #undef tolower(c)
@@ -1114,7 +1115,7 @@ struct trap		*trap_at();
 
 /* char	*malloc(), *getenv(), *tr_name(), *new(), *sprintf(), */
 char	*malloc(), *getenv(), *tr_name(), *new(),
-	*vowelstr(), *inv_name(), *strcpy(), *strcat(), *sbrk(), *brk(),
+	*vowelstr(), *inv_name(), *strcpy(), *strcat(),
 	*ctime(), *num(), *ring_num(), *misc_num(), *blesscurse(), *p_kind(),
 	*typ_name(), *prname(), *monster_name();
 coord	*rndmove(), *can_shoot(), *fallpos(), *doorway(), get_coordinates();
@@ -1133,7 +1134,7 @@ bool	blue_light(), can_blink(), creat_mons(), add_pack(),
 	straight_shot(), maze_view(), lit_room(), getdelta(), save_file(),
 	save_game(), m_use_it(), m_use_pack(), get_dir(), need_dir(),
 	move_hero();
-long	lseek(), check_level();
+long	check_level();
 void	byebye(), genmonsters(), land(), undance(), cloak_charge(),
 	add_intelligence(), add_strength(), add_wisdom(), add_dexterity(),
 	add_constitution(), add_charisma(), res_intelligence(), res_strength(),
