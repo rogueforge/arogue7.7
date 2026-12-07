@@ -1034,6 +1034,8 @@ bool pr, points, treasure;
     char *monst;
 
     tp = THINGPTR(item);
+    if (on(*tp, ISDEAD))
+	return;
 
     if (pr)
     {
@@ -1122,7 +1124,8 @@ bool pr, points, treasure;
 	    o_discard(pitem);
 	pitem = nexti;
     }
-    t_discard(item);
+    turn_on(*tp, ISDEAD);
+    attach(rlist, item);
 }
 
 
