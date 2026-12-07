@@ -147,11 +147,12 @@ char **envp;
 	if (!restore(argv[1], envp)) /* Note: restore will now return */
 	    exit(1);
     lowtime = (int) time(&now);
+    env = getenv("SEED");
     if (!rg_playing())
-	dnum = (wizard && getenv("SEED") != NULL ?
-	atoi(getenv("SEED")) :
+	dnum = (env != NULL && atoi(env) > 0 ?
+	atoi(env) :
 	lowtime + getpid());
-    if (wizard)
+    if (wizard || env != NULL)
 	printf("Hello %s, welcome to dungeon #%d", whoami, dnum);
     else
 	printf("Hello %s, just a moment while I dig the dungeon...", whoami);
