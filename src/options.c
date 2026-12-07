@@ -225,7 +225,7 @@ WINDOW *win;
 	else if (c == _tty.c_cc[VERASE]) /* process erase character */
 #endif
 #ifdef USG5_2
-	else if (c == erasechar()) /* process erase character */
+	else if (c == erasechar() || c == '\b' || c == 0177) /* erase */
 #endif
 	{
 	    if (sp > buf)
@@ -245,7 +245,7 @@ WINDOW *win;
 	else if (c == _tty.c_cc[VKILL])  /* process kill character */
 #endif
 #ifdef USG5_2
-	else if (c == killchar()) /* process kill character */
+	else if (c == killchar() || c == CTRL('U')) /* kill the line */
 #endif
 	{
 	    sp = buf;
