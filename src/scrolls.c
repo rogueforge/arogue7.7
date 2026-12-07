@@ -467,11 +467,10 @@ bool is_scroll;
 
 			/* Find the right trap */
 			for (i=0; i<ntraps && !ce(traps[i].tr_pos, hero); i++);
-			ntraps--;
-
-			if (!ce(traps[i].tr_pos, hero))
+			if (i >= ntraps)
 			    msg("What a strange trap!");
 			else {
+			    ntraps--;
 			    while (i < ntraps) {
 				traps[i] = traps[i + 1];
 				i++;
