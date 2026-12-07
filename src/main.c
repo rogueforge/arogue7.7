@@ -500,7 +500,11 @@ setup()
 
     signal(SIGHUP, auto_save);
     signal(SIGTERM, auto_save);
+#ifdef notdef
     signal(SIGINT, quit);
+#else
+    signal(SIGINT, SIG_IGN);
+#endif
     signal(SIGQUIT, endit);
     crmode();				/* Cbreak mode */
     noecho();				/* Echo off */
