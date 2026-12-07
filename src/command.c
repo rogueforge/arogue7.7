@@ -1044,8 +1044,8 @@ shell()
     /*
      * Fork and do a shell
      */
-    while((pid = exfork()) < 0)
-	sleep(1);
+    if ((pid = exfork()) < 0)
+	perror("No shelly");
     if (pid == 0)
     {
 	close(score_fd);
@@ -1071,7 +1071,7 @@ shell()
 
 	int_value = signal(SIGINT, SIG_IGN);
 	quit_value = signal(SIGQUIT, SIG_IGN);
-	while (waitpid(pid, &ret_status, 0) != pid && errno != ECHILD)
+	while (pid > 0 && waitpid(pid, &ret_status, 0) != pid && errno != ECHILD)
 	    continue;
 	signal(SIGINT, int_value);
 	signal(SIGQUIT, quit_value);
