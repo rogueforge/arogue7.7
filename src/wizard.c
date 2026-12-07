@@ -600,7 +600,7 @@ teleport()
     light(&hero);
     mvwaddch(cw, hero.y, hero.x, PLAYER);
     /* if entering a treasure room, wake everyone up......Surprise! */
-    if (new_rp->r_flags & ISTREAS)
+    if (new_rp != NULL && new_rp->r_flags & ISTREAS)
 	wake_room(new_rp);
 
     /* Reset current room and position */
