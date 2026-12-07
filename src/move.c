@@ -306,7 +306,7 @@ register coord *tc;
 			killed(mitem, FALSE, FALSE, TRUE);
 		        monst_dead = mitem;
 		    }
-		    if (!save(VS_POISON, th, 0)) {
+		    else if (!save(VS_POISON, th, 0)) {
 			th->t_stats.s_hpt /= 2;
 			if (th->t_stats.s_hpt <= 0) {
 			    if (can_see) 
