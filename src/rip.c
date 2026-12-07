@@ -33,6 +33,7 @@
 #include <ctype.h>
 #include <sys/types.h>
 #include <pwd.h>
+#include <fcntl.h>
 #include "mach_dep.h"
 #include "network.h"
 #include "rogue.h"
@@ -253,7 +254,9 @@ short monst;
      * Open file and read list
      */
 
-    if ((fd = open(score_file, 2)) < 0) return;
+    if (strcmp(score_file, SCOREFILE) != 0)
+	score_fd = open(score_file, O_RDWR);
+    if ((fd = score_fd) < 0) return;
     outfd = fd;
 
 #ifndef SYSTEM

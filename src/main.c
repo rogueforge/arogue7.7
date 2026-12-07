@@ -12,6 +12,7 @@
  */
 #include "curses.h"
 #include <signal.h>
+#include <fcntl.h>
 #include <pwd.h>
 #ifdef BSD
 #include <sys/time.h>
@@ -42,6 +43,7 @@ char **envp;
     int hardwindow;	/* Do we have a hardware window? */
 #endif
 
+    open_score();
     /*
      * get home and options from environment
      */
@@ -390,6 +392,22 @@ char **envp;
 	rel_magic[quest_item].mi_name);
     mpos = 0;
     playit();
+}
+
+/*
+ * open_score:
+ *	Open the score file, and give up for good any privileges the game
+ *	was installed with.
+ */
+open_score()
+{
+    score_fd = open(SCOREFILE, O_RDWR);
+    if ((setregid(getgid(), getgid()) < 0 || setreuid(getuid(), getuid()) < 0)
+	&& (getegid() != getgid() || geteuid() != getuid()))
+    {
+	perror("rogue");
+	exit(1);
+    }
 }
 
 /*
