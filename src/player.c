@@ -635,7 +635,7 @@ char		*type;		/* type of thing--> spell, prayer, chant */
 		else if (spells[i].s_type == TYP_STICK)
 		    waddstr(msgw, ws_magic[spells[i].s_which].mi_name);
 		waddstr(msgw, morestr);
-	        wclrtobot(msgw);
+	        wclrtoeol(msgw);
 		clearok(msgw, FALSE);
 		draw(msgw);
 		do {
