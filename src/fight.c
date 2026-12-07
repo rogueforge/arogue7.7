@@ -364,6 +364,7 @@ bool back_stab;
 	    when ORCUS_WAND:		cp = "destroy";
 	    when AXE_AKLAD:		if (hurl) cp = "1d6/drain";
 				        else	  cp = "3d6/drain";
+	    otherwise:			cp = weap->o_damage;
 	}
     }
     else if (hurl) {
