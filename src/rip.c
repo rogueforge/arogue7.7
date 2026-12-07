@@ -316,6 +316,15 @@ short monst;
     if ((compatstr = (char *) malloc(NUMSCORE * SCORELEN)) == NULL) return;
     num_read = encread(compatstr, NUMSCORE * SCORELEN, fd); /* Read it */
     scorein(compatstr, top_ten, num_read);	/* Convert it */
+    for (scp = sc2 = top_ten; scp < &top_ten[NUMSCORE]; scp++)
+	if ((scp - top_ten + 1) * (int) SCORELEN <= num_read
+	    && scp->sc_score != 0
+	    && scp->sc_flags >= 0 && scp->sc_flags < REASONLEN
+	    && scp->sc_ctype >= 0 && scp->sc_ctype < NUM_CHARTYPES
+	    && scp->sc_quest >= 0 && scp->sc_quest < MAXRELIC)
+		*sc2++ = *scp;
+    while (sc2 < &top_ten[NUMSCORE])
+	sc2++->sc_score = 0;
 
     /* Get some values if this is an update */
     if (flags == UPDATE) {
@@ -635,7 +644,8 @@ int num_bytes;	/* Number of bytes of input that we want to convert */
     unsigned char *cptr;
 
     /* Convert a maximum of NUMSCORE entries */
-    for (i=0; num_bytes > 0 && i < NUMSCORE; num_bytes -= SCORELEN, i++) {
+    for (i=0; num_bytes >= (int) SCORELEN && i < NUMSCORE;
+	 num_bytes -= SCORELEN, i++) {
 	/* The long fields are first -- ordered low to high byte in input */
 	lptr = &scores[i].sc_score;
 	*lptr  = ((unsigned long) *input++) & 0x000000ffL;
