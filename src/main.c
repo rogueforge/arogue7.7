@@ -146,10 +146,11 @@ char **envp;
 #endif
 
     if (argc == 2)
-	if (!restore(argv[1], envp)) /* Note: restore will never return */
+	if (!restore(argv[1], envp)) /* Note: restore will now return */
 	    exit(1);
     lowtime = (int) time(&now);
-    dnum = (wizard && getenv("SEED") != NULL ?
+    if (!rg_playing())
+	dnum = (wizard && getenv("SEED") != NULL ?
 	atoi(getenv("SEED")) :
 	lowtime + getpid());
     if (wizard)
@@ -429,6 +430,8 @@ endit()
 fatal(s)
 char *s;
 {
+    if (rg_playing())		/* a file being played back is cut short */
+	rg_refuse("Sorry, saved game was not played back.");
     clear();
     move(lines-2, 0);
     printw("%s", s);
@@ -549,7 +552,7 @@ playit()
     /*
      * parse environment declaration of options
      */
-    if ((opts = getenv("ROGUEOPTS")) != NULL)
+    if (!rg_playing() && (opts = getenv("ROGUEOPTS")) != NULL)
 	parse_opts(opts);
 
 

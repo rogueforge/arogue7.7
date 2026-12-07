@@ -519,7 +519,7 @@ passwd()
 	if (c == _tty.c_cc[VKILL])
 #endif
 #ifdef USG5_2
-	if (c == killchar())
+	if (c == killchar() || c == CTRL('U'))
 #endif
 	    sp = buf;
 #ifdef BSD
@@ -529,7 +529,7 @@ passwd()
 	else if (c == _tty.c_cc[VERASE] && sp > buf)
 #endif
 #ifdef USG5_2
-	else if (c == erasechar() && sp > buf)
+	else if ((c == erasechar() || c == '\b' || c == 0177) && sp > buf)
 #endif
 	    sp--;
 	else

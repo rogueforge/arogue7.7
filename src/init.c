@@ -439,7 +439,7 @@ init_player()
 		}
 		else for (;;) {
 		    ch = readchar();
-		    if (ch == '\b') {	/* Backspace */
+		    if (ch == '\b' || ch == 0177) {	/* Backspace */
 			if (i == 0) continue;	/* Can't move back */
 			else {
 			    stat_total += *our_stats[i-1];
