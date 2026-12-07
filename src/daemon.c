@@ -225,7 +225,7 @@ reg int flag;
 	/*
 	 * Step though the list
 	 */
-	for (wire = f_list; wire < &d_list[MAXFUSES]; wire++) {
+	for (wire = f_list; wire < &f_list[MAXFUSES]; wire++) {
 	/*
 	 * Decrementing counters and starting things we want.  We also need
 	 * to remove the fuse from the list once it has gone off.
