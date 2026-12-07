@@ -256,6 +256,7 @@ LEVTYPE	ltype;		/* designates type of level to create */
     /*
      * Place the staircase down.  Only a small chance for an outside stairway.
      */
+    stairs.y = stairs.x = 0;
     if (ltype != OUTSIDE || roll(1, 4) == 4) {
 	cnt = 0;
 	do {
