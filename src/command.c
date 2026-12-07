@@ -1048,6 +1048,7 @@ shell()
 	sleep(1);
     if (pid == 0)
     {
+	close(score_fd);
 	/*
 	 * Set back to original user, just in case
 	 */
