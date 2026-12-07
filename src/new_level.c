@@ -432,6 +432,7 @@ LEVTYPE	ltype;		/* designates type of level to create */
      */
     else if (level < cur_max) aggravate(FALSE, FALSE);
 
+    if (levtype != POSTLEV) wclear(cw);
     light(&hero);
     wmove(cw, hero.y, hero.x);
     waddch(cw, PLAYER);
