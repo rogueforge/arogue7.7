@@ -506,6 +506,10 @@ setup()
     signal(SIGINT, SIG_IGN);
 #endif
     signal(SIGQUIT, endit);
+    sprintf(prbuf, "%d", LINES);
+    setenv("LINES", prbuf, 1);
+    sprintf(prbuf, "%d", COLS);
+    setenv("COLUMNS", prbuf, 1);
     crmode();				/* Cbreak mode */
     noecho();				/* Echo off */
 }
