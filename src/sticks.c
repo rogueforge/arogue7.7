@@ -923,6 +923,8 @@ int damage;
 			 chy = mvinch(pos.y, pos.x-dir.x);
 		    bool anychange = FALSE; /* Did we change anthing */
 
+		    if (pos.x < 0 || pos.x >= cols)
+			chx = WALL;
 		    if (chy == WALL || chy == SECRETDOOR ||
 			chy == '-' || chy == '|') {
 			dir.y = -dir.y;
