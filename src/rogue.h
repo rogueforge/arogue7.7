@@ -17,6 +17,7 @@
 
 #include <stdarg.h>
 #include <unistd.h>
+#include <limits.h>
 
 #ifndef reg
 #define reg register
@@ -67,6 +68,7 @@ extern char toupper();
 #define NUMSCORE	10	/* number of entries in score file */
 #define HARDER		35	/* at this level start making things harder */
 #define LINELEN		256	/* characters in a buffer */
+#define MAXPATH		PATH_MAX /* characters in a file name */
 #define JUG_EMPTY	-1	/* signifys that the alchemy jug is empty */
 #define MAXPURCH	(pstats.s_charisma/3) /* # of purchases at post */
 

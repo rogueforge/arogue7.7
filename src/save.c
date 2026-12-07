@@ -53,7 +53,7 @@ save_it()
 {
     register int savefd;
     register int c;
-    char buf[LINELEN];
+    char buf[MAXPATH];
 
     /*
      * get file name
@@ -89,7 +89,7 @@ save_it()
 	    msg("");
 	    return FALSE;
 	}
-	if (buf[0] == '~' && strlen(home) + strlen(buf) < LINELEN)
+	if (buf[0] == '~' && strlen(home) + strlen(buf) < MAXPATH)
 	{
 	    strcpy(prbuf, buf[1] == '/' ? buf + 2 : buf + 1);
 	    strcpy(buf, home);		/* a file in the home directory */
@@ -182,7 +182,7 @@ char **envp;
 
     if (strcmp(file, "-r") == 0)
 	file = file_name;
-    if ((inf = open(file, 0)) < 0)
+    if ((inf = open(file, 0)) < 0 || strlen(file) >= MAXPATH)
     {
 	perror(file);
 	return FALSE;
