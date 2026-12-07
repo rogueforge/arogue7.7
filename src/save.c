@@ -97,7 +97,9 @@ save_it()
 	}
 	strcpy(file_name, buf);
 gotfile:
-	if ((savefd = open(file_name, O_WRONLY|O_CREAT|O_TRUNC,0666)) < 0)
+	if (stat(file_name, &sbuf) >= 0 && (sbuf.st_mode & S_IFMT) == S_IFREG)
+	    unlink(file_name);
+	if ((savefd = open(file_name, O_WRONLY|O_CREAT|O_EXCL, 0400)) < 0)
 	    msg(strerror(errno));	/* fake perror() */
     } while (savefd < 0);
 
@@ -128,9 +130,14 @@ int sig;
 	rg_refuse("Sorry, saved game was not played back.");
     if (sig == 0 && rg_saveable()	&&	/* only the end of input saves */
 	file_name[0] != '\0'	&& 
-	pstats.s_hpt > 0	&&
-	(savefd = open(file_name, O_WRONLY|O_CREAT|O_TRUNC, 0600)) >= 0)
-	save_file(savefd);
+	pstats.s_hpt > 0)
+    {
+	if (stat(file_name, &sbuf) >= 0 && (sbuf.st_mode & S_IFMT) == S_IFREG)
+	    unlink(file_name);
+	savefd = open(file_name, O_WRONLY|O_CREAT|O_EXCL, 0400);
+	if (savefd >= 0)
+	    save_file(savefd);
+    }
     endwin();
 #ifdef PC7300
     endhardwin();
