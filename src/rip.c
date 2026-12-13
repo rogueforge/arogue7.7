@@ -884,6 +884,15 @@ char *howso;
 	refresh();
 }
 
+int endsig;			/* the signal that ended the winner's wait */
+
+static void
+endwait(sig)
+int sig;
+{
+    endsig = sig;
+}
+
 total_winner()
 {
     register struct linked_list *item;
@@ -891,7 +900,10 @@ total_winner()
     register int worth;
     register char c;
     register int oldpurse;
+    struct sigaction sa, ohup, oterm;
 
+    signal(SIGINT, SIG_IGN);	/* only the score is left to do */
+    signal(SIGQUIT, SIG_IGN);
     clear();
     standout();
     addstr("                                                               \n");
@@ -922,7 +934,18 @@ total_winner()
     }
     mvaddstr(lines - 1, 0, spacemsg);
     refresh();
+    sa.sa_handler = endwait;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGHUP, &sa, &ohup);
+    sigaction(SIGTERM, &sa, &oterm);
     rg_space();
+    sigaction(SIGHUP, &ohup, NULL);
+    sigaction(SIGTERM, &oterm, NULL);
+    if (endsig != 0) {		/* nobody is there to go on */
+	close(0);
+	open("/dev/null", O_RDONLY);
+    }
     clear();
     mvaddstr(0, 0, "   Worth  Item");
     oldpurse = purse;
