@@ -209,6 +209,9 @@ register short monst;
 }
 
 
+static bool endheld = FALSE;	/* a hangup and a terminate are held back */
+static sigset_t endmask;	/* the signals held back before that */
+
 /*
  * end_pack:
  *	Wait for return under the screen a game that is over ended on,
@@ -222,6 +225,10 @@ int flags;
 
     signal(SIGINT, byebye);	/* the score is written, or never will be */
     signal(SIGQUIT, endit);
+    if (endheld) {
+	endheld = FALSE;
+	sigprocmask(SIG_SETMASK, &endmask, (sigset_t *) NULL);
+    }
     if (flags != WINNER) {
 	if (flags == CHICKEN)
 	    packend = "when you quit";
@@ -278,6 +285,7 @@ short monst;
     };
     int	endit();
     bool later;
+    sigset_t endset;
     bool locked = TRUE;
     char *why = "was kept locked";	/* why the table is left alone */
     struct stat sbuf;
@@ -287,12 +295,18 @@ short monst;
     /*
      * The waits under the last screens come once the score is written,
      * but for a wizard, whose reply says what to do with the table.
-     * Until then an interrupt or a quit signal does not end the game.
+     * Until then an interrupt or a quit signal does not end the game,
+     * and a hangup or a terminate waits.
      */
     later = (flags != SCOREIT && flags != UPDATE && !wizard);
     if (later) {
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
+	sigemptyset(&endset);
+	sigaddset(&endset, SIGHUP);
+	sigaddset(&endset, SIGTERM);
+	sigprocmask(SIG_BLOCK, &endset, &endmask);
+	endheld = TRUE;
     }
     else
 	signal(SIGINT, byebye);
